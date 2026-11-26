@@ -1,0 +1,6 @@
+# New terminals and keep recovery use Fish; running terminals are unchanged.
+{{ if eq .host.os_variant "silverblue" -}}
+shell = ["env", {{ printf "DOTS_AUTO_DISTROBOX=%s" .distrobox.default_box | quote }}, "fish", "-l"]
+{{ else -}}
+shell = ["fish", "-l"]
+{{ end -}}

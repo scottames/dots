@@ -1,5 +1,24 @@
 #!/bin/env fish
 
+# Herdr requests a box for this shell only. Every fallback skips the picker.
+if set -q DOTS_AUTO_DISTROBOX
+    set -l box "$DOTS_AUTO_DISTROBOX"
+    set -e DOTS_AUTO_DISTROBOX
+    if status is-login; and status is-interactive; and not is_container >/dev/null
+        and test -n "$box"; and type -q podman distrobox
+        # A running box may still be initializing. Ignore markers from older starts.
+        set -l fmt '{{if eq .State.Status "running"}}{{println .ID}}{{.State.StartedAt.Format "2006-01-02T15:04:05.999999999Z07:00"}}{{end}}'
+        set -l run (podman container inspect --format "$fmt" -- "$box" 2>/dev/null)
+        if test (count $run) -eq 2
+            podman logs --since "$run[2]" "$run[1]" 2>/dev/null | grep -Fx container_setup_done >/dev/null
+            if test "$pipestatus" = "0 0"
+                distrobox enter "$box"; or printf 'Could not enter %s; using host Fish.\n' "$box" >&2
+            end
+        end
+    end
+    return
+end
+
 # prompt to launch into distrobox container on shell start
 #   if not launched from inside container
 if status --is-login
