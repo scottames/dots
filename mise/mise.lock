@@ -598,74 +598,74 @@ url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-
 url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/753401129"
 
 [[tools."aqua:astral-sh/uv"]]
-version = "0.13.9"
+version = "0.13.10"
 backend = "aqua:astral-sh/uv"
-specifiers = ["0.13.9"]
+specifiers = ["0.13.10"]
 
 [tools."aqua:astral-sh/uv"."platforms.linux-arm64"]
-checksum = "sha256:0797542018e541a9288855df555c8077eed06f7a47d206362030480e8ecc9f3d"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513657"
+checksum = "sha256:14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884668"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.linux-arm64-musl"]
-checksum = "sha256:37fbb7c5bc66cf99c12aa881949d216181e201dec449772c4329e56487d61179"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513671"
+checksum = "sha256:68174084fe40b6300361c5b2038066120dc62c92920c22a0f31f6fc74b066b57"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884695"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.linux-x64"]
-checksum = "sha256:a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513954"
+checksum = "sha256:bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885027"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.linux-x64-baseline"]
-checksum = "sha256:a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513954"
+checksum = "sha256:bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885027"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.linux-x64-musl"]
-checksum = "sha256:58ccf5f1792b8a5a88d01bc910ea131a8b3db4a319a17ad5fad75e0845a3e271"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513984"
+checksum = "sha256:5597970380083a340b7983af05a84824b4db1c62b7059c796935b7fd6dc95fd2"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885050"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:58ccf5f1792b8a5a88d01bc910ea131a8b3db4a319a17ad5fad75e0845a3e271"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513984"
+checksum = "sha256:5597970380083a340b7983af05a84824b4db1c62b7059c796935b7fd6dc95fd2"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885050"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.macos-arm64"]
-checksum = "sha256:5aeca67f2283f75235de40d0bd9c0a5bbc5fce23b6d48b3bf9fa1b2db08382ca"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513631"
+checksum = "sha256:e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884643"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.macos-x64"]
-checksum = "sha256:617a3211261b0fc739562f0071aa34e9739797c510208ede8e2977c30903d041"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513912"
+checksum = "sha256:153e03197588204c04fc4c81cc4bafbfa4280222a385e4ee36a87aeec0ae63b4"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884988"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.macos-x64-baseline"]
-checksum = "sha256:617a3211261b0fc739562f0071aa34e9739797c510208ede8e2977c30903d041"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513912"
+checksum = "sha256:153e03197588204c04fc4c81cc4bafbfa4280222a385e4ee36a87aeec0ae63b4"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884988"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.windows-x64"]
-checksum = "sha256:edd61f7f5728a56cc62455386661860bdfc7bab65872f39b0c25bdcc1d8e1beb"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513940"
+checksum = "sha256:297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885003"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.windows-x64-baseline"]
-checksum = "sha256:edd61f7f5728a56cc62455386661860bdfc7bab65872f39b0c25bdcc1d8e1beb"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513940"
+checksum = "sha256:297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885003"
 provenance = "github-attestations"
 
 [[tools."aqua:atuinsh/atuin"]]
@@ -732,75 +732,75 @@ url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455517"
 provenance = "github-attestations"
 
 [[tools."aqua:bootandy/dust"]]
-version = "1.2.7"
+version = "1.2.8"
 backend = "aqua:bootandy/dust"
-specifiers = ["1.2.7"]
+specifiers = ["1.2.8"]
 
 [tools."aqua:bootandy/dust"."platforms.linux-arm64"]
-checksum = "sha256:64496fe9e56dabb379308b3a079816818f6022d0b93638d06206a9144ca795d9"
+checksum = "sha256:261b5232d35313ae02e2a7488be4413fddae8e520a1f6866895a759008130b73"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699455926"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791127957"
 
 [tools."aqua:bootandy/dust"."platforms.linux-arm64-musl"]
-checksum = "sha256:4c8ebaf224179bfd42db45d8a50fd5304bbd89532eda94db684d309c7b734ed6"
+checksum = "sha256:02140655d64a490e1b1486ae4b55ff797c2e69666e1993cc3c42a2885e169d3c"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699455978"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791127133"
 
 [tools."aqua:bootandy/dust"."platforms.linux-x64"]
-checksum = "sha256:ec3bf712c660dcaa5578b996741f5cca36b30c021c1e4b49352b11137a95a96e"
+checksum = "sha256:e727d3c1d7891038a14443657c09586fa33ad77757816709129b0b06cd165c02"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699456259"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791129082"
 
 [tools."aqua:bootandy/dust"."platforms.linux-x64-baseline"]
-checksum = "sha256:ec3bf712c660dcaa5578b996741f5cca36b30c021c1e4b49352b11137a95a96e"
+checksum = "sha256:e727d3c1d7891038a14443657c09586fa33ad77757816709129b0b06cd165c02"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699456259"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791129082"
 
 [tools."aqua:bootandy/dust"."platforms.linux-x64-musl"]
-checksum = "sha256:2f1a1106f1f14c0b684b2f0a5f4482c6d53e07a871df4afc11e3b91ade300b55"
+checksum = "sha256:4480bb9a3936f23cd9a1d5681618821f7f431ae47af0794be99f2baa5a88a60f"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699458387"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791130330"
 
 [tools."aqua:bootandy/dust"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:2f1a1106f1f14c0b684b2f0a5f4482c6d53e07a871df4afc11e3b91ade300b55"
+checksum = "sha256:4480bb9a3936f23cd9a1d5681618821f7f431ae47af0794be99f2baa5a88a60f"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699458387"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791130330"
 
 [tools."aqua:bootandy/dust"."platforms.macos-arm64"]
-checksum = "sha256:38e1b3b4e5e6a5cdb044b5fdb32ea45f18dc78276711796214806f20f7705a99"
+checksum = "sha256:829b1223d968ec84b7e0f2374971f77a9b7443d99a7dfbbaa68bc374a0fe8a93"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699455834"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791128132"
 
 [tools."aqua:bootandy/dust"."platforms.macos-x64"]
-checksum = "sha256:5eef77d18dfd2d1d56d1b3c415bc2d41b5b793bc63b5c7f706005d058a48a363"
+checksum = "sha256:e875ace7b7b5aa06467375c5d297110005c48a9f16c8a38c43981f14d325372f"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699455855"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791129664"
 
 [tools."aqua:bootandy/dust"."platforms.macos-x64-baseline"]
-checksum = "sha256:5eef77d18dfd2d1d56d1b3c415bc2d41b5b793bc63b5c7f706005d058a48a363"
+checksum = "sha256:e875ace7b7b5aa06467375c5d297110005c48a9f16c8a38c43981f14d325372f"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699455855"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791129664"
 
 [tools."aqua:bootandy/dust"."platforms.windows-x64"]
-checksum = "sha256:d07a41521958895e701ad55f342302b7362799d6a328c843e8e2208ba0564c30"
+checksum = "sha256:adfbdab0765c72e5e3a8c43ae9e92f4076cdb30c6364b68817301fb85fe44ecd"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699459326"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791129339"
 
 [tools."aqua:bootandy/dust"."platforms.windows-x64-baseline"]
-checksum = "sha256:d07a41521958895e701ad55f342302b7362799d6a328c843e8e2208ba0564c30"
+checksum = "sha256:adfbdab0765c72e5e3a8c43ae9e92f4076cdb30c6364b68817301fb85fe44ecd"
 checksum_source = "mise-versions"
-url = "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/699459326"
+url = "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/bootandy/dust/releases/assets/791129339"
 
 [[tools."aqua:borghei/ink"]]
 version = "0.15.0"
@@ -3692,75 +3692,75 @@ url = "https://github.com/vercel-labs/agent-browser/releases/download/v0.44.0/ag
 url_api = "https://api.github.com/repos/vercel-labs/agent-browser/releases/assets/784826942"
 
 [[tools."aqua:walles/moor"]]
-version = "2.19.7"
+version = "2.19.8"
 backend = "aqua:walles/moor"
-specifiers = ["2.19.7"]
+specifiers = ["2.19.8"]
 
 [tools."aqua:walles/moor"."platforms.linux-arm64"]
-checksum = "sha256:484bf6d8bb86f54b0fc49114b1ba4b4f2413675a22ae1bb807d9482e40062ba4"
+checksum = "sha256:3d077ebe7e8d89bfbdea22b93143fa7d76bb7df4ea6ceb0827922ada72127aa7"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-linux-arm64"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698826"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-linux-arm64"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234629"
 
 [tools."aqua:walles/moor"."platforms.linux-arm64-musl"]
-checksum = "sha256:484bf6d8bb86f54b0fc49114b1ba4b4f2413675a22ae1bb807d9482e40062ba4"
+checksum = "sha256:3d077ebe7e8d89bfbdea22b93143fa7d76bb7df4ea6ceb0827922ada72127aa7"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-linux-arm64"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698826"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-linux-arm64"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234629"
 
 [tools."aqua:walles/moor"."platforms.linux-x64"]
-checksum = "sha256:a801ef63117717a61d2b22d258ae0196fc399a87dc3f4770e029d5b1bc5a4988"
+checksum = "sha256:8a1869fdf13aec896ee0262f3a3838e58af156be46d988c238e08a0843e1c943"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-linux-amd64"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698938"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-linux-amd64"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234481"
 
 [tools."aqua:walles/moor"."platforms.linux-x64-baseline"]
-checksum = "sha256:a801ef63117717a61d2b22d258ae0196fc399a87dc3f4770e029d5b1bc5a4988"
+checksum = "sha256:8a1869fdf13aec896ee0262f3a3838e58af156be46d988c238e08a0843e1c943"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-linux-amd64"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698938"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-linux-amd64"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234481"
 
 [tools."aqua:walles/moor"."platforms.linux-x64-musl"]
-checksum = "sha256:a801ef63117717a61d2b22d258ae0196fc399a87dc3f4770e029d5b1bc5a4988"
+checksum = "sha256:8a1869fdf13aec896ee0262f3a3838e58af156be46d988c238e08a0843e1c943"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-linux-amd64"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698938"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-linux-amd64"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234481"
 
 [tools."aqua:walles/moor"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:a801ef63117717a61d2b22d258ae0196fc399a87dc3f4770e029d5b1bc5a4988"
+checksum = "sha256:8a1869fdf13aec896ee0262f3a3838e58af156be46d988c238e08a0843e1c943"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-linux-amd64"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698938"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-linux-amd64"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234481"
 
 [tools."aqua:walles/moor"."platforms.macos-arm64"]
-checksum = "sha256:b4774bda250b09746e75edfa4a24f6d496305b848a5208392395d756a748ae1e"
+checksum = "sha256:ec648199b609c3f0cfe37746309905085cc4499a6075f52e3ddb25e22adb6c82"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-darwin-arm64"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698706"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-darwin-arm64"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234750"
 
 [tools."aqua:walles/moor"."platforms.macos-x64"]
-checksum = "sha256:93de5b1b3a2a14713a15730d25258fb59d3166a8326fb0acc96985e4194daa2b"
+checksum = "sha256:06bab2f7b2bab70e6015f7777eabb2b108d7e6032f3d52e48e64d8febdea8fba"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-darwin-amd64"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698770"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-darwin-amd64"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234697"
 
 [tools."aqua:walles/moor"."platforms.macos-x64-baseline"]
-checksum = "sha256:93de5b1b3a2a14713a15730d25258fb59d3166a8326fb0acc96985e4194daa2b"
+checksum = "sha256:06bab2f7b2bab70e6015f7777eabb2b108d7e6032f3d52e48e64d8febdea8fba"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-darwin-amd64"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698770"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-darwin-amd64"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234697"
 
 [tools."aqua:walles/moor"."platforms.windows-x64"]
-checksum = "sha256:af68b1cff597a9bf6fefbe76c656fea00422ac17511b136a7b32fe53cea5f0da"
+checksum = "sha256:6a44196d88f6de22013bf7c5c330f238451155cd8d171513388e1743263f6412"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-windows-amd64.exe"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698616"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-windows-amd64.exe"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234793"
 
 [tools."aqua:walles/moor"."platforms.windows-x64-baseline"]
-checksum = "sha256:af68b1cff597a9bf6fefbe76c656fea00422ac17511b136a7b32fe53cea5f0da"
+checksum = "sha256:6a44196d88f6de22013bf7c5c330f238451155cd8d171513388e1743263f6412"
 checksum_source = "mise-versions"
-url = "https://github.com/walles/moor/releases/download/v2.19.7/moor-v2.19.7-windows-amd64.exe"
-url_api = "https://api.github.com/repos/walles/moor/releases/assets/747698616"
+url = "https://github.com/walles/moor/releases/download/v2.19.8/moor-v2.19.8-windows-amd64.exe"
+url_api = "https://api.github.com/repos/walles/moor/releases/assets/790234793"
 
 [[tools."aqua:zellij-org/zellij"]]
 version = "0.46.1"
@@ -4088,74 +4088,74 @@ url = "https://github.com/angristan/fast-resume/releases/download/v2.14.5/fast-r
 url_api = "https://api.github.com/repos/angristan/fast-resume/releases/assets/773526807"
 
 [[tools."github:anthropics/claude-code"]]
-version = "2.1.331"
+version = "2.1.332"
 backend = "github:anthropics/claude-code"
-specifiers = ["v2.1.331"]
+specifiers = ["v2.1.332"]
 
 [tools."github:anthropics/claude-code"."platforms.linux-arm64"]
-checksum = "sha256:5b0eda499ef17ad35cf43061dfcbf5067cd6f210aa76c48d61fecae2b70d41f8"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084271"
+checksum = "sha256:e9378099be748c8dd473884ec47cf8eea5dfcc3ae70cfaeba2695d06846d28f2"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036289"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.linux-arm64-musl"]
-checksum = "sha256:a29f1cf13b4c5162573d404789e3845c4136a2b6adcc6c37292d8ef9ecff710f"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084260"
+checksum = "sha256:4c06188bf07f158fa3abcbb42332ee295b2bec5ae910fd9990c1b6a8301435ee"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036290"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.linux-x64"]
-checksum = "sha256:9f5a726b25eb1d3b7d04082eb12f308c834edbfad66ad6292fffb88856b53f1f"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084543"
+checksum = "sha256:cab5bc60de00f7238b7974d281db4c177385490744ee44b329f6509e1606ca3c"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036647"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.linux-x64-baseline"]
-checksum = "sha256:9f5a726b25eb1d3b7d04082eb12f308c834edbfad66ad6292fffb88856b53f1f"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084543"
+checksum = "sha256:cab5bc60de00f7238b7974d281db4c177385490744ee44b329f6509e1606ca3c"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036647"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.linux-x64-musl"]
-checksum = "sha256:f84502ff6c987489e78dc9307c059807c056e77d128d3f6470d1dd95517413c3"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084264"
+checksum = "sha256:d1051affbf07ea5073390ca58ca2b8851fa6bbe17824673bef344280e7d28c24"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036294"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:f84502ff6c987489e78dc9307c059807c056e77d128d3f6470d1dd95517413c3"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084264"
+checksum = "sha256:d1051affbf07ea5073390ca58ca2b8851fa6bbe17824673bef344280e7d28c24"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036294"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.macos-arm64"]
-checksum = "sha256:bed0f99361aaa41932d6d893eef35b02133b7a652e4c1dd845907bdb67908f82"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084261"
+checksum = "sha256:96d9c674ec1da19b96d1f143129f1a032f65b5991421aeac8d2f1bd4c3881c69"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036291"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.macos-x64"]
-checksum = "sha256:64efccebe2161c489b5b970902ffe7d6952aac810a9d65dc89f78c29906e88c0"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084268"
+checksum = "sha256:be892b18103dbfb5bac905fdfa910d19dde90696b4b5ac7854f343b5bce5a2de"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036288"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.macos-x64-baseline"]
-checksum = "sha256:64efccebe2161c489b5b970902ffe7d6952aac810a9d65dc89f78c29906e88c0"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084268"
+checksum = "sha256:be892b18103dbfb5bac905fdfa910d19dde90696b4b5ac7854f343b5bce5a2de"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036288"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.windows-x64"]
-checksum = "sha256:1de4e9dc9fea507cce988d27b1efae3baf9ef51120bc33fe8106e43109a2b8d9"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084591"
+checksum = "sha256:eafee4d453b21d5b4bd15fd185bf02a47e0144df9b58dabb8f21b56a86a7bee1"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036669"
 provenance = "github-attestations"
 
 [tools."github:anthropics/claude-code"."platforms.windows-x64-baseline"]
-checksum = "sha256:1de4e9dc9fea507cce988d27b1efae3baf9ef51120bc33fe8106e43109a2b8d9"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.331/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/784084591"
+checksum = "sha256:eafee4d453b21d5b4bd15fd185bf02a47e0144df9b58dabb8f21b56a86a7bee1"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036669"
 provenance = "github-attestations"
 
 [[tools."github:aquaproj/aqua"]]
@@ -4230,74 +4230,74 @@ url_api = "https://api.github.com/repos/aquaproj/aqua/releases/assets/711375037"
 provenance = "github-attestations"
 
 [[tools."github:backnotprop/plannotator"]]
-version = "0.29.3"
+version = "0.29.4"
 backend = "github:backnotprop/plannotator"
-specifiers = ["v0.29.3"]
+specifiers = ["v0.29.4"]
 
 [tools."github:backnotprop/plannotator"."platforms.linux-arm64"]
-checksum = "sha256:e60088233bf3131b9c0d345db47c860cc459f7c5270edf845e9f21f9139760cb"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-linux-arm64.tar.xz"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568936"
+checksum = "sha256:0d585c6e416b0245416d0b2fae57c7f635e7021f65b32d647d33304c00e763a7"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-linux-arm64.tar.xz"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441407"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.linux-arm64-musl"]
-checksum = "sha256:e60088233bf3131b9c0d345db47c860cc459f7c5270edf845e9f21f9139760cb"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-linux-arm64.tar.xz"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568936"
+checksum = "sha256:0d585c6e416b0245416d0b2fae57c7f635e7021f65b32d647d33304c00e763a7"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-linux-arm64.tar.xz"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441407"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.linux-x64"]
-checksum = "sha256:3bc904eadee006393eee05c4439e2b2fa180a1db8126e03ae9403af3bcac98b0"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-linux-x64.tar.xz"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568914"
+checksum = "sha256:cb72050aee4856302770ac5357d0ecc461147433aa5930f1fab776df3ce8560e"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-linux-x64.tar.xz"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441396"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.linux-x64-baseline"]
-checksum = "sha256:3bc904eadee006393eee05c4439e2b2fa180a1db8126e03ae9403af3bcac98b0"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-linux-x64.tar.xz"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568914"
+checksum = "sha256:cb72050aee4856302770ac5357d0ecc461147433aa5930f1fab776df3ce8560e"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-linux-x64.tar.xz"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441396"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.linux-x64-musl"]
-checksum = "sha256:3bc904eadee006393eee05c4439e2b2fa180a1db8126e03ae9403af3bcac98b0"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-linux-x64.tar.xz"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568914"
+checksum = "sha256:cb72050aee4856302770ac5357d0ecc461147433aa5930f1fab776df3ce8560e"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-linux-x64.tar.xz"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441396"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:3bc904eadee006393eee05c4439e2b2fa180a1db8126e03ae9403af3bcac98b0"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-linux-x64.tar.xz"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568914"
+checksum = "sha256:cb72050aee4856302770ac5357d0ecc461147433aa5930f1fab776df3ce8560e"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-linux-x64.tar.xz"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441396"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.macos-arm64"]
-checksum = "sha256:a62f0afe4daa9895f6a4641fc8238238ab4e6cf088d885f28b82a32212161e98"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-darwin-arm64.tar.xz"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568926"
+checksum = "sha256:90fd729a9c51f1212ac0c2b13ab3cfe4a32185627fb2b8754a49b6c8f04ba0be"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-darwin-arm64.tar.xz"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441406"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.macos-x64"]
-checksum = "sha256:889a94d6c2ae3e8e90302295fd3d6b8b46dfabd029d53c46c66bfa5d7de00a50"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-darwin-x64.tar.xz"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568944"
+checksum = "sha256:2edd507e5b36ae81a647242e41a57b6c414d900cc6855fe0a4c86e9976beba4f"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-darwin-x64.tar.xz"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441398"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.macos-x64-baseline"]
-checksum = "sha256:889a94d6c2ae3e8e90302295fd3d6b8b46dfabd029d53c46c66bfa5d7de00a50"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-darwin-x64.tar.xz"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568944"
+checksum = "sha256:2edd507e5b36ae81a647242e41a57b6c414d900cc6855fe0a4c86e9976beba4f"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-darwin-x64.tar.xz"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441398"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.windows-x64"]
-checksum = "sha256:f1a277b041773eea37ac86bdc5bfa8d2404298c2a529c5458603b316284d7a8f"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-win32-x64.exe"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568917"
+checksum = "sha256:356acda0288f5668f5ce4a14c202c36a7ae6f8e9d47a7e848603d6744628fc41"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-win32-x64.exe"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441385"
 provenance = "github-attestations"
 
 [tools."github:backnotprop/plannotator"."platforms.windows-x64-baseline"]
-checksum = "sha256:f1a277b041773eea37ac86bdc5bfa8d2404298c2a529c5458603b316284d7a8f"
-url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.3/plannotator-win32-x64.exe"
-url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/783568917"
+checksum = "sha256:356acda0288f5668f5ce4a14c202c36a7ae6f8e9d47a7e848603d6744628fc41"
+url = "https://github.com/backnotprop/plannotator/releases/download/v0.29.4/plannotator-win32-x64.exe"
+url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/790441385"
 provenance = "github-attestations"
 
 [[tools."github:cesarferreira/stax"]]
@@ -5558,49 +5558,49 @@ checksum = "sha256:178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1
 url = "https://dl.google.com/go/go1.27.4.windows-amd64.zip"
 
 [[tools."http:droid"]]
-version = "1.20.0"
+version = "1.21.1"
 backend = "http:droid"
-specifiers = ["1.20.0"]
+specifiers = ["1.21.1"]
 unsupported_platforms = [
     "windows-x64",
     "windows-x64-baseline",
 ]
 
 [tools."http:droid"."platforms.linux-arm64"]
-checksum = "sha256:31c2a6d20508565a4008f4b77efb78595d2006f16f3de37b1e5f8bc37be1b649"
-url = "https://downloads.factory.ai/factory-cli/releases/1.20.0/linux/arm64/droid"
+checksum = "sha256:247b19386cbb880c886b7d34e02e3d4bddb093e0936b04169276787f51079096"
+url = "https://downloads.factory.ai/factory-cli/releases/1.21.1/linux/arm64/droid"
 
 [tools."http:droid"."platforms.linux-arm64-musl"]
-checksum = "sha256:31c2a6d20508565a4008f4b77efb78595d2006f16f3de37b1e5f8bc37be1b649"
-url = "https://downloads.factory.ai/factory-cli/releases/1.20.0/linux/arm64/droid"
+checksum = "sha256:247b19386cbb880c886b7d34e02e3d4bddb093e0936b04169276787f51079096"
+url = "https://downloads.factory.ai/factory-cli/releases/1.21.1/linux/arm64/droid"
 
 [tools."http:droid"."platforms.linux-x64"]
-checksum = "sha256:bedf361354f8ee9ae40abab12bf44d5b3c1f4608cde0581894addeb938a6b872"
-url = "https://downloads.factory.ai/factory-cli/releases/1.20.0/linux/x64/droid"
+checksum = "sha256:a7c985f7945884a722042c8574114316a286f9c72f215dd9ac97bf426acefe26"
+url = "https://downloads.factory.ai/factory-cli/releases/1.21.1/linux/x64/droid"
 
 [tools."http:droid"."platforms.linux-x64-baseline"]
-checksum = "sha256:bedf361354f8ee9ae40abab12bf44d5b3c1f4608cde0581894addeb938a6b872"
-url = "https://downloads.factory.ai/factory-cli/releases/1.20.0/linux/x64/droid"
+checksum = "sha256:a7c985f7945884a722042c8574114316a286f9c72f215dd9ac97bf426acefe26"
+url = "https://downloads.factory.ai/factory-cli/releases/1.21.1/linux/x64/droid"
 
 [tools."http:droid"."platforms.linux-x64-musl"]
-checksum = "sha256:bedf361354f8ee9ae40abab12bf44d5b3c1f4608cde0581894addeb938a6b872"
-url = "https://downloads.factory.ai/factory-cli/releases/1.20.0/linux/x64/droid"
+checksum = "sha256:a7c985f7945884a722042c8574114316a286f9c72f215dd9ac97bf426acefe26"
+url = "https://downloads.factory.ai/factory-cli/releases/1.21.1/linux/x64/droid"
 
 [tools."http:droid"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:bedf361354f8ee9ae40abab12bf44d5b3c1f4608cde0581894addeb938a6b872"
-url = "https://downloads.factory.ai/factory-cli/releases/1.20.0/linux/x64/droid"
+checksum = "sha256:a7c985f7945884a722042c8574114316a286f9c72f215dd9ac97bf426acefe26"
+url = "https://downloads.factory.ai/factory-cli/releases/1.21.1/linux/x64/droid"
 
 [tools."http:droid"."platforms.macos-arm64"]
-checksum = "sha256:75de88eedead121c340479607a4c110887e29d03d0b286d5c242088c477986c7"
-url = "https://downloads.factory.ai/factory-cli/releases/1.20.0/darwin/arm64/droid"
+checksum = "sha256:3b1390a50cb469185cc19f7156798188de70ca5ea356983baf0f56790633c41b"
+url = "https://downloads.factory.ai/factory-cli/releases/1.21.1/darwin/arm64/droid"
 
 [tools."http:droid"."platforms.macos-x64"]
-checksum = "sha256:0be6b7e9fd6ee3c60e862adc4d5d834ec52f07582df4f6c8eed64727ad1f13ab"
-url = "https://downloads.factory.ai/factory-cli/releases/1.20.0/darwin/x64/droid"
+checksum = "sha256:6581196b2ce9465f7f752c44d5e3e8b75da0808026996b8f2e205a9ce89c1789"
+url = "https://downloads.factory.ai/factory-cli/releases/1.21.1/darwin/x64/droid"
 
 [tools."http:droid"."platforms.macos-x64-baseline"]
-checksum = "sha256:0be6b7e9fd6ee3c60e862adc4d5d834ec52f07582df4f6c8eed64727ad1f13ab"
-url = "https://downloads.factory.ai/factory-cli/releases/1.20.0/darwin/x64/droid"
+checksum = "sha256:6581196b2ce9465f7f752c44d5e3e8b75da0808026996b8f2e205a9ce89c1789"
+url = "https://downloads.factory.ai/factory-cli/releases/1.21.1/darwin/x64/droid"
 
 [[tools.node]]
 version = "26.13.1"
