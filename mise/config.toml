@@ -68,7 +68,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:twpayne/chezmoi" = "2.74.2"
 #  https://code.claude.com/docs
 #  https://github.com/anthropics/claude-code/
-"github:anthropics/claude-code" = "v2.1.331"
+"github:anthropics/claude-code" = "v2.1.332"
 # GitHub's official command line tool
 #   https://github.com/cli/cli
 "aqua:cli/cli" = "2.105.0"
@@ -94,7 +94,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:direnv/direnv" = "2.38.2"
 #  more intuitive version of du in rust
 #   https://github.com/bootandy/dust/
-"aqua:bootandy/dust" = "1.2.7"
+"aqua:bootandy/dust" = "1.2.8"
 # diff tool for YAML files, and sometimes JSON
 #  https://github.com/homeport/dyff
 "aqua:homeport/dyff" = "1.12.0"
@@ -192,7 +192,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Moor is a pager. It's designed to just do the right thing
 # without any configuration.
 #  https://github.com/walles/moor
-"aqua:walles/moor" = "2.19.7"
+"aqua:walles/moor" = "2.19.8"
 #   https://github.com/neovim/neovim
 "aqua:neovim/neovim" = "0.12.6"
 # Capability-based sandboxes with fine-grained policies. Brokering access
@@ -213,7 +213,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Annotate and review coding agent plans and code diffs visually, 
 # share with your team, send feedback to agents with one click.
 #  https://github.com/backnotprop/plannotator
-"github:backnotprop/plannotator" = "v0.29.3"
+"github:backnotprop/plannotator" = "v0.29.4"
 # Document review runtime for the hook-free Herdr Annotate plugin
 #   https://github.com/plannotator/plannotator-tui
 "github:plannotator/plannotator-tui" = { version = "v0.9.9", bin = "plannotator-tui", os = [
@@ -266,7 +266,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "github:agavra/tuicr" = "v0.30.0"
 # Python package and tool manager
 #  https://github.com/astral-sh/uv
-"aqua:astral-sh/uv" = "0.13.9"
+"aqua:astral-sh/uv" = "0.13.10"
 # Stax setup uses Worktrunk's clone-aware copy-ignored command.
 "github:max-sixty/worktrunk" = "v0.83.0"
 # Blazing fast terminal file manager
@@ -307,7 +307,7 @@ amazon-ecr-credential-helper = "0.13.0"
 #  https://docs.factory.ai/droid-cli/cli-reference
 # renovate: datasource=npm depName=droid
 [tools."http:droid"]
-version = "1.20.0"
+version = "1.21.1"
 bin = "droid"
 
 [tools."http:droid".platforms]
