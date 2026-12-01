@@ -2397,6 +2397,40 @@
                 ]
               }
             ]
+          },
+          {
+            "description": "Built-in Caps+Shift+Comma/Period stacks and unstacks Niri windows",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": { "key_code": "comma", "modifiers": { "mandatory": ["right_control", "shift"], "optional": [] } },
+                "to": [{ "key_code": "f19", "modifiers": ["left_control", "left_shift", "left_command"], "repeat": false }],
+                "conditions": [{ "type": "device_if", "identifiers": [{ "is_built_in_keyboard": true, "is_keyboard": true }] }]
+              },
+              {
+                "type": "basic",
+                "from": { "key_code": "period", "modifiers": { "mandatory": ["right_control", "shift"], "optional": [] } },
+                "to": [{ "key_code": "f20", "modifiers": ["left_control", "left_shift", "left_command"], "repeat": false }],
+                "conditions": [{ "type": "device_if", "identifiers": [{ "is_built_in_keyboard": true, "is_keyboard": true }] }]
+              }
+            ]
+          },
+          {
+            "description": "Voyager only: left Command+left Shift+Comma/Period stacks and unstacks Niri windows",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": { "key_code": "comma", "modifiers": { "mandatory": ["left_command", "left_shift"], "optional": [] } },
+                "to": [{ "key_code": "f19", "modifiers": ["left_control", "left_shift", "left_command"], "repeat": false }],
+                "conditions": [{ "type": "device_if", "identifiers": [{ "vendor_id": 12951, "product_id": 6519, "is_keyboard": true }] }]
+              },
+              {
+                "type": "basic",
+                "from": { "key_code": "period", "modifiers": { "mandatory": ["left_command", "left_shift"], "optional": [] } },
+                "to": [{ "key_code": "f20", "modifiers": ["left_control", "left_shift", "left_command"], "repeat": false }],
+                "conditions": [{ "type": "device_if", "identifiers": [{ "vendor_id": 12951, "product_id": 6519, "is_keyboard": true }] }]
+              }
+            ]
           }
         ]
       }

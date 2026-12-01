@@ -12,7 +12,7 @@
   ],
   "keymap": [
     {
-      "name": "Built-in Caps navigation only; select the Linux device before starting",
+      "name": "Built-in Caps navigation and stacking; select the Linux device before starting",
       "device": {
         "only": ["REPLACE_WITH_LINUX_BUILT_IN_DEVICE_NAME"],
         "not": ["ids:0x3297:0x1977"]
@@ -35,6 +35,8 @@
         "F24-Ctrl-Shift-Up": "Super-Shift-Up",
         "F24-Ctrl-Shift-L": "Super-Shift-Right",
         "F24-Ctrl-Shift-Right": "Super-Shift-Right",
+        "F24-Ctrl-Shift-Comma": "Super-Shift-Comma",
+        "F24-Ctrl-Shift-Dot": "Super-Shift-Dot",
         "F24-Ctrl-Super-H": "Super-Ctrl-Left",
         "F24-Ctrl-Super-Left": "Super-Ctrl-Left",
         "F24-Ctrl-Super-J": "Super-Ctrl-Down",

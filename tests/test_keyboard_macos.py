@@ -94,7 +94,7 @@ class MacKeyboardTests(unittest.TestCase):
         )
 
     def test_exact_inputs_device_scopes_and_terminal_exception(self):
-        self.assertEqual(len(self.rules), 17)
+        self.assertEqual(len(self.rules), 19)
         expected = [
             (
                 ["left_arrow", "right_arrow", "down_arrow", "up_arrow"],

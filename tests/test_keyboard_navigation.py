@@ -16,6 +16,24 @@ DIRECTIONS = {
     "k": ("up_arrow", "Up", "up", "f15"),
     "l": ("right_arrow", "Right", "right", "f16"),
 }
+STACK_ACTIONS = (
+    (
+        "comma",
+        "Comma",
+        "Comma",
+        "consumeWindowIntoColumn",
+        "consume-window-into-column",
+        "f19",
+    ),
+    (
+        "period",
+        "Dot",
+        "Period",
+        "expelWindowFromColumn",
+        "expel-window-from-column",
+        "f20",
+    ),
+)
 
 
 class NavigationTests(unittest.TestCase):
@@ -94,6 +112,46 @@ class NavigationTests(unittest.TestCase):
         config = tomllib.loads((CONFIG / "omniwm/settings.toml").read_text())
         self.assertIs(config["focus"]["followsWindowToMonitor"], True)
 
+    def test_mac_stack_routes_use_private_nonrepeating_outputs(self):
+        punctuation = [
+            m
+            for rule in self.rules
+            for m in rule["manipulators"]
+            if m["from"].get("key_code") in {"comma", "period"}
+        ]
+        expected = []
+        for key, _, _, action, _, output in STACK_ACTIONS:
+            for device, modifiers in (
+                (BUILT_IN, ["right_control", "shift"]),
+                (VOYAGER, ["left_command", "left_shift"]),
+            ):
+                expected.append(
+                    {
+                        "type": "basic",
+                        "from": {
+                            "key_code": key,
+                            "modifiers": {"mandatory": modifiers, "optional": []},
+                        },
+                        "to": [
+                            {
+                                "key_code": output,
+                                "modifiers": [
+                                    "left_control",
+                                    "left_shift",
+                                    "left_command",
+                                ],
+                                "repeat": False,
+                            }
+                        ],
+                        "conditions": [{"type": "device_if", "identifiers": [device]}],
+                    }
+                )
+            binding = f"Control+Shift+Command+{output.upper()}"
+            self.assertEqual(self.bindings[action], binding)
+            self.assertEqual(list(self.bindings.values()).count(binding), 1)
+        self.assertCountEqual(punctuation, expected)
+        self.assertEqual(self.bindings["cycleSizeBackward"], "Option+Comma")
+
     def test_mac_no_duplicate_inputs_or_option_navigation_ownership(self):
         inputs = set()
         for rule in self.rules:
@@ -162,6 +220,8 @@ class NavigationTests(unittest.TestCase):
                     ("-Super-Shift", "Super-Ctrl-Shift"),
                 ):
                     expected[f"F24-Ctrl{modifiers}-{key}"] = f"{output}-{arrow}"
+        for _, key, _, _, _, _ in STACK_ACTIONS:
+            expected[f"F24-Ctrl-Shift-{key}"] = f"Super-Shift-{key}"
         self.assertEqual(keymap["remap"], expected)
         # Every output reaches the corresponding native Voyager binding.
         for output in expected.values():
@@ -171,7 +231,15 @@ class NavigationTests(unittest.TestCase):
             for modifier in ("Shift", "Ctrl"):
                 if modifier in modifiers:
                     prefix += f"+{modifier}"
-            self.assertIn(f"{prefix}+{parts[-1]}", self.niri)
+            key = "Period" if parts[-1] == "Dot" else parts[-1]
+            self.assertIn(f"{prefix}+{key}", self.niri)
+
+    def test_linux_stack_actions_keep_semantics_on_shifted_punctuation(self):
+        for _, _, key, _, action, _ in STACK_ACTIONS:
+            self.assertEqual(self.niri[f"Mod+Shift+{key}"], action)
+            self.assertNotIn(f"Mod+{key}", self.niri)
+        self.assertEqual(self.niri["Mod+BracketLeft"], "consume-or-expel-window-left")
+        self.assertEqual(self.niri["Mod+BracketRight"], "consume-or-expel-window-right")
 
 
 if __name__ == "__main__":

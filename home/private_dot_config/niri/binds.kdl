@@ -118,8 +118,8 @@ binds {
     Mod+Ctrl+9 { move-column-to-workspace 9; }
 
     // Layout
-    Mod+Comma { consume-window-into-column; }
-    Mod+Period { expel-window-from-column; }
+    Mod+Shift+Comma { consume-window-into-column; }
+    Mod+Shift+Period { expel-window-from-column; }
     Mod+BracketLeft { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
     Mod+T { toggle-column-tabbed-display; }
