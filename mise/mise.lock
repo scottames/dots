@@ -809,69 +809,69 @@ specifiers = ["0.15.0"]
 
 [tools."aqua:borghei/ink"."platforms.linux-arm64"]
 checksum = "sha256:6c813967af71193eeab548c3af7209f79ca9b57b7f790ac25f5ff09c3f038bd1"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-linux-arm64"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629213"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.linux-arm64-musl"]
 checksum = "sha256:6c813967af71193eeab548c3af7209f79ca9b57b7f790ac25f5ff09c3f038bd1"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-linux-arm64"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629213"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.linux-x64"]
 checksum = "sha256:138472bd7b8eaad12c1c3e2b418b54027cd39583d880971bd638793871f2b312"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-linux-amd64"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629222"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.linux-x64-baseline"]
 checksum = "sha256:138472bd7b8eaad12c1c3e2b418b54027cd39583d880971bd638793871f2b312"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-linux-amd64"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629222"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.linux-x64-musl"]
 checksum = "sha256:138472bd7b8eaad12c1c3e2b418b54027cd39583d880971bd638793871f2b312"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-linux-amd64"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629222"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:138472bd7b8eaad12c1c3e2b418b54027cd39583d880971bd638793871f2b312"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-linux-amd64"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629222"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.macos-arm64"]
 checksum = "sha256:cfb2b95cdf209273cfdd594bb5a9d34daf1f386b23450f36517eaf45c43a6b67"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-macos-arm64"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629214"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.macos-x64"]
 checksum = "sha256:e42f4f7c5aab1044f7f5822bb419c7dcadabed24739d4d683e434f4df2b9923a"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-macos-amd64"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629217"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.macos-x64-baseline"]
 checksum = "sha256:e42f4f7c5aab1044f7f5822bb419c7dcadabed24739d4d683e434f4df2b9923a"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-macos-amd64"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629217"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.windows-x64"]
 checksum = "sha256:8bfd482ce66326879e6dece098add8ab8fe565725ee98285700b54811b8463fa"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-windows-amd64.exe"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629207"
+provenance = "github-attestations"
 
 [tools."aqua:borghei/ink"."platforms.windows-x64-baseline"]
 checksum = "sha256:8bfd482ce66326879e6dece098add8ab8fe565725ee98285700b54811b8463fa"
-checksum_source = "mise-versions"
 url = "https://github.com/borghei/ink/releases/download/v0.15.0/ink-windows-amd64.exe"
 url_api = "https://api.github.com/repos/borghei/ink/releases/assets/724629207"
+provenance = "github-attestations"
 
 [[tools."aqua:casey/just"]]
 version = "1.59.0"
@@ -1491,6 +1491,18 @@ checksum = "sha256:91ad9ce96e156065ba2c751a7392ee748fa8e49b063e14d7203df6e957c21
 checksum_source = "mise-versions"
 url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-amd64"
 url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455432"
+
+[tools."aqua:direnv/direnv"."platforms.windows-x64"]
+checksum = "sha256:62a6a16a3473b8e03c2cdc4e2099655bd4284f6da92122b96d78cdce724d4064"
+checksum_source = "mise-versions"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.windows-amd64.exe"
+url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455613"
+
+[tools."aqua:direnv/direnv"."platforms.windows-x64-baseline"]
+checksum = "sha256:62a6a16a3473b8e03c2cdc4e2099655bd4284f6da92122b96d78cdce724d4064"
+checksum_source = "mise-versions"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.windows-amd64.exe"
+url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455613"
 
 [[tools."aqua:dlvhdr/diffnav"]]
 version = "0.13.1"
@@ -3841,46 +3853,57 @@ specifiers = ["1.4.5"]
 [tools.bun."platforms.linux-arm64"]
 checksum = "sha256:18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766782468"
 
 [tools.bun."platforms.linux-arm64-musl"]
 checksum = "sha256:d655765d3a0c0fdf707e27c7aa1a4f2c84f1bbc1f759db7e6e3d3c5be414396c"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64-musl.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766782668"
 
 [tools.bun."platforms.linux-x64"]
 checksum = "sha256:94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766782581"
 
 [tools.bun."platforms.linux-x64-baseline"]
 checksum = "sha256:dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766783535"
 
 [tools.bun."platforms.linux-x64-musl"]
 checksum = "sha256:9b6bdba1fa0914b6adfe48e4438212e2c106d9199b77ba642a9b8a3968a49a59"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766782734"
 
 [tools.bun."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766783603"
 
 [tools.bun."platforms.macos-arm64"]
 checksum = "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766782467"
 
 [tools.bun."platforms.macos-x64"]
 checksum = "sha256:a4972e778cce4b6a194d7d289f326aa61576d71d80b7a53e9da2f3739566e5fd"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766782470"
 
 [tools.bun."platforms.macos-x64-baseline"]
 checksum = "sha256:fb0121739a7e80e7511b6bfe4d2116422b48ba18a013acadef0c425348e95891"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766783409"
 
 [tools.bun."platforms.windows-x64"]
 checksum = "sha256:815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766783153"
 
 [tools.bun."platforms.windows-x64-baseline"]
 checksum = "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1d4b"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766783865"
 
 [[tools."github:ZenNotes/tui"]]
 version = "0.18.2"
