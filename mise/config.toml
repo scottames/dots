@@ -34,11 +34,11 @@ OPENCODE_DISABLE_AUTOUPDATE = "1"
 
 bun = "1.4.5"
 go = "1.27.4"
-node = "26.13.1"
+node = "26.14.0"
 # Locked yamllint dependencies need wheels; do not inherit the host Python.
 python = "3.14"
-rust = "1.100.0"
-usage = "7.4.1"
+rust = "1.100.1"
+usage = "7.5.0"
 
 ## tools
 
@@ -47,7 +47,7 @@ usage = "7.4.1"
 amazon-ecr-credential-helper = "0.13.0"
 # Browser automation CLI for AI agents
 #  https://github.com/vercel-labs/agent-browser
-"aqua:vercel-labs/agent-browser" = "0.44.0"
+"aqua:vercel-labs/agent-browser" = "0.45.0"
 # A CLI tool for code structural search, lint and rewriting
 #  https://github.com/ast-grep/ast-grep
 "aqua:ast-grep/ast-grep" = "0.51.3"
@@ -62,22 +62,22 @@ amazon-ecr-credential-helper = "0.13.0"
 "github:erikjuhani/basalt" = "basalt/v0.12.5"
 # cat clone with wings
 #   https://github.com/sharkdp/bat
-"aqua:sharkdp/bat" = "0.26.1"
+"aqua:sharkdp/bat" = "0.27.0"
 # manage your dotfiles across multiple diverse machines, securely
 #   https://github.com/twpayne/chezmoi
 "aqua:twpayne/chezmoi" = "2.74.2"
 #  https://code.claude.com/docs
 #  https://github.com/anthropics/claude-code/
-"github:anthropics/claude-code" = "v2.1.332"
+"github:anthropics/claude-code" = "v2.1.333"
 # GitHub's official command line tool
 #   https://github.com/cli/cli
-"aqua:cli/cli" = "2.105.0"
+"aqua:cli/cli" = "2.106.0"
 # OpenAI's Lightweight coding agent that runs in your terminal
 #  https://github.com/openai/codex
 "aqua:openai/codex" = "rust-v0.172.0"
 # Context7 Platform - Up-to-date code documentation for LLMs and AI code editors
 #  https://github.com/upstash/context7
-"npm:ctx7" = "0.13.0"
+"npm:ctx7" = "0.13.1"
 # crane - a tool for managing container images
 #  https://github.com/google/go-containerregistry/blob/main/cmd/crane/doc/crane.md
 "aqua:google/go-containerregistry" = "0.22.1"
@@ -86,7 +86,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:dagger/dagger" = "0.21.12"
 # syntax-highlighting pager for git, diff, grep, and blame output
 #   https://github.com/dandavison/delta
-"aqua:dandavison/delta" = "0.22.0"
+"aqua:dandavison/delta" = "0.23.0"
 # A git diff pager based on delta but with a file tree, à la GitHub
 #  https://github.com/dlvhdr/diffnav
 "aqua:dlvhdr/diffnav" = "0.13.1"
@@ -105,10 +105,10 @@ amazon-ecr-credential-helper = "0.13.0"
 # A maintained, feature-rich and performance oriented, neofetch like
 # system information tool.
 #  https://github.com/fastfetch-cli/fastfetch
-"aqua:fastfetch-cli/fastfetch" = "2.71.0"
+"aqua:fastfetch-cli/fastfetch" = "2.72.0"
 # Find that one coding agent session you want to get back to!
 #  https://github.com/angristan/fast-resume
-"github:angristan/fast-resume" = "v2.14.5"
+"github:angristan/fast-resume" = "v2.15.2"
 # better find
 #   https://github.com/sharkdp/fd
 "aqua:sharkdp/fd" = "10.5.2"
@@ -123,7 +123,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:int128/ghcp" = "1.15.3"
 # tui dashboard for GitHub
 #   https://github.com/dlvhdr/gh-dash
-"github:dlvhdr/gh-dash" = "v4.26.3"
+"github:dlvhdr/gh-dash" = "v4.27.0"
 # A Blazingly Fast Terminal UI for GitHub Actions
 #  https://github.com/dlvhdr/gh-enhance
 "github:dlvhdr/gh-enhance" = "v0.8.1"
@@ -141,9 +141,9 @@ amazon-ecr-credential-helper = "0.13.0"
 "github:kitlangton/ghui" = "v0.9.1"
 # render markdown on the CLI, with pizzazz!
 #   https://github.com/charmbracelet/glow
-"aqua:charmbracelet/glow" = "3.0.0"
+"aqua:charmbracelet/glow" = "3.1.0"
 # graphite.dev
-"npm:@withgraphite/graphite-cli" = "1.8.6"
+"npm:@withgraphite/graphite-cli" = "1.8.7"
 # tool for glamorous shell scripts
 #   https://github.com/charmbracelet/gum
 "aqua:charmbracelet/gum" = "2.0.2"
@@ -184,7 +184,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # lightning-fast, keyboard-focused, yazi-inspired terminal user interface for
 # navigating and managing Kubernetes clusters
 #  https://github.com/janosmiko/lfk
-"github:janosmiko/lfk" = "v0.19.20"
+"github:janosmiko/lfk" = "v0.19.22"
 # linear without leaving the command line: list, start, and create PRs for
 # linear issues. agent friendly.
 #  https://github.com/schpet/linear-cli
@@ -192,7 +192,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Moor is a pager. It's designed to just do the right thing
 # without any configuration.
 #  https://github.com/walles/moor
-"aqua:walles/moor" = "2.19.8"
+"aqua:walles/moor" = "2.19.9"
 #   https://github.com/neovim/neovim
 "aqua:neovim/neovim" = "0.12.6"
 # Capability-based sandboxes with fine-grained policies. Brokering access
@@ -213,7 +213,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Annotate and review coding agent plans and code diffs visually, 
 # share with your team, send feedback to agents with one click.
 #  https://github.com/backnotprop/plannotator
-"github:backnotprop/plannotator" = "v0.29.4"
+"github:backnotprop/plannotator" = "v0.29.10"
 # Document review runtime for the hook-free Herdr Annotate plugin
 #   https://github.com/plannotator/plannotator-tui
 "github:plannotator/plannotator-tui" = { version = "v0.9.9", bin = "plannotator-tui", os = [
@@ -238,7 +238,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # The fastest stacked-branch workflow for Git.
 # Interactive TUI, smart PRs, safe undo.
 #   https://github.com/cesarferreira/stax
-"github:cesarferreira/stax" = "v0.121.0"
+"github:cesarferreira/stax" = "v0.122.0"
 # multi pod and container log tailing for kubernetes
 #   https://github.com/stern/stern
 "aqua:stern/stern" = "1.35.0"
@@ -257,7 +257,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # workspace manager for your temporary experiments
 #  https://github.com/tassiovirginio/try-rs
 # Upstream publishes Linux x64 and Windows x64 binaries only; Homebrew provides macOS.
-"github:tassiovirginio/try-rs" = { version = "v1.7.15", os = [
+"github:tassiovirginio/try-rs" = { version = "v1.7.17", os = [
   "linux/x64",
   "windows/x64",
 ] }
@@ -283,13 +283,13 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:zellij-org/zellij" = "0.46.1"
 # ZenNotes TUI
 #   https://github.com/ZenNotes/tui
-"github:ZenNotes/tui" = "v0.18.2"
+"github:ZenNotes/tui" = "v0.20.0"
 
 # linters & language servers
 # dotfiles baseline; language-specific tools belong in projects
 "aqua:LuaLS/lua-language-server" = "3.19.2"
 "aqua:artempyanykh/marksman" = "2026-02-08"
-"aqua:crate-ci/typos" = "1.52.2"
+"aqua:crate-ci/typos" = "1.53.0"
 "aqua:koalaman/shellcheck" = "0.11.0"
 "aqua:mvdan/sh" = "3.14.1"
 "aqua:rhysd/actionlint" = "v1.7.12"
@@ -301,13 +301,13 @@ amazon-ecr-credential-helper = "0.13.0"
 # The open source coding agent
 #  https://github.com/anomalyco/opencode
 #  https://opencode.ai/v2/docs/cli
-"aqua:anomalyco/opencode" = "2.4.1"
+"aqua:anomalyco/opencode" = "2.4.3"
 
 # Factory AI's autonomous software development agent
 #  https://docs.factory.ai/droid-cli/cli-reference
 # renovate: datasource=npm depName=droid
 [tools."http:droid"]
-version = "1.21.1"
+version = "1.25.0"
 bin = "droid"
 
 [tools."http:droid".platforms]
