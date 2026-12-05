@@ -1,0 +1,74 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@withgraphite/graphite-cli':
+        specifier: 1.8.7
+        version: 1.8.7
+
+packages:
+
+  '@withgraphite/graphite-cli-darwin-arm64@1.8.7':
+    resolution: {integrity: sha512-+FeGPaPjyU3EOTF4c1kY1hTs/EO+88dJKb4MD6lhqnYQ3ZwUyPr4IWe+xeB1inpiQMBi/N0r206/4+PyAGfqMg==}
+    cpu: [arm64]
+    os: [darwin]
+    hasBin: true
+
+  '@withgraphite/graphite-cli-darwin-x64@1.8.7':
+    resolution: {integrity: sha512-WnrYTrBo9RFRHafXSjqhMo4psjTQy1o1NCuWfR0L/mZvH78hdlyzsUVcLloiiRXGyt2e2SUGKzWkGElCtTvmdg==}
+    cpu: [x64]
+    os: [darwin]
+    hasBin: true
+
+  '@withgraphite/graphite-cli-linux-arm64@1.8.7':
+    resolution: {integrity: sha512-7QBHXoHzhVuybVqoPKkggR20kWdtvpg9hhArxv+2No+9qLB63ner6GKvpv/5oWwwRwFJzuBdSvtkSzyXvh2ddQ==}
+    cpu: [arm64]
+    os: [linux]
+    hasBin: true
+
+  '@withgraphite/graphite-cli-linux-x64@1.8.7':
+    resolution: {integrity: sha512-EBIjIQ9l2/tyd3w8cs7pIyqt9vq+1M0XYbO8Vj2Q4o1AXDBcsI3cadO7RVKLDspnhDpeznenPC6iiPwpZKW4xg==}
+    cpu: [x64]
+    os: [linux]
+    hasBin: true
+
+  '@withgraphite/graphite-cli-win32-x64@1.8.7':
+    resolution: {integrity: sha512-CuLga7x9nYGbrNkrGkotbrZS0LknLFSTHH+WWrqzHbtiCajAKv7TxVtAl66zdVDz7vpLuDB/rVfhyN0mtQreFg==}
+    cpu: [x64]
+    os: [win32]
+    hasBin: true
+
+  '@withgraphite/graphite-cli@1.8.7':
+    resolution: {integrity: sha512-FDkiqXfS3H/3rZbnnbGzkWFPM7nllsOkq9id4afYUYaLUcpKmBweJRdTy6+uKXtRTxRjlkwfRxF/vYhFOIvuuA==}
+    hasBin: true
+
+snapshots:
+
+  '@withgraphite/graphite-cli-darwin-arm64@1.8.7':
+    optional: true
+
+  '@withgraphite/graphite-cli-darwin-x64@1.8.7':
+    optional: true
+
+  '@withgraphite/graphite-cli-linux-arm64@1.8.7':
+    optional: true
+
+  '@withgraphite/graphite-cli-linux-x64@1.8.7':
+    optional: true
+
+  '@withgraphite/graphite-cli-win32-x64@1.8.7':
+    optional: true
+
+  '@withgraphite/graphite-cli@1.8.7':
+    optionalDependencies:
+      '@withgraphite/graphite-cli-darwin-arm64': 1.8.7
+      '@withgraphite/graphite-cli-darwin-x64': 1.8.7
+      '@withgraphite/graphite-cli-linux-arm64': 1.8.7
+      '@withgraphite/graphite-cli-linux-x64': 1.8.7
+      '@withgraphite/graphite-cli-win32-x64': 1.8.7
