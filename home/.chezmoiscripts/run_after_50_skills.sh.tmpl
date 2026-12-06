@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eufo pipefail
+
+if ! command -v mise >/dev/null || ! mise which kst >/dev/null 2>&1; then
+  echo "Skipping agent skills until mise installs Kasetto." >&2
+  exit 0
+fi
+
+mise exec -- kst sync --global --update-local --config {{ joinPath .chezmoi.homeDir ".config/kasetto/kasetto.yaml" | quote }}

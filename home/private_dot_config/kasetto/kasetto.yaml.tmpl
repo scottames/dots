@@ -1,0 +1,28 @@
+{{- $packages := joinPath .home.src_github_dir ".agents/main/packages" -}}
+{{- $local := or (stat $packages) (eq (includeTemplate "clone-personal-repos" .) "true") -}}
+# renovate: datasource=github-digest depName=github/gh-stack currentValue=v0.1.0
+{{ $ghStack := "a1b4a3d4d0bcde9ec3a78ab99b2d63af121857a9" -}}
+# renovate: datasource=github-digest depName=humanlayer/skills currentValue=main
+{{ $showMe := "3c2629142c5d437428269b1b722b08c0b87f574d" -}}
+scope: global
+agent: [claude-code, codex, opencode]
+skills:
+  - source: https://github.com/schpet/linear-cli
+    ref: {{ index (fromToml (include "../mise/config.toml")).tools "github:schpet/linear-cli" | quote }}
+    skills: [linear-cli]
+  - source: https://github.com/github/gh-stack
+    ref: {{ $ghStack }}
+    skills: [gh-stack]
+  - source: https://github.com/humanlayer/skills
+    ref: {{ $showMe }}
+    sub-dir: plugins/show-me
+    skills: [show-me]
+{{- if $local }}
+{{- range list "ctx7" "global" "herdr" "ponytail" }}
+  - source: {{ joinPath $packages . | quote }}
+    skills: "*"
+{{- end }}
+commands:
+  - source: {{ joinPath $packages "ponytail" | quote }}
+    commands: "*"
+{{- end }}

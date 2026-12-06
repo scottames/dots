@@ -74,6 +74,7 @@
       customType: 'regex',
       managerFilePatterns: [
         '/^home/\\.chezmoiexternals/herdr\\.toml\\.tmpl$/',
+        '/^home/private_dot_config/kasetto/kasetto\\.yaml\\.tmpl$/',
       ],
       matchStrings: [
         '(?:^|\\n)# renovate: datasource=github-digest depName=(?<depName>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+) currentValue=(?<currentValue>\\S+)\\r?\\n\\{\\{ \\$[A-Za-z_][A-Za-z0-9_]* := "(?<currentDigest>[a-f0-9]{40})" -\\}\\}',
@@ -157,6 +158,11 @@
       groupName: '⬆️ container digests',
       commitMessageTopic: '⬆️ container digests',
       automerge: true,
+    },
+    {
+      // Keep the manual review used for these formerly vendored skills.
+      matchFileNames: ['home/private_dot_config/kasetto/kasetto.yaml.tmpl'],
+      automerge: false,
     },
     {
       matchDepNames: ['obra/superpowers'],
