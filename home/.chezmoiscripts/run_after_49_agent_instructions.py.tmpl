@@ -20,20 +20,28 @@ def write_if_changed(path, content):
 
 home = Path({{ .chezmoi.homeDir | toJson }})
 personal = Path({{ joinPath .home.src_github_dir ".agents/main/instructions/personal.md" | toJson }})
-shared = home / ".config/agents/AGENTS.md"
-droid = home / ".agents/AGENTS.md"
-machine = (shared.parent / "machine.md").read_text(encoding="utf-8")
+base_instructions = home / ".config/agents/AGENTS.md"
+shared_instructions = home / ".agents/AGENTS.md"
+machine = (base_instructions.parent / "machine.md").read_text(encoding="utf-8")
+
+# Combine personal and machine rules when the private checkout is available.
+# Use the previous base if the checkout is missing, or machine rules on first apply.
 if personal.is_file():
     base = personal.read_text(encoding="utf-8").rstrip() + "\n\n" + machine
-elif shared.is_file():
-    # Preserve the last complete instructions when the checkout is unavailable.
-    base = shared.read_text(encoding="utf-8")
+elif base_instructions.is_file():
+    base = base_instructions.read_text(encoding="utf-8")
 else:
     base = machine
 
-write_if_changed(shared, base)
-existing = droid.read_text(encoding="utf-8") if droid.is_file() else ""
+write_if_changed(base_instructions, base)
+
+# Keep blocks added by other dotfiles in the shared ~/.agents copy.
+existing = (
+    shared_instructions.read_text(encoding="utf-8")
+    if shared_instructions.is_file()
+    else ""
+)
 blocks = re.findall(r"<!-- BEGIN external:[^>]*-->.*?<!-- END external:[^>]*-->", existing, re.S)
 for block in blocks:
     base = base.rstrip() + "\n\n" + block + "\n"
-write_if_changed(droid, base)
+write_if_changed(shared_instructions, base)

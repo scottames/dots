@@ -18,6 +18,8 @@ skills:
     sub-dir: plugins/show-me
     skills: [show-me]
 {{- if $local }}
+  # The .agents repo tracks upstream pins for its curated packages.
+  # Sync those packages from the local checkout so edits apply directly.
 {{- range list "ctx7" "global" "herdr" "ponytail" }}
   - source: {{ joinPath $packages . | quote }}
     skills: "*"
