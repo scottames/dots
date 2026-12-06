@@ -68,13 +68,13 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:twpayne/chezmoi" = "2.74.2"
 #  https://code.claude.com/docs
 #  https://github.com/anthropics/claude-code/
-"github:anthropics/claude-code" = "v2.1.333"
+"github:anthropics/claude-code" = "v2.1.334"
 # GitHub's official command line tool
 #   https://github.com/cli/cli
 "aqua:cli/cli" = "2.106.0"
 # OpenAI's Lightweight coding agent that runs in your terminal
 #  https://github.com/openai/codex
-"aqua:openai/codex" = "rust-v0.172.0"
+"aqua:openai/codex" = "rust-v0.173.0"
 # Context7 Platform - Up-to-date code documentation for LLMs and AI code editors
 #  https://github.com/upstash/context7
 "npm:ctx7" = "0.13.1"
@@ -108,7 +108,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:fastfetch-cli/fastfetch" = "2.72.0"
 # Find that one coding agent session you want to get back to!
 #  https://github.com/angristan/fast-resume
-"github:angristan/fast-resume" = "v2.15.2"
+"github:angristan/fast-resume" = "v2.16.0"
 # better find
 #   https://github.com/sharkdp/fd
 "aqua:sharkdp/fd" = "10.5.2"
@@ -180,11 +180,11 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:kubernetes/kubectl" = "1.35.3"
 # simple terminal ui for git commands
 #   https://github.com/jesseduffield/lazygit
-"aqua:jesseduffield/lazygit" = "0.66.3"
+"aqua:jesseduffield/lazygit" = "0.67.0"
 # lightning-fast, keyboard-focused, yazi-inspired terminal user interface for
 # navigating and managing Kubernetes clusters
 #  https://github.com/janosmiko/lfk
-"github:janosmiko/lfk" = "v0.19.22"
+"github:janosmiko/lfk" = "v0.19.23"
 # linear without leaving the command line: list, start, and create PRs for
 # linear issues. agent friendly.
 #  https://github.com/schpet/linear-cli
@@ -194,7 +194,7 @@ amazon-ecr-credential-helper = "0.13.0"
 #  https://github.com/walles/moor
 "aqua:walles/moor" = "2.19.9"
 #   https://github.com/neovim/neovim
-"aqua:neovim/neovim" = "0.12.6"
+"aqua:neovim/neovim" = "0.12.7"
 # Capability-based sandboxes with fine-grained policies. Brokering access
 # directly within the agent's operating context
 #  https://github.com/nolabs-ai/nono
@@ -213,7 +213,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Annotate and review coding agent plans and code diffs visually, 
 # share with your team, send feedback to agents with one click.
 #  https://github.com/backnotprop/plannotator
-"github:backnotprop/plannotator" = "v0.29.10"
+"github:backnotprop/plannotator" = "v0.29.12"
 # Document review runtime for the hook-free Herdr Annotate plugin
 #   https://github.com/plannotator/plannotator-tui
 "github:plannotator/plannotator-tui" = { version = "v0.9.9", bin = "plannotator-tui", os = [
@@ -266,7 +266,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "github:agavra/tuicr" = "v0.30.0"
 # Python package and tool manager
 #  https://github.com/astral-sh/uv
-"aqua:astral-sh/uv" = "0.13.10"
+"aqua:astral-sh/uv" = "0.13.12"
 # Stax setup uses Worktrunk's clone-aware copy-ignored command.
 "github:max-sixty/worktrunk" = "v0.83.0"
 # Blazing fast terminal file manager
@@ -283,7 +283,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:zellij-org/zellij" = "0.46.1"
 # ZenNotes TUI
 #   https://github.com/ZenNotes/tui
-"github:ZenNotes/tui" = "v0.20.0"
+"github:ZenNotes/tui" = "v0.20.1"
 
 # linters & language servers
 # dotfiles baseline; language-specific tools belong in projects
@@ -291,12 +291,12 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:artempyanykh/marksman" = "2026-02-08"
 "aqua:crate-ci/typos" = "1.53.0"
 "aqua:koalaman/shellcheck" = "0.11.0"
-"aqua:mvdan/sh" = "3.14.1"
+"aqua:mvdan/sh" = "3.15.0"
 "aqua:rhysd/actionlint" = "v1.7.12"
 "aqua:tamasfe/taplo" = "0.10.0"
 "npm:bash-language-server" = "5.8.1"
 "npm:markdownlint-cli" = "0.50.1"
-"npm:prettier" = "3.10.1"
+"npm:prettier" = "3.10.2"
 "pipx:yamllint" = "1.38.0"
 # The open source coding agent
 #  https://github.com/anomalyco/opencode
@@ -307,7 +307,7 @@ amazon-ecr-credential-helper = "0.13.0"
 #  https://docs.factory.ai/droid-cli/cli-reference
 # renovate: datasource=npm depName=droid
 [tools."http:droid"]
-version = "1.25.0"
+version = "1.26.0"
 bin = "droid"
 
 [tools."http:droid".platforms]
