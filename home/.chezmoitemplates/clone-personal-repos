@@ -1,0 +1,1 @@
+{{- and (ne .me.user "root") (ne (lookPath "is-github-authed.sh") "") (eq (trim (output "is-github-authed.sh")) "true") -}}

@@ -18,9 +18,7 @@
 {{-   $githubRepoPrefix = "https://github.com/scottames" -}}
 {{- end -}}
 
-{{ if not (eq "root" .me.user) -}} # skip if running in CI
-{{ if and (lookPath "is-github-authed.sh") (eq (output "is-github-authed.sh") "true") -}}
-
+{{ if eq (includeTemplate "clone-personal-repos" .) "true" -}}
 {{ range $repos -}}
 ["src/github.com/scottames/{{ . }}/main"]
     type = "git-repo"
@@ -28,7 +26,6 @@
     refreshPeriod = "0"
 {{ end }}
 
-{{ end -}} # end: is-github-authed
-{{ end -}} # end: not root user
+{{ end -}}
 
 # vi: ft=toml
