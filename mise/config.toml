@@ -53,7 +53,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:ast-grep/ast-grep" = "0.51.3"
 # magical shell history
 #   https://github.com/atuinsh/atuin
-"aqua:atuinsh/atuin" = "18.25.1"
+"aqua:atuinsh/atuin" = "18.26.0"
 # Declarative CLI Version manager
 #  https://github.com/aquaproj/aqua
 "github:aquaproj/aqua" = "v2.66.1"
@@ -68,7 +68,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:twpayne/chezmoi" = "2.74.2"
 #  https://code.claude.com/docs
 #  https://github.com/anthropics/claude-code/
-"github:anthropics/claude-code" = "v2.1.334"
+"github:anthropics/claude-code" = "v2.1.336"
 # GitHub's official command line tool
 #   https://github.com/cli/cli
 "aqua:cli/cli" = "2.106.0"
@@ -108,7 +108,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:fastfetch-cli/fastfetch" = "2.72.0"
 # Find that one coding agent session you want to get back to!
 #  https://github.com/angristan/fast-resume
-"github:angristan/fast-resume" = "v2.16.0"
+"github:angristan/fast-resume" = "v2.17.0"
 # better find
 #   https://github.com/sharkdp/fd
 "aqua:sharkdp/fd" = "10.5.2"
@@ -170,7 +170,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:stedolan/jq" = "1.8.1"
 # A terminal markdown reader that actually looks good
 #   https://github.com/borghei/ink
-"aqua:borghei/ink" = "0.15.0"
+"aqua:borghei/ink" = "0.16.0"
 #   https://github.com/casey/just
 "aqua:casey/just" = "1.59.0"
 # kubernetes tui
@@ -198,7 +198,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Capability-based sandboxes with fine-grained policies. Brokering access
 # directly within the agent's operating context
 #  https://github.com/nolabs-ai/nono
-"github:nolabs-ai/nono" = "v0.82.0"
+"github:nolabs-ai/nono" = "v0.83.0"
 # A new type of shell
 #  https://www.nushell.sh/
 "aqua:nushell/nushell" = "0.117.0"
@@ -213,7 +213,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Annotate and review coding agent plans and code diffs visually, 
 # share with your team, send feedback to agents with one click.
 #  https://github.com/backnotprop/plannotator
-"github:backnotprop/plannotator" = "v0.29.12"
+"github:backnotprop/plannotator" = "v0.29.17"
 # Document review runtime for the hook-free Herdr Annotate plugin
 #   https://github.com/plannotator/plannotator-tui
 "github:plannotator/plannotator-tui" = { version = "v0.9.9", bin = "plannotator-tui", os = [
@@ -238,7 +238,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # The fastest stacked-branch workflow for Git.
 # Interactive TUI, smart PRs, safe undo.
 #   https://github.com/cesarferreira/stax
-"github:cesarferreira/stax" = "v0.122.0"
+"github:cesarferreira/stax" = "v0.123.1"
 # multi pod and container log tailing for kubernetes
 #   https://github.com/stern/stern
 "aqua:stern/stern" = "1.35.0"
@@ -277,20 +277,20 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:mikefarah/yq" = "4.54.3"
 # smarter cd
 #   https://github.com/ajeetdsouza/zoxide
-"aqua:ajeetdsouza/zoxide" = "0.10.0"
+"aqua:ajeetdsouza/zoxide" = "0.11.0"
 # terminal workspace with batteries included
 #   https://github.com/zellij-org/zellij
 "aqua:zellij-org/zellij" = "0.46.1"
 # ZenNotes TUI
 #   https://github.com/ZenNotes/tui
-"github:ZenNotes/tui" = "v0.20.1"
+"github:ZenNotes/tui" = "v0.21.0"
 
 # linters & language servers
 # dotfiles baseline; language-specific tools belong in projects
 "aqua:LuaLS/lua-language-server" = "3.19.2"
 "aqua:artempyanykh/marksman" = "2026-02-08"
 "aqua:crate-ci/typos" = "1.53.0"
-"aqua:koalaman/shellcheck" = "0.11.0"
+"aqua:koalaman/shellcheck" = "0.12.0"
 "aqua:mvdan/sh" = "3.15.0"
 "aqua:rhysd/actionlint" = "v1.7.12"
 "aqua:tamasfe/taplo" = "0.10.0"
@@ -301,13 +301,13 @@ amazon-ecr-credential-helper = "0.13.0"
 # The open source coding agent
 #  https://github.com/anomalyco/opencode
 #  https://opencode.ai/v2/docs/cli
-"aqua:anomalyco/opencode" = "2.4.3"
+"aqua:anomalyco/opencode" = "2.4.4"
 
 # Factory AI's autonomous software development agent
 #  https://docs.factory.ai/droid-cli/cli-reference
 # renovate: datasource=npm depName=droid
 [tools."http:droid"]
-version = "1.26.0"
+version = "1.27.0"
 bin = "droid"
 
 [tools."http:droid".platforms]
