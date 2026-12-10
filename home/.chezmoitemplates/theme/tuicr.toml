@@ -13,7 +13,7 @@ diff_context = "{{ .fg }}"
 diff_hunk_header = "{{ .blue }}"
 expanded_context_fg = "{{ .fg_dim }}"
 
-syntax_add_bg = "{{ .diff_add_emph_bg }}"
+syntax_add_bg = "{{ .diff_add_bg }}"
 syntax_del_bg = "{{ .diff_del_emph_bg }}"
 
 file_added = "{{ .green }}"

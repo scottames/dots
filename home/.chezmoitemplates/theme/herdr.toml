@@ -7,7 +7,7 @@
 #
 #   port exists    -> name it, override nothing. Restating the colors
 #                     measurably degrades it, because the contract carries no
-#                     `overlay0`/`subtext0` and has to approximate them.
+#                     exact `overlay0`/`subtext0` and has to approximate them.
 #   no port        -> the overlay carries the whole palette, and `name` is then
 #                     inert: with all 19 tokens set, a light built-in renders
 #                     byte-identical output.
@@ -26,18 +26,23 @@ panel_bg = "reset"
 {{ if .herdr_custom }}
 # No upstream port: every token below comes from the contract. The set is
 # catppuccin-shaped, so `mauve`/`teal`/`peach` take `accent`/`cyan`/`orange`.
-# `overlay0` and `subtext0` have no source and collapse onto `fg_dim`/`muted` --
-# the contract is shaped to Aura, which genuinely has two grays.
+#
+# Sidebar hierarchy: names (`subtext0`) are full `fg`, metadata, headers and
+# separators (`overlay0`) are `subtle`, and focus is the `active_row_bg` band
+# plus bold `text` and an `accent` branch. `overlay0` also paints inactive pane
+# borders. `overlay1` must stay brighter than `overlay0` -- herdr uses the pair
+# for enabled/disabled tab-scroll arrows -- so it takes `fg`.
+# `active_row_bg` = `bg` would be 1.03:1 against `bg_float`, i.e. invisible.
 sidebar_bg = "{{ .bg_float }}"
-active_row_bg = "{{ .bg }}"
-selection_bg = "{{ .bg_alt }}"
+active_row_bg = "{{ .bg_alt }}"
+selection_bg = "{{ .selection }}"
 surface0 = "{{ .bg_alt }}"
 surface1 = "{{ .selection }}"
 surface_dim = "{{ .bg_dim }}"
-overlay0 = "{{ .fg_dim }}"
-overlay1 = "{{ .muted }}"
+overlay0 = "{{ .subtle }}"
+overlay1 = "{{ .fg }}"
 text = "{{ .fg }}"
-subtext0 = "{{ .muted }}"
+subtext0 = "{{ .fg }}"
 accent = "{{ .accent }}"
 mauve = "{{ .accent }}"
 green = "{{ .green }}"

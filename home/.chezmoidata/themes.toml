@@ -47,6 +47,10 @@ border = "#3d375e"    # purple_faded, opaque
 fg = "#edecee"     # white
 muted = "#6d6d6d"  # gray
 fg_dim = "#4d4d4d" # alacritty bright.black
+# Aura has no gray between `muted` and `fg`, and both of its grays fail
+# WCAG AA (4.5:1) as text on bg_float. A 60% blend of fg over bg_float clears
+# it at 6.3:1, the same derive-by-blend approach as the diff tints below.
+subtle = "#959498"
 
 # accents
 accent = "#a277ff" # purple
@@ -124,6 +128,7 @@ border = "#585b70"    # surface2
 fg = "#cdd6f4"     # text
 muted = "#7f849c"  # overlay1
 fg_dim = "#585b70" # surface2
+subtle = "#9399b2" # overlay2
 
 # accents
 accent = "#cba6f7" # mauve
