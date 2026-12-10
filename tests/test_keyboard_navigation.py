@@ -10,6 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "home/private_dot_config"
 BUILT_IN = {"is_built_in_keyboard": True, "is_keyboard": True}
 VOYAGER = {"vendor_id": 12951, "product_id": 6519, "is_keyboard": True}
+WIRELESS_VOYAGER = {**VOYAGER, "product_id": 6520}
+
+
+def identifiers(device):
+    return [VOYAGER, WIRELESS_VOYAGER] if device == VOYAGER else [device]
+
+
 DIRECTIONS = {
     "h": ("left_arrow", "Left", "left", "f13"),
     "j": ("down_arrow", "Down", "down", "f14"),
@@ -72,7 +79,8 @@ class NavigationTests(unittest.TestCase):
                 actual[key] = m["to"][0]["key_code"]
                 self.assertEqual(m["from"]["modifiers"]["optional"], [])
                 self.assertEqual(
-                    m["conditions"], [{"type": "device_if", "identifiers": [device]}]
+                    m["conditions"],
+                    [{"type": "device_if", "identifiers": identifiers(device)}],
                 )
                 modifiers = ["left_control", "left_option", "left_command"]
                 if "shift" in key[1]:
@@ -143,7 +151,9 @@ class NavigationTests(unittest.TestCase):
                                 "repeat": False,
                             }
                         ],
-                        "conditions": [{"type": "device_if", "identifiers": [device]}],
+                        "conditions": [
+                            {"type": "device_if", "identifiers": identifiers(device)}
+                        ],
                     }
                 )
             binding = f"Control+Shift+Command+{output.upper()}"

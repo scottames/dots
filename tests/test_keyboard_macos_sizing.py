@@ -107,7 +107,12 @@ class SizingTests(unittest.TestCase):
                                         "vendor_id": 12951,
                                         "product_id": 6519,
                                         "is_keyboard": True,
-                                    }
+                                    },
+                                    {
+                                        "vendor_id": 12951,
+                                        "product_id": 6520,
+                                        "is_keyboard": True,
+                                    },
                                 ],
                             }
                         ],
@@ -133,7 +138,10 @@ class SizingTests(unittest.TestCase):
             else:
                 self.assertEqual(
                     identifiers,
-                    [{"vendor_id": 12951, "product_id": 6519, "is_keyboard": True}],
+                    [
+                        {"vendor_id": 12951, "product_id": 6519, "is_keyboard": True},
+                        {"vendor_id": 12951, "product_id": 6520, "is_keyboard": True},
+                    ],
                 )
 
     def test_wm_actions_are_distinct_from_native_fullscreen_and_defaults_unchanged(
@@ -225,7 +233,12 @@ class SizingTests(unittest.TestCase):
                                     "vendor_id": 12951,
                                     "product_id": 6519,
                                     "is_keyboard": True,
-                                }
+                                },
+                                {
+                                    "vendor_id": 12951,
+                                    "product_id": 6520,
+                                    "is_keyboard": True,
+                                },
                             ],
                         }
                     ],

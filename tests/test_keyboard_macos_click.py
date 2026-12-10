@@ -8,6 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 POINTER = {"vendor_id": 12951, "product_id": 6519, "is_pointing_device": True}
+WIRELESS_POINTER = {**POINTER, "product_id": 6520}
+# The wireless board is one HID device, so it is a keyboard and a pointer at once.
+WIRELESS_DEVICE = {**WIRELESS_POINTER, "is_keyboard": True}
 APPS = (
     "app.zen-browser.zen",
     "com.google.Chrome",
@@ -76,7 +79,10 @@ class VoyagerClickTests(unittest.TestCase):
                         }
                     ],
                     "conditions": [
-                        {"type": "device_if", "identifiers": [POINTER]},
+                        {
+                            "type": "device_if",
+                            "identifiers": [POINTER, WIRELESS_POINTER],
+                        },
                         {
                             "type": "frontmost_application_if",
                             "bundle_identifiers": [
@@ -89,10 +95,10 @@ class VoyagerClickTests(unittest.TestCase):
         )
 
     def test_left_control_click_translates_in_each_browser_and_terminal_host(self):
-        for app in APPS:
-            with self.subTest(app=app):
+        for pointer, app in itertools.product((POINTER, WIRELESS_DEVICE), APPS):
+            with self.subTest(pointer=pointer, app=app):
                 self.assertEqual(
-                    self.route(POINTER, app, "button1", ["left_control"]),
+                    self.route(pointer, app, "button1", ["left_control"]),
                     [
                         {
                             "pointing_button": "button1",
@@ -156,8 +162,15 @@ class VoyagerClickTests(unittest.TestCase):
 
     def test_only_voyager_pointer_is_explicitly_enabled_without_motion_changes(self):
         self.assertEqual(
-            [d for d in self.profile["devices"] if d["identifiers"] == POINTER],
-            [{"identifiers": POINTER, "ignore": False}],
+            [
+                d
+                for d in self.profile["devices"]
+                if d["identifiers"] in (POINTER, WIRELESS_DEVICE)
+            ],
+            [
+                {"identifiers": POINTER, "ignore": False},
+                {"identifiers": WIRELESS_DEVICE, "ignore": False},
+            ],
         )
         self.assertFalse(
             self.profile.get("ignore_pointing_device_events_by_default") is False

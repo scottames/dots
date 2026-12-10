@@ -9,6 +9,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BUILT_IN = {"is_built_in_keyboard": True, "is_keyboard": True}
 VOYAGER = {"vendor_id": 12951, "product_id": 6519, "is_keyboard": True}
+WIRELESS_VOYAGER = {**VOYAGER, "product_id": 6520}
+
+
+def identifiers(device):
+    return [VOYAGER, WIRELESS_VOYAGER] if device == VOYAGER else [device]
+
+
 BROWSERS = (
     "app.zen-browser.zen",
     "com.google.Chrome",
@@ -239,7 +246,7 @@ class AppShortcutTests(unittest.TestCase):
                 seen.add(signature)
                 self.assertEqual(
                     m["conditions"][0],
-                    {"type": "device_if", "identifiers": [device]},
+                    {"type": "device_if", "identifiers": identifiers(device)},
                 )
                 self.assertEqual(m["type"], "basic")
                 self.assertEqual(len(m["to"]), 1)

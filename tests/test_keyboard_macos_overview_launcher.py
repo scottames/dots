@@ -94,7 +94,12 @@ class OverviewLauncherTests(unittest.TestCase):
                                     "vendor_id": 12951,
                                     "product_id": 6519,
                                     "is_keyboard": True,
-                                }
+                                },
+                                {
+                                    "vendor_id": 12951,
+                                    "product_id": 6520,
+                                    "is_keyboard": True,
+                                },
                             ],
                         }
                     ],

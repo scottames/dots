@@ -16,6 +16,8 @@ OMNIWM = "private_dot_config/omniwm/settings.toml"
 XREMAP = "private_dot_config/xremap/keyboard.json"
 CHEZMOI = shutil.which("chezmoi")
 BUILT_IN = {"is_built_in_keyboard": True, "is_keyboard": True}
+VOYAGER = {"vendor_id": 12951, "product_id": 6519, "is_keyboard": True}
+WIRELESS_VOYAGER = {**VOYAGER, "product_id": 6520}
 
 
 class MacKeyboardTests(unittest.TestCase):
@@ -90,6 +92,15 @@ class MacKeyboardTests(unittest.TestCase):
                     },
                     "ignore": False,
                 },
+                {
+                    "identifiers": {
+                        "vendor_id": 12951,
+                        "product_id": 6520,
+                        "is_keyboard": True,
+                        "is_pointing_device": True,
+                    },
+                    "ignore": False,
+                },
             ],
         )
 
@@ -131,17 +142,13 @@ class MacKeyboardTests(unittest.TestCase):
         for index, (keys, modifier) in enumerate(expected):
             manipulators = self.rules[index]["manipulators"]
             self.assertEqual([m["from"]["key_code"] for m in manipulators], keys)
-            device = (
-                {"vendor_id": 12951, "product_id": 6519, "is_keyboard": True}
-                if index == 0
-                else BUILT_IN
-            )
+            identifiers = [VOYAGER, WIRELESS_VOYAGER] if index == 0 else [BUILT_IN]
             for m in manipulators:
                 key = m["from"]["key_code"]
                 self.assertEqual(
                     m["from"]["modifiers"], {"mandatory": [modifier], "optional": []}
                 )
-                conditions = [{"type": "device_if", "identifiers": [device]}]
+                conditions = [{"type": "device_if", "identifiers": identifiers}]
                 if key == "c":
                     conditions.append(
                         {
@@ -220,7 +227,12 @@ class MacKeyboardTests(unittest.TestCase):
                                     "vendor_id": 12951,
                                     "product_id": 6519,
                                     "is_keyboard": True,
-                                }
+                                },
+                                {
+                                    "vendor_id": 12951,
+                                    "product_id": 6520,
+                                    "is_keyboard": True,
+                                },
                             ],
                         }
                     ],
