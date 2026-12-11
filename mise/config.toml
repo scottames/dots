@@ -34,7 +34,7 @@ OPENCODE_DISABLE_AUTOUPDATE = "1"
 
 bun = "1.4.5"
 go = "1.27.4"
-node = "26.14.0"
+node = "26.15.0"
 # Locked yamllint dependencies need wheels; do not inherit the host Python.
 python = "3.14"
 rust = "1.100.1"
@@ -68,7 +68,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:twpayne/chezmoi" = "2.74.2"
 #  https://code.claude.com/docs
 #  https://github.com/anthropics/claude-code/
-"github:anthropics/claude-code" = "v2.1.336"
+"github:anthropics/claude-code" = "v2.1.339"
 # GitHub's official command line tool
 #   https://github.com/cli/cli
 "aqua:cli/cli" = "2.106.1"
@@ -77,7 +77,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:openai/codex" = "rust-v0.174.0"
 # Context7 Platform - Up-to-date code documentation for LLMs and AI code editors
 #  https://github.com/upstash/context7
-"npm:ctx7" = "0.13.1"
+"npm:ctx7" = "0.13.2"
 # crane - a tool for managing container images
 #  https://github.com/google/go-containerregistry/blob/main/cmd/crane/doc/crane.md
 "aqua:google/go-containerregistry" = "0.22.1"
@@ -89,7 +89,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:dandavison/delta" = "0.23.0"
 # A git diff pager based on delta but with a file tree, à la GitHub
 #  https://github.com/dlvhdr/diffnav
-"aqua:dlvhdr/diffnav" = "0.13.1"
+"aqua:dlvhdr/diffnav" = "0.14.0"
 #   https://github.com/direnv/direnv
 "aqua:direnv/direnv" = "2.38.2"
 #  more intuitive version of du in rust
@@ -149,7 +149,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:charmbracelet/gum" = "2.0.2"
 # kubernetes package manager
 #   https://github.com/helm/helm
-"aqua:helm/helm" = "4.3.2"
+"aqua:helm/helm" = "4.3.3"
 # agent multiplexer that lives in your terminal
 #   https://github.com/ogulcancelik/herdr
 "github:ogulcancelik/herdr" = "v0.9.5"
@@ -175,7 +175,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:casey/just" = "1.59.0"
 # kubernetes tui
 #   https://github.com/derailed/k9s
-"aqua:derailed/k9s" = "0.51.0"
+"aqua:derailed/k9s" = "0.60.0"
 #   https://github.com/kubernetes/kubectl
 "aqua:kubernetes/kubectl" = "1.35.3"
 # simple terminal ui for git commands
@@ -213,7 +213,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Annotate and review coding agent plans and code diffs visually, 
 # share with your team, send feedback to agents with one click.
 #  https://github.com/backnotprop/plannotator
-"github:backnotprop/plannotator" = "v0.29.18"
+"github:backnotprop/plannotator" = "v0.29.23"
 # Document review runtime for the hook-free Herdr Annotate plugin
 #   https://github.com/plannotator/plannotator-tui
 "github:plannotator/plannotator-tui" = { version = "v0.9.9", bin = "plannotator-tui", os = [
@@ -234,7 +234,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:spacelift-io/spacectl" = "1.30.0"
 # minimal, blazing-fast, and infinitely customizable prompt for any shell!
 #   https://github.com/starship/starship
-"aqua:starship/starship" = "1.27.0"
+"aqua:starship/starship" = "1.28.0"
 # The fastest stacked-branch workflow for Git.
 # Interactive TUI, smart PRs, safe undo.
 #   https://github.com/cesarferreira/stax
@@ -301,13 +301,13 @@ amazon-ecr-credential-helper = "0.13.0"
 # The open source coding agent
 #  https://github.com/anomalyco/opencode
 #  https://opencode.ai/v2/docs/cli
-"aqua:anomalyco/opencode" = "2.4.4"
+"aqua:anomalyco/opencode" = "2.4.5"
 
 # Factory AI's autonomous software development agent
 #  https://docs.factory.ai/droid-cli/cli-reference
 # renovate: datasource=npm depName=droid
 [tools."http:droid"]
-version = "1.28.0"
+version = "1.29.0"
 bin = "droid"
 
 [tools."http:droid".platforms]
