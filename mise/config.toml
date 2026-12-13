@@ -53,7 +53,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:ast-grep/ast-grep" = "0.51.3"
 # magical shell history
 #   https://github.com/atuinsh/atuin
-"aqua:atuinsh/atuin" = "18.26.0"
+"aqua:atuinsh/atuin" = "18.27.0"
 # Declarative CLI Version manager
 #  https://github.com/aquaproj/aqua
 "github:aquaproj/aqua" = "v2.66.1"
@@ -65,16 +65,16 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:sharkdp/bat" = "0.27.0"
 # manage your dotfiles across multiple diverse machines, securely
 #   https://github.com/twpayne/chezmoi
-"aqua:twpayne/chezmoi" = "2.74.2"
+"aqua:twpayne/chezmoi" = "2.75.0"
 #  https://code.claude.com/docs
 #  https://github.com/anthropics/claude-code/
-"github:anthropics/claude-code" = "v2.1.339"
+"github:anthropics/claude-code" = "v2.1.340"
 # GitHub's official command line tool
 #   https://github.com/cli/cli
 "aqua:cli/cli" = "2.106.1"
 # OpenAI's Lightweight coding agent that runs in your terminal
 #  https://github.com/openai/codex
-"aqua:openai/codex" = "rust-v0.174.0"
+"aqua:openai/codex" = "rust-v0.175.0"
 # Context7 Platform - Up-to-date code documentation for LLMs and AI code editors
 #  https://github.com/upstash/context7
 "npm:ctx7" = "0.13.3"
@@ -188,7 +188,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # linear without leaving the command line: list, start, and create PRs for
 # linear issues. agent friendly.
 #  https://github.com/schpet/linear-cli
-"github:schpet/linear-cli" = "v4.0.0"
+"github:schpet/linear-cli" = "v4.1.0"
 # Moor is a pager. It's designed to just do the right thing
 # without any configuration.
 #  https://github.com/walles/moor
@@ -244,7 +244,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:stern/stern" = "1.35.0"
 # a modern Linux distribution built for Kubernetes
 #  https://github.com/siderolabs/talos
-"aqua:siderolabs/talos" = "1.14.7"
+"aqua:siderolabs/talos" = "1.14.8"
 # trunk.io
 #   https://github.com/trunk-io/launcher
 "npm:@trunkio/launcher" = "1.3.4"
@@ -301,13 +301,13 @@ amazon-ecr-credential-helper = "0.13.0"
 # The open source coding agent
 #  https://github.com/anomalyco/opencode
 #  https://opencode.ai/v2/docs/cli
-"aqua:anomalyco/opencode" = "2.4.6"
+"aqua:anomalyco/opencode" = "2.5.0"
 
 # Factory AI's autonomous software development agent
 #  https://docs.factory.ai/droid-cli/cli-reference
 # renovate: datasource=npm depName=droid
 [tools."http:droid"]
-version = "1.30.0"
+version = "1.31.0"
 bin = "droid"
 
 [tools."http:droid".platforms]
