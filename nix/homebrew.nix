@@ -59,7 +59,7 @@
       "akiflow"
       "firefox"
       "ghostty"
-      "google-cloud-sdk"
+      "gcloud-cli"
       "granola"
       "anomalyco/tap/hex"
       "herdr-app"
