@@ -1,0 +1,140 @@
+--!strict
+local settings: OmniWMSettings = {
+  focus = {
+    crossesMonitorAtEdge = true,
+    followsWindowToMonitor = true,
+    moveCrossesMonitorAtEdge = true,
+  },
+  gestures = {
+    overviewGestureEnabled = true,
+    workspaceSwipeEnabled = true,
+  },
+  hotkeys = {
+    -- Workspaces
+    { id = "switchWorkspace.0", binding = "Option+1" },
+    { id = "moveToWorkspace.0", binding = "Option+Shift+1" },
+    { id = "switchWorkspace.1", binding = "Option+2" },
+    { id = "moveToWorkspace.1", binding = "Option+Shift+2" },
+    { id = "switchWorkspace.2", binding = "Option+3" },
+    { id = "moveToWorkspace.2", binding = "Option+Shift+3" },
+    { id = "switchWorkspace.3", binding = "Option+4" },
+    { id = "moveToWorkspace.3", binding = "Option+Shift+4" },
+    { id = "switchWorkspace.4", binding = "Option+5" },
+    { id = "moveToWorkspace.4", binding = "Option+Shift+5" },
+    { id = "switchWorkspace.5", binding = "Option+6" },
+    { id = "moveToWorkspace.5", binding = "Option+Shift+6" },
+    { id = "switchWorkspace.6", binding = "Option+7" },
+    { id = "moveToWorkspace.6", binding = "Option+Shift+7" },
+    { id = "switchWorkspace.7", binding = "Option+8" },
+    { id = "moveToWorkspace.7", binding = "Option+Shift+8" },
+    { id = "switchWorkspace.8", binding = "Option+9" },
+    { id = "moveToWorkspace.8", binding = "Option+Shift+9" },
+    { id = "workspaceBackAndForth", binding = "Control+Option+Tab" },
+
+    -- Focus
+    { id = "focus.left", binding = "Control+Command+F13" },
+    { id = "focus.right", binding = "Control+Command+F16" },
+    { id = "focusWindowOrWorkspaceDown", binding = "Control+Command+F14" },
+    { id = "focusWindowOrWorkspaceUp", binding = "Control+Command+F15" },
+    { id = "focusPrevious", binding = "Option+Tab" },
+    { id = "focusColumnFirst", binding = "Option+Home" },
+    { id = "focusColumnLast", binding = "Option+End" },
+    { id = "focusColumn.0", binding = "Control+Option+1" },
+    { id = "focusColumn.1", binding = "Control+Option+2" },
+    { id = "focusColumn.2", binding = "Control+Option+3" },
+    { id = "focusColumn.3", binding = "Control+Option+4" },
+    { id = "focusColumn.4", binding = "Control+Option+5" },
+    { id = "focusColumn.5", binding = "Control+Option+6" },
+    { id = "focusColumn.6", binding = "Control+Option+7" },
+    { id = "focusColumn.7", binding = "Control+Option+8" },
+    { id = "focusColumn.8", binding = "Control+Option+9" },
+    { id = "focusMonitorNext", binding = "Control+Option+Command+F14" },
+    { id = "focusMonitorPrevious", binding = "Control+Option+Command+F15" },
+    { id = "focusMonitorLast", binding = "Control+Command+Grave" },
+
+    -- Window and column movement
+    { id = "moveColumn.left", binding = "Control+Shift+Command+F13" },
+    { id = "moveColumn.right", binding = "Control+Shift+Command+F16" },
+    { id = "moveWindowDownOrToWorkspaceDown", binding = "Control+Shift+Command+F14" },
+    { id = "moveWindowUpOrToWorkspaceUp", binding = "Control+Shift+Command+F15" },
+    { id = "moveColumnToWorkspaceUp", binding = "Control+Option+Shift+Page Up" },
+    { id = "moveColumnToWorkspaceDown", binding = "Control+Option+Shift+Page Down" },
+    { id = "moveColumnToFirst", binding = "Control+Option+Home" },
+    { id = "moveColumnToLast", binding = "Control+Option+End" },
+    { id = "consumeWindowIntoColumn", binding = "Control+Shift+Command+F19" },
+    { id = "expelWindowFromColumn", binding = "Control+Shift+Command+F20" },
+    { id = "moveWindowToMonitor.left", binding = "Hyper+F13" },
+    { id = "moveWindowToMonitor.right", binding = "Hyper+F16" },
+    { id = "moveWindowToMonitor.up", binding = "Hyper+F15" },
+    { id = "moveWindowToMonitor.down", binding = "Hyper+F14" },
+
+    -- Layout and sizing
+    { id = "toggleColumnTabbed", binding = "Option+T" },
+    { id = "toggleFullscreen", binding = "Control+Shift+Command+F18" },
+    { id = "toggleContainerFullPrimarySpan", binding = "Control+Command+F18" },
+    { id = "expandContainerToAvailablePrimarySpan", binding = "Control+Command+F20" },
+    { id = "cycleSizeForward", binding = "Control+Command+F19" },
+    { id = "cycleSizeBackward", binding = "Option+Comma" },
+    { id = "resetWindowSecondarySpan", binding = "Control+Option+R" },
+    { id = "resizeContainerPrimarySpan.shrink", binding = "Control+Option+Command+F18" },
+    { id = "resizeContainerPrimarySpan.grow", binding = "Control+Option+Command+F19" },
+    { id = "resizeWindowSecondarySpan.shrink", binding = "Hyper+F18" },
+    { id = "resizeWindowSecondarySpan.grow", binding = "Hyper+F19" },
+    { id = "balanceSizes", binding = "Option+Shift+B" },
+
+    -- Overlays and utilities
+    { id = "openCommandPalette", binding = "Control+Option+Space" },
+    { id = "raiseAllFloatingWindows", binding = "Option+Shift+R" },
+    { id = "openMenuAnywhere", binding = "Control+Option+M" },
+    { id = "toggleQuakeTerminal", binding = "Option+Grave" },
+    { id = "toggleOverview", binding = "Control+Command+F17" },
+  },
+  niri = {
+    centerFocusedColumn = "onOverflow",
+    containerPrimarySpanPresets = { 0.3333333333333333, 0.5, 0.6666666666666666, 0.75 },
+    infiniteLoop = true,
+    resizeStepPercent = 10,
+  },
+  quakeTerminal = {
+    enabled = false,
+  },
+  routing = {
+    arrangements = {
+      {
+        id = "807F2F62-EA98-4160-B5D3-CEB27B3AA078",
+        monitors = {
+          {
+            gridColumn = 0,
+            gridRow = 1,
+            monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230",
+            monitorName = "Built-in Retina Display",
+          },
+          {
+            gridColumn = 0,
+            gridRow = 0,
+            monitorDisplayUUID = "9EEF750F-0415-483A-B292-850ED9A8EDC9",
+            monitorName = "LG HDR 4K",
+          },
+        },
+      },
+    },
+    mode = "custom",
+  },
+  workspaceBar = {
+    deduplicateAppIcons = true,
+    hideEmptyWorkspaces = true,
+  },
+  -- Keep explicit rows so workspaces 6 and 7 omit OmniWM's default emoji displayNames.
+  workspaces = {
+    { id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0", name = "1", layoutType = "niri", monitorAssignment = { type = "main" } },
+    { id = "454CECD4-5E9D-4ED1-95D7-979D48817F5F", name = "2", layoutType = "niri", monitorAssignment = { type = "main" } },
+    { id = "BEB842B5-E894-4791-9FD1-397C3CDD3538", name = "3", layoutType = "niri", monitorAssignment = { type = "main" } },
+    { id = "248AA883-2261-4D45-943C-79C0E46A232B", name = "4", layoutType = "niri", monitorAssignment = { type = "main" } },
+    { id = "8B8C45D6-CE9E-41D9-BD50-BE4989D5E3DE", name = "5", layoutType = "niri", monitorAssignment = { type = "main" } },
+    { id = "5953F2BF-A378-4266-91B2-287174C4FA4D", name = "6", layoutType = "niri", monitorAssignment = { type = "secondary" } },
+    { id = "A7D5E104-6985-4516-8ED5-07F144F2A33D", name = "7", layoutType = "niri", monitorAssignment = { type = "secondary" } },
+    { id = "0E18F6B0-345A-4078-8B21-33641F07A861", name = "8", layoutType = "niri", monitorAssignment = { type = "main" } },
+    { id = "8D4D711C-2B2F-4FEC-86BF-FA952037738A", name = "9", layoutType = "niri", monitorAssignment = { type = "main" } },
+  },
+}
+return settings
