@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+set -eufo pipefail
+
+cd "{{ .chezmoi.homeDir }}"
+mise uninstall --all --quiet github:dlvhdr/gh-dash github:dlvhdr/gh-enhance aqua:derailed/k9s
+mise reshim --force

@@ -87,7 +87,6 @@ link() {
 	ln -sfn "${src}" "${dest}"
 }
 
-link k9s.yaml "${HOME}/.config/k9s/skins/current.yaml"
 link atuin.toml "${HOME}/.config/atuin/themes/current.toml"
 link helix.toml "${HOME}/.config/helix/themes/current.toml"
 link monstar.conf "${HOME}/.config/monstar/themes/current"
@@ -114,8 +113,6 @@ render() {
 
 render "${HOME}/.config/starship.base.toml" starship.toml \
 	"${HOME}/.config/starship.toml"
-render "${HOME}/.config/gh-dash/config.base.yml" gh-dash.yml \
-	"${HOME}/.config/gh-dash/config.yml"
 render "${HOME}/.config/herdr/config.base.toml" herdr.toml \
 	"${HOME}/.config/herdr/config.toml"
 
@@ -124,7 +121,7 @@ render "${HOME}/.config/herdr/config.base.toml" herdr.toml \
 #  ╰──────────────────────────────────────────────────────────╯
 # Everything here is best-effort: a daemon that is not running must not fail the
 # switch. niri is absent on purpose — it watches its own included files.
-# Running TUIs (zellij sessions, open k9s, running nvim) re-theme on next launch.
+# Running Zellij sessions and Neovim re-theme on next launch.
 
 reload() {
 	command -v "$1" >/dev/null 2>&1 || return 0
@@ -150,7 +147,6 @@ reload herdr-app 'do' app.theme --name current
 if [[ -f ${HOME}/.config/alacritty/alacritty.toml ]]; then
 	touch "${HOME}/.config/alacritty/alacritty.toml"
 fi
-reload tmux source-file "${HOME}/.config/tmux/tmux.conf"
 # vicinae hot-reloads theme files, but a symlink swap may not trip its watcher.
 reload vicinae theme set current
 

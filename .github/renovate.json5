@@ -31,16 +31,6 @@
     {
       customType: 'regex',
       managerFilePatterns: [
-        '/home/private_dot_config/k9s/private_config.yaml.tmpl/',
-      ],
-      matchStrings: [
-        '# renovate:(\\sdatasource=(?<datasource>.*?))?\\sdepName=(?<depName>\\w+).*\\n\\s+image: [^:]+:(?<currentValue>[v\\d][^@\\s]*)(?:@(?<currentDigest>sha256:[a-f0-9]+))?',
-      ],
-      autoReplaceStringTemplate: '# renovate: datasource={{{datasource}}} depName={{{depName}}}\n    image: {{{depName}}}:{{#if newValue}}{{{newValue}}}{{else}}{{{currentValue}}}{{/if}}{{#if newDigest}}@{{{newDigest}}}{{/if}}',
-    },
-    {
-      customType: 'regex',
-      managerFilePatterns: [
         '/home/dot_claude/plugins/private_known_marketplaces\\.json\\.tmpl/',
       ],
       matchStrings: [
