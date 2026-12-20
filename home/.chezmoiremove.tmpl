@@ -136,6 +136,70 @@
 .config/systemd/user/graphical-session.target.wants/vicinae.service
 .config/systemd/user/graphical-session.target.wants/waybar.service
 .local/share/dbus-1/services/org.freedesktop.Notifications.service
+
+{{ $idleStatusCommand := "systemctl --user is-active hypridle.service 2>/dev/null || true" -}}
+{{ $idleStatus := "" -}}
+{{ if env "DISTROBOX_ENTER_PATH" -}}
+{{   $idleStatus = output "distrobox-host-exec" "sh" "-c" $idleStatusCommand | trim -}}
+{{ else -}}
+{{   $idleStatus = output "/bin/sh" "-c" $idleStatusCommand | trim -}}
+{{ end -}}
+{{ $retireLock := has $idleStatus (list "inactive" "failed" "unknown") -}}
+# Keep the lock files while the old daemon still handles lock and sleep.
+{{ if $retireLock -}}
+.config/hypr/hypridle.conf
+.config/hypr/hyprlock.conf
+.config/hypr/scripts/lock.sh
+{{ end -}}
+
+# Retired desktop files. Leave the create-only Hokum config and Vicinae's
+# local data and other extensions alone.
+.config/fuzzel/fuzzel.ini
+.config/hokum/themes/current.kdl
+.config/hypr/hyprpaper.conf
+.config/mako/config
+.config/systemd/user/awww-daemon.service
+.config/systemd/user/awww-wallpaper.env
+.config/systemd/user/awww-wallpaper.service
+.config/systemd/user/hokum.service.d/niri.conf
+.config/systemd/user/mako.service.d/niri.conf
+.config/vicinae/settings.json
+.config/waybar/config.jsonc
+.config/waybar/scripts/tailscale.sh
+.config/waybar/scripts/voxtype.sh
+.config/waybar/style.css
+.config/wlogout/layout
+.config/wlogout/lock-hover.png
+.config/wlogout/lock.png
+.config/wlogout/logout-hover.png
+.config/wlogout/logout.png
+.config/wlogout/power-hover.png
+.config/wlogout/power.png
+.config/wlogout/restart-hover.png
+.config/wlogout/restart.png
+.config/wlogout/sleep-hover.png
+.config/wlogout/sleep.png
+.config/wlogout/style.css
+.local/bin/awww-random-wallpaper
+.local/share/vicinae/extensions/store.raycast.gif-search
+.local/share/vicinae/extensions/store.raycast.notion
+.local/share/vicinae/extensions/store.raycast.slackmojis
+.local/share/vicinae/extensions/store.raycast.todoist
+.local/share/vicinae/extensions/store.vicinae.nerdfont-search
+.local/share/vicinae/extensions/store.vicinae.niri
+.local/share/vicinae/extensions/store.vicinae.podman
+.local/share/vicinae/extensions/store.vicinae.timer
+.local/share/vicinae/themes/current.toml
+{{ range $theme := list "aura" "catppuccin-mocha" -}}
+.config/themes/{{ $theme }}/colors.css
+.config/themes/{{ $theme }}/fuzzel.ini
+.config/themes/{{ $theme }}/hokum.kdl
+.config/themes/{{ $theme }}/mako.ini
+.config/themes/{{ $theme }}/vicinae.toml
+{{ if $retireLock -}}
+.config/themes/{{ $theme }}/hyprlock.conf
+{{ end -}}
+{{ end -}}
 {{ end -}}
 
 # Stale aqua proxies after migrating global tools to mise.
@@ -185,8 +249,7 @@
 .local/share/aquaproj-aqua/bin/bin/uv
 .local/share/aquaproj-aqua/bin/bin/uvx
 
-# Retired terminals/launchers: rofi (nothing spawned it; fuzzel + vicinae cover
-# its bindings) and wezterm (not installed on this machine).
+# Retired terminals and launchers.
 .config/rofi
 .local/share/rofi
 .config/wezterm

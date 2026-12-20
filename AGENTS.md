@@ -268,9 +268,8 @@ never dirties this repo.
 ~/.config/themes/current  ───────► symlink; the only mutable state
 ```
 
-`theme-set [<name>]` re-points the symlink and reloads what can reload live.
-With no argument it opens a vicinae picker. It is a bash script in
-`dot_local/bin/`, **not** a fish function, because vicinae cannot invoke those.
+`theme-set <name>` re-points the symlink and reloads what can reload live.
+Run `theme-set --list` to see the available themes.
 
 ### Adding a color to the contract
 

@@ -30,16 +30,6 @@ aqua.yaml
 {{- $gnome := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "gnome-shell")) "true" -}}
 {{- $nwgLook := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "nwg-look")) "true" -}}
 {{- $session := lower (env "XDG_CURRENT_DESKTOP") -}}
-{{- $notificationDaemon := get .desktop "notification_daemon" | default "mako" -}}
-{{- if not (has $notificationDaemon (list "mako" "hokum")) -}}
-{{-   fail "desktop.notification_daemon must be mako or hokum" -}}
-{{- end }}
-{{- if or (not $niri) (ne $notificationDaemon "hokum") }}
-.config/hokum/
-{{- end }}
-{{- if or (not $niri) (ne $notificationDaemon "mako") }}
-.config/mako/
-{{- end }}
 
 {{- if not $umbriel }}
 .config/umbriel/
@@ -54,10 +44,6 @@ aqua.yaml
 .config/niri/
 .config/systemd/user/noctalia-niri.service
 .config/systemd/user/niri.service.wants/noctalia-niri.service
-{{- end }}
-{{- if not $niri }}
-.config/waybar/
-.config/wlogout/
 {{- end }}
 
 {{- if not $gnome }}
@@ -121,7 +107,6 @@ src/github.com/paperwm*
 .chezmoiscripts/75_xwayland-satellite.sh
 
 .config/autostart/
-.config/hypr/
 .config/MangoHud/
 .config/systemd/
 .config/satty/

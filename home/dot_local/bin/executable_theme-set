@@ -5,22 +5,17 @@ set -eufo pipefail
 # Point ~/.config/themes/current at a theme, wire up the tools that need a
 # stable file name or an inline palette, then reload what can reload live.
 #
-# With no argument, opens a vicinae picker. Bash rather than a fish function
-# because vicinae cannot invoke fish functions.
-#
 # Themes themselves are rendered by chezmoi
 # (.chezmoiscripts/run_onchange_after_60_themes.sh.tmpl); this only selects one.
 
 magenta='\033[0;35m'
 red='\033[0;31m'
-yellow='\033[0;33m'
 clear='\033[0m'
 info() { printf "${magenta}%s${clear}\n" "${@}"; }
 err() {
 	printf "${red}%s${clear}\n" "${@}"
 	exit 1
 }
-warn() { printf "${yellow}%s${clear}\n" "${@}"; }
 
 themes="${HOME}/.config/themes"
 current="${themes}/current"
@@ -38,7 +33,7 @@ list_themes() {
 
 usage() {
 	cat <<EOF
-usage: theme-set [<name>]
+usage: theme-set <name> | --list
 
 Available themes:
 $(list_themes | sed 's/^/  /')
@@ -46,7 +41,7 @@ EOF
 }
 
 case "${1-}" in
--h | --help)
+"" | -h | --help)
 	usage
 	exit 0
 	;;
@@ -59,15 +54,7 @@ esac
 
 [[ -d ${themes} ]] || err "no themes directory at ${themes}; run 'chezmoi apply' first"
 
-name="${1-}"
-if [[ -z ${name} ]]; then
-	command -v vicinae >/dev/null 2>&1 ||
-		err "no theme given and vicinae is not available"
-	available="$(list_themes)"
-	name="$(printf '%s\n' "${available}" | vicinae dmenu -p 'Theme' || true)"
-	# Cancelling the picker is not an error.
-	[[ -n ${name} ]] || exit 0
-fi
+name="$1"
 
 [[ -d "${themes}/${name}" ]] || err "no such theme: ${name}"
 
@@ -93,9 +80,7 @@ link monstar.conf "${HOME}/.config/monstar/themes/current"
 link zellij.kdl "${HOME}/.config/zellij/themes/current.kdl"
 link television.toml "${HOME}/.config/television/themes/current.toml"
 link tuicr.toml "${HOME}/.config/tuicr/themes/current.toml"
-link vicinae.toml "${HOME}/.local/share/vicinae/themes/current.toml"
 link herdr-app.json "${HOME}/.config/herdr-app/themes/current.json"
-link hokum.kdl "${HOME}/.config/hokum/themes/current.kdl"
 # yazi flavors are directories, not files.
 link yazi.toml "${HOME}/.config/yazi/flavors/current.yazi/flavor.toml"
 
@@ -128,16 +113,10 @@ reload() {
 	"$@" >/dev/null 2>&1 || true
 }
 
-pkill -SIGUSR2 waybar >/dev/null 2>&1 || true
 # ghostty reloads on SIGUSR2 *only* — any other signal crashes it. Needs >= 1.2.
 pkill -SIGUSR2 ghostty >/dev/null 2>&1 || true
 # Monstar re-reads its named custom theme after SIGUSR1.
 pkill -SIGUSR1 monstar >/dev/null 2>&1 || true
-reload makoctl reload
-# Hokum polls its theme's mtime; a symlink swap alone may leave it unchanged.
-if [[ -f ${HOME}/.config/hokum/themes/current.kdl ]]; then
-	touch "${HOME}/.config/hokum/themes/current.kdl"
-fi
 # herdr re-reads config.toml in place; panes are untouched.
 reload herdr server reload-config
 # Explicitly reselect the named theme: a symlink change may not trip the watcher,
@@ -147,7 +126,5 @@ reload herdr-app 'do' app.theme --name current
 if [[ -f ${HOME}/.config/alacritty/alacritty.toml ]]; then
 	touch "${HOME}/.config/alacritty/alacritty.toml"
 fi
-# vicinae hot-reloads theme files, but a symlink swap may not trip its watcher.
-reload vicinae theme set current
 
 info "desktop reloaded; TUIs pick this up on next launch"
