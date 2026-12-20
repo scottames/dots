@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "linux" -}}
+  {{- if ne (env "DISTROBOX_ENTER_PATH") "" -}}
+    {{- output "distrobox-host-exec" "sh" "-c" "command -v \"$1\" >/dev/null && printf true || true" "sh" .command | trim -}}
+  {{- else if lookPath .command -}}
+    true
+  {{- end -}}
+{{- end -}}

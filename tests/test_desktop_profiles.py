@@ -1,0 +1,179 @@
+"""Render desktop profiles and upgrade removals without applying them."""
+
+import json
+import os
+import shutil
+import subprocess  # nosec B404 - Local chezmoi rendering temporary fixtures.
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CHEZMOI = shutil.which("chezmoi")
+UNIT_DIR = ".config/systemd/user"
+NIRI_SHELL = f"{UNIT_DIR}/niri.service.wants/noctalia-niri.service"
+NOTIFICATIONS = ".local/share/dbus-1/services/org.freedesktop.Notifications.service"
+
+
+@unittest.skipUnless(CHEZMOI, "requires chezmoi")
+class DesktopProfilesTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(prefix="desktop-profiles-")
+        self.addCleanup(temp.cleanup)
+        self.directory = Path(temp.name)
+        self.source = self.directory / "source"
+        self.home = self.directory / "home"
+        self.bin = self.directory / "bin"
+        self.home.mkdir()
+        self.bin.mkdir()
+        for relative in (
+            ".chezmoiignore",
+            ".chezmoiremove.tmpl",
+            ".chezmoitemplates/host-has-command",
+            "private_dot_config/niri/config.kdl",
+            "private_dot_config/noctalia/config.toml",
+            "private_dot_config/umbriel/config.toml",
+            "private_dot_config/umbriel/keybinds.toml.tmpl",
+            "private_dot_config/systemd/user/noctalia-niri.service",
+            "private_dot_config/systemd/user/niri.service.wants/symlink_noctalia-niri.service",
+            "private_dot_config/systemd/user/symlink_hokum.service.tmpl",
+            "private_dot_config/systemd/user/symlink_mako.service.tmpl",
+        ):
+            target = self.source / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / "home" / relative, target)
+        self.config = self.directory / "chezmoi.json"
+        self.config.write_text(
+            json.dumps({"data": {"desktop": {}, "host": {"os_variant": "silverblue"}}})
+        )
+        self.ignore = (self.source / ".chezmoiignore").read_text()
+
+    def chezmoi(self, *args, session="", platform="linux", host_bin=None):
+        (self.source / ".chezmoiignore").write_text(
+            '{{- $_ := set .chezmoi "os" "' + platform + '" -}}\n' + self.ignore
+        )
+        result = subprocess.run(  # nosec B603 - Explicit tool and temporary paths.
+            [
+                CHEZMOI,
+                "--config",
+                str(self.config),
+                "--source",
+                str(self.source),
+                "--destination",
+                str(self.home),
+                "--cache",
+                str(self.directory / "cache"),
+                "--persistent-state",
+                str(self.directory / "state"),
+                "--no-pager",
+                *args,
+            ],
+            env={
+                **os.environ,
+                "PATH": str(self.bin),
+                "DISTROBOX_ENTER_PATH": "distrobox" if host_bin else "",
+                "TEST_HOST_PATH": str(host_bin or ""),
+                "XDG_CURRENT_DESKTOP": session,
+            },
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        )
+        return result.stdout
+
+    def install_commands(self, *commands, directory=None):
+        for command in commands:
+            (directory or self.bin).joinpath(command).symlink_to("/bin/true")
+
+    def state(self, **options):
+        return json.loads(self.chezmoi("dump", "--format=json", **options))
+
+    def test_both_compositors_are_provisioned_from_any_session(self):
+        self.install_commands(
+            "niri", "noctalia", "start-noctalia", "gnome-shell", "monstar"
+        )
+        for session in ("umbriel", "niri", "GNOME", ""):
+            with self.subTest(session=session):
+                state = self.state(session=session)
+                self.assertIn(".config/umbriel/config.toml", state)
+                self.assertIn(
+                    '"Mod+Return" = { action = "spawn monstar"',
+                    state[".config/umbriel/keybinds.toml"]["contents"],
+                )
+                self.assertIn(".config/noctalia/config.toml", state)
+                self.assertIn(".config/niri/config.kdl", state)
+                self.assertEqual(
+                    state[NIRI_SHELL]["linkname"], "../noctalia-niri.service"
+                )
+                self.assertNotIn(NOTIFICATIONS, state)
+
+    def test_slim_profile_detects_host_tools_from_distrobox(self):
+        host_bin = self.directory / "host-bin"
+        host_bin.mkdir()
+        (host_bin / "sh").symlink_to("/bin/sh")
+        self.install_commands("noctalia", "start-noctalia", directory=host_bin)
+        distrobox = self.bin / "distrobox-host-exec"
+        distrobox.write_text('#!/bin/sh\nPATH="$TEST_HOST_PATH" exec "$@"\n')
+        distrobox.chmod(0o755)
+        self.install_commands("niri")  # A container-only binary is not a host session.
+
+        state = self.state(host_bin=host_bin)
+        self.assertIn(".config/umbriel/config.toml", state)
+        self.assertNotIn(
+            "Mod+Return", state[".config/umbriel/keybinds.toml"]["contents"]
+        )
+        self.assertIn(".config/noctalia/config.toml", state)
+        self.assertNotIn(".config/niri/config.kdl", state)
+        self.assertNotIn(NIRI_SHELL, state)
+
+    def test_macos_excludes_the_linux_sessions(self):
+        self.install_commands("niri", "noctalia", "start-noctalia")
+        state = self.state(platform="darwin")
+        self.assertTrue(all(entry["type"] == "dir" for entry in state.values()))
+
+    def test_niri_requires_noctalia_before_retiring_legacy_activation(self):
+        self.install_commands("niri")
+        relative = f"{UNIT_DIR}/niri.service.wants/hypridle.service"
+        link = self.home / relative
+        link.parent.mkdir(parents=True)
+        link.symlink_to("/usr/lib/systemd/user/hypridle.service")
+
+        with self.assertRaises(subprocess.CalledProcessError) as failure:
+            self.chezmoi("diff", session="niri")
+        self.assertIn("Install Noctalia on the host", failure.exception.stderr)
+
+    def test_upgrade_replaces_both_legacy_notification_selections(self):
+        self.install_commands("niri", "noctalia", "start-noctalia", "hokum", "mako")
+        for daemon in ("mako", "hokum"):
+            with self.subTest(daemon=daemon):
+                old_links = {
+                    NOTIFICATIONS: f"/usr/share/dbus-1/services/{daemon}.service",
+                    f"{UNIT_DIR}/niri.service.wants/{daemon}.service": (
+                        f"/usr/lib/systemd/user/{daemon}.service"
+                    ),
+                    f"{UNIT_DIR}/graphical-session.target.wants/vicinae.service": (
+                        "/usr/lib/systemd/user/vicinae.service"
+                    ),
+                    f"{UNIT_DIR}/niri.service.wants/awww-wallpaper.service": (
+                        "../awww-wallpaper.service"
+                    ),
+                }
+                for relative, link in old_links.items():
+                    target = self.home / relative
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.symlink_to(link)
+                diff = self.chezmoi("diff", session="umbriel")
+                for relative in old_links:
+                    (self.home / relative).unlink()
+                for relative in old_links:
+                    self.assertIn(f"--- a/{relative}\n+++ /dev/null", diff)
+                state = self.state()
+                for legacy in ("hokum", "mako"):
+                    self.assertEqual(
+                        state[f"{UNIT_DIR}/{legacy}.service"]["linkname"], "/dev/null"
+                    )
+
+
+if __name__ == "__main__":
+    unittest.main()

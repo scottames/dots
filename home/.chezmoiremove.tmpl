@@ -120,6 +120,24 @@
 .config/systemd/user/niri.service.wants/swaybg.service
 .config/systemd/user/swaybg.service
 
+{{ if eq .chezmoi.os "linux" -}}
+# Noctalia owns these roles in both Wayland sessions. Remove the old links
+# at the handoff, before removing the installed tools or their config.
+.config/systemd/user/niri.service.wants/awww-daemon.service
+.config/systemd/user/niri.service.wants/awww-wallpaper.service
+.config/systemd/user/niri.service.wants/hokum.service
+.config/systemd/user/niri.service.wants/hypridle.service
+.config/systemd/user/niri.service.wants/mako.service
+.config/systemd/user/niri.service.wants/vicinae.service
+.config/systemd/user/niri.service.wants/waybar.service
+.config/systemd/user/graphical-session.target.wants/hokum.service
+.config/systemd/user/graphical-session.target.wants/hypridle.service
+.config/systemd/user/graphical-session.target.wants/mako.service
+.config/systemd/user/graphical-session.target.wants/vicinae.service
+.config/systemd/user/graphical-session.target.wants/waybar.service
+.local/share/dbus-1/services/org.freedesktop.Notifications.service
+{{ end -}}
+
 # Stale aqua proxies after migrating global tools to mise.
 .local/share/aquaproj-aqua/bin/bin/aqua
 .local/share/aquaproj-aqua/bin/bin/atmos

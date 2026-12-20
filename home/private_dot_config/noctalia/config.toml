@@ -1,0 +1,11 @@
+[shell]
+polkit_agent = true
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+
+[theme]
+source = "builtin"
+builtin = "Ayu"
+mode = "dark"

@@ -21,25 +21,47 @@ aqua.yaml
 .config/nvim/lazylock.json
 .config/nvim/lazy-vim.json
 
+{{- $niri := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "niri")) "true" -}}
+{{- $noctalia := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "noctalia")) "true" -}}
+{{- if and $niri (not $noctalia) -}}
+{{-   fail "Install Noctalia on the host before applying the Niri desktop migration." -}}
+{{- end -}}
+{{- $umbriel := and $noctalia (eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "start-noctalia")) "true") -}}
+{{- $gnome := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "gnome-shell")) "true" -}}
+{{- $nwgLook := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "nwg-look")) "true" -}}
+{{- $session := lower (env "XDG_CURRENT_DESKTOP") -}}
 {{- $notificationDaemon := get .desktop "notification_daemon" | default "mako" -}}
 {{- if not (has $notificationDaemon (list "mako" "hokum")) -}}
 {{-   fail "desktop.notification_daemon must be mako or hokum" -}}
 {{- end }}
-{{- if or (not (regexMatch "niri" .desktop.session)) (ne $notificationDaemon "hokum") }}
+{{- if or (not $niri) (ne $notificationDaemon "hokum") }}
 .config/hokum/
 {{- end }}
-{{- if or (not (regexMatch "niri" .desktop.session)) (ne $notificationDaemon "mako") }}
+{{- if or (not $niri) (ne $notificationDaemon "mako") }}
 .config/mako/
 {{- end }}
-{{- if or (ne .chezmoi.os "linux") (not (regexMatch "niri" .desktop.session)) }}
-.config/xremap/
+
+{{- if not $umbriel }}
+.config/umbriel/
+{{- end }}
+{{- if not (or $umbriel $niri) }}
+.config/noctalia/
 {{- end }}
 
-{{- if not (regexMatch "^gnome" .desktop.session) }}
-### Ignore if not running gnome
+{{- if not $niri }}
+.config/xremap/
+.local/share/applications/vivaldi-stable.desktop
+.config/niri/
+.config/systemd/user/noctalia-niri.service
+.config/systemd/user/niri.service.wants/noctalia-niri.service
+{{- end }}
+{{- if not $niri }}
+.config/waybar/
+.config/wlogout/
+{{- end }}
 
+{{- if not $gnome }}
 .chezmoiscripts/40_catppuccin.sh
-.chezmoiscripts/45_gnome_extensions.sh
 
 {{ if not (lookPath "flatpak") }}
 .local/share/flatpak/overrides/com.valvesoftware.Steam
@@ -49,26 +71,17 @@ aqua.yaml
 .config/paperwm*
 src/github.com/paperwm*
 .local/share/gnome-background-properties/*
-
-{{- end }} # end .desktop.session = gnome
-
-{{- if not (regexMatch "niri" .desktop.session) }}
-.config/niri/
-.config/systemd/user/niri.service.wants/*
-.config/systemd/user/swaybg.service
-.config/systemd/user/hokum.service
-.config/systemd/user/mako.service
-.local/share/dbus-1/services/org.freedesktop.Notifications.service
-.config/waybar/
-.config/wlogout/
-.local/share/applications/vivaldi-stable.desktop
-
-{{- if not (lookPath "nwg-look") }}
+{{- end }}
+{{- if not (and $gnome (has "gnome" (splitList ":" $session))) }}
+.chezmoiscripts/45_gnome_extensions.sh
+{{- end }}
+{{- if not $nwgLook }}
 .config/nwg-look/
-.chezmoiscripts/run_once_after_47_nwg-look.sh
-{{- end}} # end .lookPath nwg-look
-
-{{- end}} # end .desktop.session = niri
+.local/share/nwg-look/
+{{- end }}
+{{- if not (and $nwgLook (eq $session "niri")) }}
+.chezmoiscripts/47_nwg-look.sh
+{{- end }}
 
 # Gnome Wallpaper Config
 {{ if not (stat (

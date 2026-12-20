@@ -1,3 +1,3 @@
-{{ if eq (get .desktop "notification_daemon" | default "mako") "mako" -}}
+{{- if and (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "noctalia")) (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "hokum")) -}}
 /dev/null
 {{- end }}

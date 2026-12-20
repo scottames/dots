@@ -5,7 +5,6 @@ yellow='\033[0;33m'
 clear='\033[0m'
 
 print_info() { printf "\n${yellow}⚡ ${magenta}%s${clear}\n" "${@}"; }
-print_warn() { printf "\n${yellow}⚠  %s${clear}\n\n" "${@}"; }
 
 echo '
 ███╗   ██╗██╗    ██╗ ██████╗       ██╗      ██████╗  ██████╗ ██╗  ██╗
@@ -28,16 +27,8 @@ function dbhostexec() {
 #  {{ include "dot_local/share/nwg-look/gsettings" | sha256sum }}
 #  {{ include "private_dot_config/nwg-look/config" | sha256sum }}
 
-{{- if or (lookPath "nwg-look") (and (lookPath "distrobox-host-exec") (regexMatch "niri" .desktop.session)) }}
-
 print_info "Applying GTK config via nwg-look"
 
-dbhostexec nwg-look -a # foo
-
-{{- else }}
-
-print_warn "Skipping... nwg-look nor distrobox-host-exec not found"
-
-{{- end }}
+dbhostexec nwg-look -a
 
 # vi: ft=bash

@@ -1,0 +1,66 @@
+[keybinds]
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+Shift+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+E" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle launcher /win", repeat = false }
+"Mod+Shift+Q" = { action = "session-quit", repeat = false }
+"Mod+Shift+E" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg session lock-and-suspend", repeat = false }
+
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+
+# Keep arrow bindings and H/J/K/L equivalents in sync for both keyboards.
+"Mod+Up" = "window-focus-or-workspace-up"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+Down" = "window-focus-or-workspace-down"
+"Mod+J" = "window-focus-or-workspace-down"
+
+"Mod+Shift+Up" = "window-move-or-workspace-up"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+"Mod+Shift+Down" = "window-move-or-workspace-down"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+L" = "column-move-right"
+
+"Mod+Alt+H" = "column-focus-tab-previous"
+"Mod+Alt+L" = "column-focus-tab-next"
+
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+Down" = "output-focus-down"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+Up" = "output-focus-up"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+L" = "output-focus-right"
+
+"Mod+Ctrl+Shift+Left" = "column-move-to-output-left"
+"Mod+Ctrl+Shift+H" = "column-move-to-output-left"
+"Mod+Ctrl+Shift+Down" = "column-move-to-output-down"
+"Mod+Ctrl+Shift+J" = "column-move-to-output-down"
+"Mod+Ctrl+Shift+Up" = "column-move-to-output-up"
+"Mod+Ctrl+Shift+K" = "column-move-to-output-up"
+"Mod+Ctrl+Shift+Right" = "column-move-to-output-right"
+"Mod+Ctrl+Shift+L" = "column-move-to-output-right"
+
+"Mod+C" = "column-center"
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+
+"Mod+Comma" = { action = "window-consume-or-expel-left", repeat = false }
+"Mod+Period" = { action = "window-consume-or-expel-right", repeat = false }
+
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+
+{{ if includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "monstar") -}}
+"Mod+Return" = { action = "spawn monstar", repeat = false }
+{{ end -}}
+"Mod+Shift+P" = { action = "spawn noctalia msg session lock", repeat = false }
+
+"Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }

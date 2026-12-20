@@ -1,0 +1,20 @@
+{{ if includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "noctalia") -}}
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Reload the unit graph even if the user manager stays up between logins.
+# Unit: {{ include "private_dot_config/systemd/user/noctalia-niri.service" | sha256sum }}
+# Wants: {{ include "private_dot_config/systemd/user/niri.service.wants/symlink_noctalia-niri.service" | sha256sum }}
+# Niri installed: {{ includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "niri") }}
+# Mako installed: {{ includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "mako") }}
+# Hokum installed: {{ includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "hokum") }}
+
+if [[ -n "${XDG_RUNTIME_DIR:-}" ]]; then
+  if [[ -n "${DISTROBOX_ENTER_PATH:-}" ]]; then
+    distrobox-host-exec systemctl --user daemon-reload
+  else
+    systemctl --user daemon-reload
+  fi
+fi
+{{ end -}}

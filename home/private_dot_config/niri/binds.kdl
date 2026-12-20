@@ -3,18 +3,21 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+O { toggle-overview; }
     Mod+Q { close-window; }
-    Mod+Shift+E { quit; }
-    Mod+Shift+P { power-off-monitors; }
+    Mod+Shift+E repeat=false { spawn "noctalia" "msg" "panel-toggle" "session"; }
+    Mod+Shift+P repeat=false { spawn "noctalia" "msg" "dpms-off"; }
 
     // Launchers
     Mod+A { spawn "alacritty"; }
     Mod+G { spawn "ghostty"; }
     Mod+M { spawn "monstar"; }
-    Mod+D { spawn "fuzzel"; }
-    Mod+Space { spawn "vicinae" "vicinae://toggle"; }
-    Mod+Shift+C { spawn "vicinae" "vicinae://launch/clipboard/history"; }
-    Mod+E { spawn "vicinae" "vicinae://launch/core/search-emojis"; }
-    Mod+W { spawn "vicinae" "vicinae://launch/wm/switch-windows"; }
+    Mod+D repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Space repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Shift+C repeat=false { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+    Mod+E repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher" "/emo"; }
+    Mod+N repeat=false { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
+    Mod+W repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher" "/win"; }
+    Alt+Tab repeat=false { spawn "noctalia" "msg" "window-switcher" "hold"; }
+    Alt+Shift+Tab repeat=false { spawn "noctalia" "msg" "window-switcher" "hold" "reverse"; }
 
     // Dictation
     Mod+X repeat=false hotkey-overlay-title="Voxtype Dictation" {
@@ -28,7 +31,10 @@ binds {
     }
 
     // Media and session controls
-    Super+Alt+L { spawn "hyprlock"; }
+    // Start the shell if the binding is loaded before the first Noctalia login.
+    Super+Alt+L repeat=false { spawn-sh "systemctl --user start noctalia-niri.service && noctalia msg session lock"; }
+    Mod+Shift+S repeat=false { spawn "noctalia" "msg" "session" "lock-and-suspend"; }
+    Mod+Shift+W repeat=false { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
     XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
     XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }

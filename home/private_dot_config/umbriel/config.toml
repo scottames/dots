@@ -1,0 +1,22 @@
+[include]
+files = ["/usr/share/noctalia-desktop/xdg/umbriel/config.toml", "keybinds.toml"]
+
+[output.eDP-1]
+scale = 1.66
+
+[input.keyboard]
+options = "ctrl:nocaps"
+
+[input.touchpad]
+natural_scroll = true
+
+[input.mouse]
+natural_scroll = true
+
+[[window_rule]]
+match.app_id = '^org\.gnome\.Calculator$'
+default_floating = true
+
+[[window_rule]]
+match.app_id = 'keymapp$'
+default_floating = true
