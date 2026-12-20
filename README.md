@@ -73,8 +73,8 @@ nix run .#install
 | [nix-darwin](https://github.com/nix-darwin/nix-darwin)      | nix modules for darwin                                                                                                   |
 | [neovim](https://neovim.io/)                                | hyperextensible Vim-based text editor                                                                                    |
 | [Niri](https://github.com/YaLTeR/niri)                      | a scrollable-tiling Wayland compositor.                                                                                  |
-| [Noctalia](https://github.com/noctalia-dev/noctalia)         | a Wayland desktop shell.                                                                                                 |
-| [Umbriel](https://github.com/noctalia-dev/umbriel)           | a Wayland compositor with scrollable tiling and other layouts.                                                           |
+| [Noctalia](https://github.com/noctalia-dev/noctalia)        | a Wayland desktop shell.                                                                                                 |
+| [Umbriel](https://github.com/noctalia-dev/umbriel)          | a Wayland compositor with scrollable tiling and other layouts.                                                           |
 | [starship](https://starship.rs/)                            | minimal, blazing-fast, and infinitely customizable prompt for any shell!                                                 |
 | [trunk.io](https://trunk.io/)                               | check, merge, and monitor your code                                                                                      |
 | [zen browser](https://zen-browser.app/)                     | welcome to a calmer internet                                                                                             |
