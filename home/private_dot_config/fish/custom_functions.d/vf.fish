@@ -2,6 +2,6 @@
 
 function vf --wraps fd
     fd --type f --hidden --exclude .git \
-        | fzf-tmux -p --reverse \
+        | fzf --reverse \
         | xargs nvim
 end

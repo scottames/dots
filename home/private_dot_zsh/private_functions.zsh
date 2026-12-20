@@ -87,8 +87,6 @@ function any() {
 function e() {
   if [[ -v ZELLIJ ]]; then
     zellij edit "${@}"
-  elif [[ TMUX ]]; then
-    tmux split-window "${EDITOR} ${@}"
   fi
 }
 

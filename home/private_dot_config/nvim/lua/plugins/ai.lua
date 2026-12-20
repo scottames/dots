@@ -44,7 +44,7 @@ return {
       },
       cli = {
         mux = {
-          backend = "zellij", -- or "tmux"
+          backend = "zellij",
           enabled = false,
         },
         tools = {

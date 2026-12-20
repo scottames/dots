@@ -121,12 +121,6 @@ amazon-ecr-credential-helper = "0.13.0"
 # fork a repository, commit files and create a pull request using github api
 #   https://github.com/int128/ghcp
 "aqua:int128/ghcp" = "1.15.3"
-# tui dashboard for GitHub
-#   https://github.com/dlvhdr/gh-dash
-"github:dlvhdr/gh-dash" = "v4.27.0"
-# A Blazingly Fast Terminal UI for GitHub Actions
-#  https://github.com/dlvhdr/gh-enhance
-"github:dlvhdr/gh-enhance" = "v0.8.1"
 # gh extension to preview GitHub Flavored Markdown
 #  https://github.com/thiagokokada/gh-gfm-preview
 "github:thiagokokada/gh-gfm-preview" = { version = "v1.4.0", bin = "gh-gfm-preview" }
@@ -176,9 +170,6 @@ amazon-ecr-credential-helper = "0.13.0"
 # Sync personal agent skills and commands
 #   https://github.com/pivoshenko/kasetto
 "github:pivoshenko/kasetto" = "v3.17.0"
-# kubernetes tui
-#   https://github.com/derailed/k9s
-"aqua:derailed/k9s" = "0.60.0"
 #   https://github.com/kubernetes/kubectl
 "aqua:kubernetes/kubectl" = "1.35.3"
 # simple terminal ui for git commands

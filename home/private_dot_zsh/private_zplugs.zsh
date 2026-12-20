@@ -64,15 +64,11 @@ fi
 # improve the output of ls | made better when exa is installed https://github.com/ogham/exa
 zplug "zpm-zsh/ls", use:'ls.plugin.zsh'
 
-# Terminal/tmux titles based on current location and task
+# Terminal titles based on current location and task
 zplug "jreese/zsh-titles", use:'titles.plugin.zsh'
 
 # Replace zsh's default completion selection menu with fzf!
 zplug 'Aloxaf/fzf-tab', use:'fzf-tab.zsh'
-
-if [[ -n "${TMUX}" ]] && [[ "${DISTRO}" == "arch" ]]; then # tmux version >= 3.2 required
-  zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
-fi
 
 # auto-close quotes and brackets like a pro
 zplug 'hlissner/zsh-autopair', defer:2

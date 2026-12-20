@@ -22,8 +22,6 @@ echo '
 # The base halves are managed separately, so include their hashes to also
 # re-render inline-palette configs when one changes.
 # starship.base.toml: {{ include "private_dot_config/starship.base.toml.tmpl" | sha256sum }}
-# gh-dash/config.base.yml: {{ include "private_dot_config/gh-dash/config.base.yml.tmpl" | sha256sum }}
-# gh-dash/profile: {{ if hasKey . "work" }}{{ printf "%s/%s" .me.github.username .work.org | sha256sum }}{{ else }}{{ .me.github.username | sha256sum }}{{ end }}
 # herdr/config.base.toml: {{ include "private_dot_config/herdr/config.base.toml" | sha256sum }}
 
 magenta='\033[0;35m'
@@ -47,14 +45,12 @@ themes="${HOME}/.config/themes"
   "env"            "theme/env"
   "fish.fish"      "theme/fish.fish"
   "fuzzel.ini"     "theme/fuzzel.ini"
-  "gh-dash.yml"    "theme/gh-dash.yml"
   "ghostty.conf"   "theme/ghostty.conf"
   "helix.toml"     "theme/helix.toml"
   "herdr.toml"     "theme/herdr.toml"
   "herdr-app.json" "theme/herdr-app.json"
   "hokum.kdl"      "theme/hokum.kdl"
   "hyprlock.conf"  "theme/hyprlock.conf"
-  "k9s.yaml"       "theme/k9s.yaml"
   "lazygit.yml"    "theme/lazygit.yml"
   "mako.ini"       "theme/mako.ini"
   "monstar.conf"   "theme/monstar.conf"
@@ -62,7 +58,6 @@ themes="${HOME}/.config/themes"
   "nvim.lua"       "theme/nvim.lua"
   "starship.toml"  "theme/starship.toml"
   "television.toml" "theme/television.toml"
-  "tmux.conf"      "theme/tmux.conf"
   "tuicr.toml"     "theme/tuicr.toml"
   "vicinae.toml"   "theme/vicinae.toml"
   "yazi.toml"      "theme/yazi.toml"

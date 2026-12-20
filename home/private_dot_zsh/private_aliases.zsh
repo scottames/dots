@@ -174,19 +174,6 @@ if [[ $(command -v kubectl) ]]; then
 fi
 
 #  ╭──────────────────────────────────────────────────────────╮
-#  │ tmux                                                     │
-#  ╰──────────────────────────────────────────────────────────╯
-alias tmux='tmux -u'
-alias tm='tmux attach || tmux'
-alias takeover="tmux detach -a"
-alias attach="tmux attach -t base || tmux new -s base"
-alias ta='tmux attach -t'
-alias tn='tmux new -s'
-alias tls='tmux ls'
-alias tk='tmux kill-session -t'
-[[ $(command -v tmuxinator) ]] && alias mux=tmuxinator
-
-#  ╭──────────────────────────────────────────────────────────╮
 #  │ zellij                                                   │
 #  ╰──────────────────────────────────────────────────────────╯
 [[ $(command -v zellij) ]] && [[ ! $(command -v zj) ]] && alias zj=zellij
@@ -248,7 +235,7 @@ alias tf='terraform'
 alias tfc='rm -rf .terraform'
 alias tfver='terraform version'
 alias tfv='terraform validate'
-alias vf='fd --type f --hidden --exclude .git | fzf-tmux -p --reverse | xargs nvim'
+alias vf='fd --type f --hidden --exclude .git | fzf --reverse | xargs nvim'
 # rg
 [[ $(command -v rg) ]] && alias todos="rg 'TODO|FIXME'"
 # tldr
