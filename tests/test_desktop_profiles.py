@@ -122,6 +122,16 @@ class DesktopProfilesTests(unittest.TestCase):
         state = self.state(platform="darwin")
         self.assertTrue(all(entry["type"] == "dir" for entry in state.values()))
 
+    def test_niri_without_noctalia_keeps_legacy_activation(self):
+        self.install_commands("niri", "hypridle")
+        relative = f"{UNIT_DIR}/niri.service.wants/hypridle.service"
+        link = self.home / relative
+        link.parent.mkdir(parents=True)
+        link.symlink_to("/usr/lib/systemd/user/hypridle.service")
+
+        self.assertNotIn(relative, self.chezmoi("diff", session="niri"))
+        self.assertNotIn(NIRI_SHELL, self.state(session="niri"))
+
     def test_upgrade_replaces_both_legacy_notification_selections(self):
         self.install_commands("niri", "noctalia", "start-noctalia", "hokum", "mako")
         for daemon in ("mako", "hokum"):

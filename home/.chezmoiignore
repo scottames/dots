@@ -78,7 +78,7 @@ src/github.com/paperwm*
 .config/nwg-look/
 .local/share/nwg-look/
 {{- end }}
-{{- if not (and $nwgLook (has $session (list "niri" "umbriel"))) }}
+{{- if not (and $nwgLook (eq $session "niri")) }}
 .chezmoiscripts/47_nwg-look.sh
 {{- end }}
 

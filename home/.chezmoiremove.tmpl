@@ -120,7 +120,7 @@
 .config/systemd/user/niri.service.wants/swaybg.service
 .config/systemd/user/swaybg.service
 
-{{ if eq .chezmoi.os "linux" -}}
+{{ if includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "noctalia") -}}
 # Noctalia owns these roles in both Wayland sessions. Remove the old links
 # at the handoff, before removing the installed tools or their config.
 .config/systemd/user/niri.service.wants/awww-daemon.service
