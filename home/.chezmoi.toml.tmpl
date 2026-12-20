@@ -11,7 +11,6 @@
 {{- /* TODO: source entire file into env and reference natively here? */ -}}
 
 {{- $chassis          := ""    -}}
-{{- $desktopSession   := env "DESKTOP_SESSION" -}}
 {{- $gpu              := ""    -}}
 {{- $hostname         := ""    -}}
 {{- $isContainer      := false -}}
@@ -20,13 +19,11 @@
 {{- $loginSession     := 0     -}}
 {{- $loginSessionType := ""    -}}
 {{- $ntbkPath         := ""    -}}
-{{- $notificationDaemon := "mako" -}}
 {{- $osName           := ""    -}}
 {{- $osVariant        := ""    -}}
 {{- $osVersion        := ""    -}}
 {{- $ublueImageInfo   := ""    -}}
 {{- $wallpaper        := ""    -}}
-{{- $wallpaperDir     := ""    -}}
 {{- $zenReleaseId     := ""    -}}
 {{- $zenNightlyId     := ""    -}}
 
@@ -136,16 +133,8 @@ output "sh" "-c" "printf 'scott@ames.sh' | md5sum - | cut -d' ' -f1"
 {{-   $ntbkPath = (joinPath .chezmoi.homeDir ".ntbk") -}}
 {{- end -}}
 
-{{- if not (lstat (joinPath .chezmoi.homeDir ".wallpaperDir")) -}}
-{{-   $wallpaperDirDefault := (joinPath $srcGitHubDir "walls/main/32x9") -}}
-{{-   $wallpaperDir = promptStringOnce . "desktop.wallpaper_dir" "path to desktop wallpaper folder" $wallpaperDirDefault -}}
-{{- end -}}
-
 {{- $workOrg := promptStringOnce . "work.org" "GitHub org for work profile" "" -}}
 {{- $isFieldOffice := promptBoolOnce . "host.is_field_office" "Configure as a Field Office" false -}}
-{{- if regexMatch "niri" $desktopSession -}}
-{{-   $notificationDaemon = promptChoiceOnce . "desktop.notification_daemon" "Notification daemon" (list "mako" "hokum") "mako" -}}
-{{- end -}}
 
 {{- $gitSigningFormat := "openpgp" -}}
 {{- $gitSigningKey := "" -}}
@@ -205,10 +194,7 @@ progress = true
     gpu = {{ $gpu | toJson }}
 
   [data.desktop]
-    session = "{{ $desktopSession }}"
-    notification_daemon = "{{ $notificationDaemon }}"
     wallpaper = "{{ $wallpaper }}"
-    wallpaper_dir = "{{ $wallpaperDir }}"
 
     [data.desktop.fonts]
       monospace = "{{ $fontMonospace }}"

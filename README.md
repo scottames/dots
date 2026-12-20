@@ -55,6 +55,25 @@ nix run .#install
   [flake.nix](./flake.nix)) that calls `darwin-rebuild switch --flake .#` under
   the hood
 
+### Linux desktops
+
+- **Umbriel**
+  - Choose **Noctalia** at login. This is the packaged Umbriel session with
+    Noctalia. The standalone **Umbriel** entry starts only the compositor.
+- **Niri**
+  - Choose **Niri** at login. `niri.service` starts Noctalia through its user unit.
+  - Dotfiles detect the installed host sessions even when setup runs in a
+    distrobox or from a different desktop. The slim Noctalia image needs no Niri
+    or GNOME installation.
+- **GNOME**
+  - GNOME Shell handles its own session. Noctalia does not start there.
+- **Cutover**
+  - Log out and back in after deploying the new session files. Test the launcher,
+    clipboard, notifications, wallpaper, and lock, idle, and suspend in each
+    installed Noctalia session before removing the old image packages.
+  - Interactive Noctalia settings, including the current wallpaper and palette,
+    stay in Noctalia's local state.
+
 ## 🔧 Tools of Note
 
 | project                                                     | description                                                                                                              |
@@ -75,7 +94,6 @@ nix run .#install
 | [Niri](https://github.com/YaLTeR/niri)                      | a scrollable-tiling Wayland compositor.                                                                                  |
 | [starship](https://starship.rs/)                            | minimal, blazing-fast, and infinitely customizable prompt for any shell!                                                 |
 | [trunk.io](https://trunk.io/)                               | check, merge, and monitor your code                                                                                      |
-| [vicinae](https://docs.vicinae.com/)                        | a focused launcher for your desktop — native, fast, extensible                                                           |
 | [zen browser](https://zen-browser.app/)                     | welcome to a calmer internet                                                                                             |
 
 ## 🧪 Testing

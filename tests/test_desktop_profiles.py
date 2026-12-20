@@ -174,6 +174,28 @@ class DesktopProfilesTests(unittest.TestCase):
                         state[f"{UNIT_DIR}/{legacy}.service"]["linkname"], "/dev/null"
                     )
 
+    def test_retirement_keeps_local_settings_and_unlisted_extensions(self):
+        self.install_commands("noctalia", "start-noctalia")
+        extension = ".local/share/vicinae/extensions/store.vicinae.niri"
+        removed = (
+            f"{UNIT_DIR}/awww-wallpaper.env",
+            ".config/themes/aura/colors.css",
+        )
+        kept = (
+            ".config/hokum/config.kdl",
+            ".local/share/vicinae/extensions/my-extension/entry",
+            ".local/state/noctalia/settings.toml",
+        )
+        for relative in (*removed, f"{extension}/entry", *kept):
+            target = self.home / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("existing user state\n")
+        diff = self.chezmoi("diff")
+        for relative in (*removed, extension):
+            self.assertIn(f"--- a/{relative}\n+++ /dev/null", diff)
+        for relative in kept:
+            self.assertNotIn(relative, diff)
+
 
 if __name__ == "__main__":
     unittest.main()
