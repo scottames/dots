@@ -55,27 +55,6 @@ nix run .#install
   [flake.nix](./flake.nix)) that calls `darwin-rebuild switch --flake .#` under
   the hood
 
-### Linux desktops
-
-- **Umbriel**
-  - Choose **Noctalia** at login. This is the packaged Umbriel session with
-    Noctalia. The standalone **Umbriel** entry starts only the compositor.
-- **Niri**
-  - Choose **Niri** at login. `niri.service` starts Noctalia through its user unit.
-  - Dotfiles detect the installed host sessions even when setup runs in a
-    distrobox or from a different desktop. The slim Noctalia image needs no Niri
-    or GNOME installation.
-- **GNOME**
-  - GNOME Shell handles its own session. Noctalia does not start there.
-- **Cutover**
-  - Log out and back in after deploying the new session files. Test the launcher,
-    clipboard, notifications, wallpaper, and lock, idle, and suspend in each
-    installed Noctalia session before removing the old image packages.
-  - If Niri is still running with Hypridle during deployment, the old lock files
-    stay in place until the next deployment after logout.
-  - Interactive Noctalia settings, including the current wallpaper and palette,
-    stay in Noctalia's local state.
-
 ## 🔧 Tools of Note
 
 | project                                                     | description                                                                                                              |
@@ -94,6 +73,8 @@ nix run .#install
 | [nix-darwin](https://github.com/nix-darwin/nix-darwin)      | nix modules for darwin                                                                                                   |
 | [neovim](https://neovim.io/)                                | hyperextensible Vim-based text editor                                                                                    |
 | [Niri](https://github.com/YaLTeR/niri)                      | a scrollable-tiling Wayland compositor.                                                                                  |
+| [Noctalia](https://github.com/noctalia-dev/noctalia)         | a Wayland desktop shell.                                                                                                 |
+| [Umbriel](https://github.com/noctalia-dev/umbriel)           | a Wayland compositor with scrollable tiling and other layouts.                                                           |
 | [starship](https://starship.rs/)                            | minimal, blazing-fast, and infinitely customizable prompt for any shell!                                                 |
 | [trunk.io](https://trunk.io/)                               | check, merge, and monitor your code                                                                                      |
 | [zen browser](https://zen-browser.app/)                     | welcome to a calmer internet                                                                                             |
