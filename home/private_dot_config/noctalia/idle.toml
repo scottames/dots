@@ -1,0 +1,20 @@
+[idle.behavior.lock]
+enabled = true
+action = "lock"
+timeout = 180
+
+[idle.behavior.screen-off]
+enabled = true
+action = "screen_off"
+timeout = 0
+locked_timeout = 5
+
+[idle.behavior.lock-and-suspend]
+enabled = true
+action = "command"
+timeout = 900
+command = """
+if busctl --system get-property org.freedesktop.UPower /org/freedesktop/UPower org.freedesktop.UPower OnBattery | grep -qx 'b true'; then
+  noctalia msg session lock-and-suspend
+fi
+"""

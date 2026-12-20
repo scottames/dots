@@ -274,8 +274,17 @@ class KeyboardConfigTests(unittest.TestCase):
                 directory = Path(tmp)
                 source = directory / "source"
                 home = directory / "home"
+                bin_dir = directory / "bin"
                 home.mkdir()
-                for relative in (KARABINER, OMNIWM, XREMAP):
+                bin_dir.mkdir()
+                for command in ("niri", "noctalia"):
+                    (bin_dir / command).symlink_to("/bin/true")
+                for relative in (
+                    KARABINER,
+                    OMNIWM,
+                    XREMAP,
+                    ".chezmoitemplates/host-has-command",
+                ):
                     target = source / relative
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(ROOT / "home" / relative, target)
@@ -311,7 +320,11 @@ class KeyboardConfigTests(unittest.TestCase):
                         "dump",
                         "--format=json",
                     ],
-                    env={**os.environ, "DISTROBOX_ENTER_PATH": ""},
+                    env={
+                        **os.environ,
+                        "DISTROBOX_ENTER_PATH": "",
+                        "PATH": str(bin_dir),
+                    },
                     capture_output=True,
                     text=True,
                     check=True,
