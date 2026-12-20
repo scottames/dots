@@ -68,13 +68,13 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:twpayne/chezmoi" = "2.75.0"
 #  https://code.claude.com/docs
 #  https://github.com/anthropics/claude-code/
-"github:anthropics/claude-code" = "v2.1.347"
+"github:anthropics/claude-code" = "v2.1.348"
 # GitHub's official command line tool
 #   https://github.com/cli/cli
 "aqua:cli/cli" = "2.107.0"
 # OpenAI's Lightweight coding agent that runs in your terminal
 #  https://github.com/openai/codex
-"aqua:openai/codex" = "rust-v0.177.4"
+"aqua:openai/codex" = "rust-v0.178.0"
 # Context7 Platform - Up-to-date code documentation for LLMs and AI code editors
 #  https://github.com/upstash/context7
 "npm:ctx7" = "0.13.5"
@@ -187,7 +187,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # lightning-fast, keyboard-focused, yazi-inspired terminal user interface for
 # navigating and managing Kubernetes clusters
 #  https://github.com/janosmiko/lfk
-"github:janosmiko/lfk" = "v0.19.25"
+"github:janosmiko/lfk" = "v0.19.26"
 # linear without leaving the command line: list, start, and create PRs for
 # linear issues. agent friendly.
 #  https://github.com/schpet/linear-cli
@@ -212,7 +212,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Annotate and review coding agent plans and code diffs visually, 
 # share with your team, send feedback to agents with one click.
 #  https://github.com/backnotprop/plannotator
-"github:backnotprop/plannotator" = "v0.29.33"
+"github:backnotprop/plannotator" = "v0.29.36"
 # Document review runtime for the hook-free Herdr Annotate plugin
 #   https://github.com/plannotator/plannotator-tui
 "github:plannotator/plannotator-tui" = { version = "v0.9.9", bin = "plannotator-tui", os = [
@@ -237,7 +237,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # The fastest stacked-branch workflow for Git.
 # Interactive TUI, smart PRs, safe undo.
 #   https://github.com/cesarferreira/stax
-"github:cesarferreira/stax" = "v0.124.0"
+"github:cesarferreira/stax" = "v0.125.0"
 # multi pod and container log tailing for kubernetes
 #   https://github.com/stern/stern
 "aqua:stern/stern" = "1.35.0"
@@ -265,7 +265,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "github:agavra/tuicr" = "v0.31.0"
 # Python package and tool manager
 #  https://github.com/astral-sh/uv
-"aqua:astral-sh/uv" = "0.13.15"
+"aqua:astral-sh/uv" = "0.13.16"
 # Stax setup uses Worktrunk's clone-aware copy-ignored command.
 "github:max-sixty/worktrunk" = "v0.85.1"
 # Blazing fast terminal file manager
@@ -306,7 +306,7 @@ amazon-ecr-credential-helper = "0.13.0"
 #  https://docs.factory.ai/droid-cli/cli-reference
 # renovate: datasource=npm depName=droid
 [tools."http:droid"]
-version = "1.35.0"
+version = "1.36.0"
 bin = "droid"
 
 [tools."http:droid".platforms]
