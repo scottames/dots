@@ -33,6 +33,7 @@ class DesktopProfilesTests(unittest.TestCase):
             "private_dot_config/niri/config.kdl",
             "private_dot_config/noctalia/config.toml",
             "private_dot_config/umbriel/config.toml",
+            "private_dot_config/umbriel/keybinds.toml",
             "private_dot_config/systemd/user/noctalia-niri.service",
             "private_dot_config/systemd/user/niri.service.wants/symlink_noctalia-niri.service",
             "private_dot_config/systemd/user/symlink_hokum.service.tmpl",
@@ -94,6 +95,7 @@ class DesktopProfilesTests(unittest.TestCase):
             with self.subTest(session=session):
                 state = self.state(session=session)
                 self.assertIn(".config/umbriel/config.toml", state)
+                self.assertIn(".config/umbriel/keybinds.toml", state)
                 self.assertIn(".config/noctalia/config.toml", state)
                 self.assertIn(".config/niri/config.kdl", state)
                 self.assertEqual(
@@ -122,15 +124,14 @@ class DesktopProfilesTests(unittest.TestCase):
         state = self.state(platform="darwin")
         self.assertTrue(all(entry["type"] == "dir" for entry in state.values()))
 
-    def test_niri_without_noctalia_keeps_legacy_activation(self):
-        self.install_commands("niri", "hypridle")
+    def test_linux_retires_legacy_activation_without_a_noctalia_probe(self):
         relative = f"{UNIT_DIR}/niri.service.wants/hypridle.service"
         link = self.home / relative
         link.parent.mkdir(parents=True)
         link.symlink_to("/usr/lib/systemd/user/hypridle.service")
 
-        self.assertNotIn(relative, self.chezmoi("diff", session="niri"))
-        self.assertNotIn(NIRI_SHELL, self.state(session="niri"))
+        diff = self.chezmoi("diff")
+        self.assertIn(f"--- a/{relative}\n+++ /dev/null", diff)
 
     def test_upgrade_replaces_both_legacy_notification_selections(self):
         self.install_commands("niri", "noctalia", "start-noctalia", "hokum", "mako")
