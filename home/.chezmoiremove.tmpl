@@ -137,14 +137,26 @@
 .config/systemd/user/graphical-session.target.wants/waybar.service
 .local/share/dbus-1/services/org.freedesktop.Notifications.service
 
+{{ $idleStatusCommand := "systemctl --user is-active hypridle.service 2>/dev/null || true" -}}
+{{ $idleStatus := "" -}}
+{{ if env "DISTROBOX_ENTER_PATH" -}}
+{{   $idleStatus = output "distrobox-host-exec" "sh" "-c" $idleStatusCommand | trim -}}
+{{ else -}}
+{{   $idleStatus = output "/bin/sh" "-c" $idleStatusCommand | trim -}}
+{{ end -}}
+{{ $retireLock := has $idleStatus (list "inactive" "failed" "unknown") -}}
+# Keep the lock files while the old daemon still handles lock and sleep.
+{{ if $retireLock -}}
+.config/hypr/hypridle.conf
+.config/hypr/hyprlock.conf
+.config/hypr/scripts/lock.sh
+{{ end -}}
+
 # Retired desktop files. Leave the create-only Hokum config and Vicinae's
 # local data and other extensions alone.
 .config/fuzzel/fuzzel.ini
 .config/hokum/themes/current.kdl
-.config/hypr/hypridle.conf
-.config/hypr/hyprlock.conf
 .config/hypr/hyprpaper.conf
-.config/hypr/scripts/lock.sh
 .config/mako/config
 .config/systemd/user/awww-daemon.service
 .config/systemd/user/awww-wallpaper.env
@@ -178,12 +190,16 @@
 .local/share/vicinae/extensions/store.vicinae.podman
 .local/share/vicinae/extensions/store.vicinae.timer
 .local/share/vicinae/themes/current.toml
-.config/themes/*/colors.css
-.config/themes/*/fuzzel.ini
-.config/themes/*/hokum.kdl
-.config/themes/*/hyprlock.conf
-.config/themes/*/mako.ini
-.config/themes/*/vicinae.toml
+{{ range $theme := list "aura" "catppuccin-mocha" -}}
+.config/themes/{{ $theme }}/colors.css
+.config/themes/{{ $theme }}/fuzzel.ini
+.config/themes/{{ $theme }}/hokum.kdl
+.config/themes/{{ $theme }}/mako.ini
+.config/themes/{{ $theme }}/vicinae.toml
+{{ if $retireLock -}}
+.config/themes/{{ $theme }}/hyprlock.conf
+{{ end -}}
+{{ end -}}
 {{ end -}}
 
 # Stale aqua proxies after migrating global tools to mise.

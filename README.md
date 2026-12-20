@@ -71,6 +71,8 @@ nix run .#install
   - Log out and back in after deploying the new session files. Test the launcher,
     clipboard, notifications, wallpaper, and lock, idle, and suspend in each
     installed Noctalia session before removing the old image packages.
+  - If Niri is still running with Hypridle during deployment, the old lock files
+    stay in place until the next deployment after logout.
   - Interactive Noctalia settings, including the current wallpaper and palette,
     stay in Noctalia's local state.
 

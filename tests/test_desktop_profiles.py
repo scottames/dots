@@ -48,7 +48,9 @@ class DesktopProfilesTests(unittest.TestCase):
         )
         self.ignore = (self.source / ".chezmoiignore").read_text()
 
-    def chezmoi(self, *args, session="", platform="linux", host_bin=None):
+    def chezmoi(
+        self, *args, session="", platform="linux", host_bin=None, hypridle="inactive"
+    ):
         (self.source / ".chezmoiignore").write_text(
             '{{- $_ := set .chezmoi "os" "' + platform + '" -}}\n' + self.ignore
         )
@@ -73,6 +75,7 @@ class DesktopProfilesTests(unittest.TestCase):
                 "PATH": str(self.bin),
                 "DISTROBOX_ENTER_PATH": "distrobox" if host_bin else "",
                 "TEST_HOST_PATH": str(host_bin or ""),
+                "TEST_HYPRIDLE_STATE": hypridle,
                 "XDG_CURRENT_DESKTOP": session,
             },
             capture_output=True,
@@ -183,6 +186,7 @@ class DesktopProfilesTests(unittest.TestCase):
         )
         kept = (
             ".config/hokum/config.kdl",
+            ".config/themes/my-theme/colors.css",
             ".local/share/vicinae/extensions/my-extension/entry",
             ".local/state/noctalia/settings.toml",
         )
@@ -195,6 +199,28 @@ class DesktopProfilesTests(unittest.TestCase):
             self.assertIn(f"--- a/{relative}\n+++ /dev/null", diff)
         for relative in kept:
             self.assertNotIn(relative, diff)
+
+    def test_lock_files_survive_until_hypridle_has_exited(self):
+        self.install_commands("niri", "noctalia", "hypridle")
+        systemctl = self.bin / "systemctl"
+        systemctl.write_text('#!/bin/sh\nprintf "%s\\n" "$TEST_HYPRIDLE_STATE"\n')
+        systemctl.chmod(0o755)
+        lock_files = (
+            ".config/hypr/hypridle.conf",
+            ".config/hypr/hyprlock.conf",
+            ".config/hypr/scripts/lock.sh",
+            ".config/themes/aura/hyprlock.conf",
+        )
+        for relative in lock_files:
+            target = self.home / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("existing lock config\n")
+
+        active = self.chezmoi("diff", session="niri", hypridle="active")
+        inactive = self.chezmoi("diff", session="umbriel")
+        for relative in lock_files:
+            self.assertNotIn(relative, active)
+            self.assertIn(f"--- a/{relative}\n+++ /dev/null", inactive)
 
 
 if __name__ == "__main__":
