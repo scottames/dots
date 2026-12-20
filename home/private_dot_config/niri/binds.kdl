@@ -31,8 +31,8 @@ binds {
     }
 
     // Media and session controls
-    // Before the first relogin, the old idle daemon still receives logind's lock.
-    Super+Alt+L repeat=false { spawn-sh "noctalia msg session lock || loginctl lock-session"; }
+    // Start the shell if the binding is loaded before the first Noctalia login.
+    Super+Alt+L repeat=false { spawn-sh "systemctl --user start noctalia-niri.service && noctalia msg session lock"; }
     Mod+Shift+S repeat=false { spawn "noctalia" "msg" "session" "lock-and-suspend"; }
     Mod+Shift+W repeat=false { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
     XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }

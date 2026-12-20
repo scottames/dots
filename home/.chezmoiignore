@@ -23,6 +23,9 @@ aqua.yaml
 
 {{- $niri := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "niri")) "true" -}}
 {{- $noctalia := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "noctalia")) "true" -}}
+{{- if and $niri (not $noctalia) -}}
+{{-   fail "Install Noctalia on the host before applying the Niri desktop migration." -}}
+{{- end -}}
 {{- $umbriel := and $noctalia (eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "start-noctalia")) "true") -}}
 {{- $gnome := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "gnome-shell")) "true" -}}
 {{- $nwgLook := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "nwg-look")) "true" -}}
@@ -41,15 +44,13 @@ aqua.yaml
 {{- if not $umbriel }}
 .config/umbriel/
 {{- end }}
-{{- if not (or $umbriel (and $niri $noctalia)) }}
+{{- if not (or $umbriel $niri) }}
 .config/noctalia/
 {{- end }}
 
 {{- if not $niri }}
 .config/xremap/
 .local/share/applications/vivaldi-stable.desktop
-{{- end }}
-{{- if not (and $niri $noctalia) }}
 .config/niri/
 .config/systemd/user/noctalia-niri.service
 .config/systemd/user/niri.service.wants/noctalia-niri.service

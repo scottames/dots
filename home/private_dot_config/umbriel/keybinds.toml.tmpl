@@ -55,7 +55,9 @@
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 
+{{ if includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "monstar") -}}
 "Mod+Return" = { action = "spawn monstar", repeat = false }
+{{ end -}}
 "Mod+Shift+P" = { action = "spawn noctalia msg session lock", repeat = false }
 
 "Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }

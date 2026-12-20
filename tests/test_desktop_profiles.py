@@ -33,7 +33,7 @@ class DesktopProfilesTests(unittest.TestCase):
             "private_dot_config/niri/config.kdl",
             "private_dot_config/noctalia/config.toml",
             "private_dot_config/umbriel/config.toml",
-            "private_dot_config/umbriel/keybinds.toml",
+            "private_dot_config/umbriel/keybinds.toml.tmpl",
             "private_dot_config/systemd/user/noctalia-niri.service",
             "private_dot_config/systemd/user/niri.service.wants/symlink_noctalia-niri.service",
             "private_dot_config/systemd/user/symlink_hokum.service.tmpl",
@@ -90,12 +90,17 @@ class DesktopProfilesTests(unittest.TestCase):
         return json.loads(self.chezmoi("dump", "--format=json", **options))
 
     def test_both_compositors_are_provisioned_from_any_session(self):
-        self.install_commands("niri", "noctalia", "start-noctalia", "gnome-shell")
+        self.install_commands(
+            "niri", "noctalia", "start-noctalia", "gnome-shell", "monstar"
+        )
         for session in ("umbriel", "niri", "GNOME", ""):
             with self.subTest(session=session):
                 state = self.state(session=session)
                 self.assertIn(".config/umbriel/config.toml", state)
-                self.assertIn(".config/umbriel/keybinds.toml", state)
+                self.assertIn(
+                    '"Mod+Return" = { action = "spawn monstar"',
+                    state[".config/umbriel/keybinds.toml"]["contents"],
+                )
                 self.assertIn(".config/noctalia/config.toml", state)
                 self.assertIn(".config/niri/config.kdl", state)
                 self.assertEqual(
@@ -115,6 +120,9 @@ class DesktopProfilesTests(unittest.TestCase):
 
         state = self.state(host_bin=host_bin)
         self.assertIn(".config/umbriel/config.toml", state)
+        self.assertNotIn(
+            "Mod+Return", state[".config/umbriel/keybinds.toml"]["contents"]
+        )
         self.assertIn(".config/noctalia/config.toml", state)
         self.assertNotIn(".config/niri/config.kdl", state)
         self.assertNotIn(NIRI_SHELL, state)
@@ -124,14 +132,16 @@ class DesktopProfilesTests(unittest.TestCase):
         state = self.state(platform="darwin")
         self.assertTrue(all(entry["type"] == "dir" for entry in state.values()))
 
-    def test_linux_retires_legacy_activation_without_a_noctalia_probe(self):
+    def test_niri_requires_noctalia_before_retiring_legacy_activation(self):
+        self.install_commands("niri")
         relative = f"{UNIT_DIR}/niri.service.wants/hypridle.service"
         link = self.home / relative
         link.parent.mkdir(parents=True)
         link.symlink_to("/usr/lib/systemd/user/hypridle.service")
 
-        diff = self.chezmoi("diff")
-        self.assertIn(f"--- a/{relative}\n+++ /dev/null", diff)
+        with self.assertRaises(subprocess.CalledProcessError) as failure:
+            self.chezmoi("diff", session="niri")
+        self.assertIn("Install Noctalia on the host", failure.exception.stderr)
 
     def test_upgrade_replaces_both_legacy_notification_selections(self):
         self.install_commands("niri", "noctalia", "start-noctalia", "hokum", "mako")
