@@ -99,7 +99,12 @@ class DesktopProfilesTests(unittest.TestCase):
         templates = tomllib.loads(contents)["theme"]["templates"]
         self.assertEqual(templates["builtin_ids"], ["gtk3", "gtk4", "luciole"])
         self.assertCountEqual(templates["user"], ids)
-        for entry in templates["user"].values():
+        packaged_templates = Path("/usr/share/noctalia/assets/templates")
+        inputs = {"dots_niri": "niri/niri.kdl", "dots_umbriel": "umbriel/umbriel.toml"}
+        for template_id, entry in templates["user"].items():
+            self.assertEqual(
+                entry["input_path"], str(packaged_templates / inputs[template_id])
+            )
             self.assertNotIn("post_hook", entry)
 
     def test_both_compositors_are_provisioned_from_any_session(self):
