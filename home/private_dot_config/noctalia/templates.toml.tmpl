@@ -1,5 +1,13 @@
 {{- $niri := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "niri")) "true" -}}
 {{- $umbriel := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "start-noctalia")) "true" -}}
+{{- $stateHome := env "NOCTALIA_STATE_HOME" | default (env "XDG_STATE_HOME") | default (joinPath (toString .chezmoi.destDir) ".local/state") -}}
+{{- $settings := joinPath $stateHome "noctalia/settings.toml" -}}
+{{- if and (or $niri $umbriel) (stat $settings) -}}
+  {{- $overrides := output "cat" $settings | fromToml -}}
+  {{- if dig "theme" "templates" "enable_community_templates" false $overrides -}}
+    {{- fail "Turn off Community Templates in Noctalia Settings → Templates before installing the pinned local templates." -}}
+  {{- end -}}
+{{- end -}}
 [theme.templates]
 enable_builtin_templates = true
 enable_community_templates = false
