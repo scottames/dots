@@ -19,10 +19,6 @@ echo '
 # templates — this script loops instead. run_onchange_ hashes the *rendered*
 # script, so editing a palette value or a partial re-runs exactly this and
 # nothing else.
-# The base halves are managed separately, so include their hashes to also
-# re-render inline-palette configs when one changes.
-# starship.base.toml: {{ include "private_dot_config/starship.base.toml.tmpl" | sha256sum }}
-# herdr/config.base.toml: {{ include "private_dot_config/herdr/config.base.toml" | sha256sum }}
 
 magenta='\033[0;35m'
 red='\033[0;31m'
@@ -39,23 +35,21 @@ themes="${HOME}/.config/themes"
 
 {{ $files := dict
   "atuin.toml"     "theme/atuin.toml"
-  "delta.gitconfig" "theme/delta.gitconfig"
   "env"            "theme/env"
   "fish.fish"      "theme/fish.fish"
-  "herdr.toml"     "theme/herdr.toml"
   "herdr-app.json" "theme/herdr-app.json"
   "lazygit.yml"    "theme/lazygit.yml"
   "monstar.conf"   "theme/monstar.conf"
-  "starship.toml"  "theme/starship.toml"
   "television.toml" "theme/television.toml"
   "tuicr.toml"     "theme/tuicr.toml"
-  "yazi.toml"      "theme/yazi.toml"
 -}}
 {{ if eq .chezmoi.os "darwin" -}}
   {{ $_ := set $files "alacritty.toml" "theme/alacritty.toml" -}}
+  {{ $_ := set $files "delta.gitconfig" "theme/delta.gitconfig" -}}
   {{ $_ := set $files "ghostty.conf" "theme/ghostty.conf" -}}
   {{ $_ := set $files "helix.toml" "theme/helix.toml" -}}
   {{ $_ := set $files "nvim.lua" "theme/nvim.lua" -}}
+  {{ $_ := set $files "yazi.toml" "theme/yazi.toml" -}}
   {{ $_ := set $files "zellij.kdl" "theme/zellij.kdl" -}}
 {{ end -}}
 
@@ -69,8 +63,8 @@ THEME_EOF
 {{ end }}
 {{ end }}
 
-# A tool that writes through the pointer before the first apply (lazygit
-# creates missing LG_CONFIG_FILE entries) leaves a real directory here. `ln -sfn`
+# Older LazyGit configs could create missing LG_CONFIG_FILE entries before the
+# first apply, leaving a real directory here. `ln -sfn`
 # would then link *inside* it and readlink below would return nothing.
 if [[ -e ${themes}/current && ! -L ${themes}/current ]]; then
   err "${themes}/current is not a symlink; move it aside and re-run"
@@ -84,7 +78,7 @@ if [[ ! -L ${themes}/current || ! -d ${themes}/current ]]; then
 fi
 
 # Re-run the switcher against whatever is already selected so the stable-name
-# symlinks and generated configs match the freshly rendered fragments.
+# symlinks match the freshly rendered fragments.
 if [[ -x ${HOME}/.local/bin/theme-set ]]; then
   # Plain `readlink`, not `readlink -f`: the latter is GNU only and this runs on
   # darwin too. The pointer is always written with an absolute target, so the

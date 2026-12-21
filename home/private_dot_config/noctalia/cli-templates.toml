@@ -1,0 +1,25 @@
+[theme.templates.user.dots_bat]
+input_path = "vendor/community/bat/bat.tmTheme"
+output_path = "$XDG_CONFIG_HOME/bat/themes/noctalia.tmTheme"
+post_hook = '''
+PATH="$PATH:$HOME/.local/share/mise/shims"
+if command -v bat >/dev/null; then
+  bat cache --build
+fi
+'''
+
+[theme.templates.user.dots_lazygit]
+input_path = "vendor/community/lazygit/lazygit.yml"
+output_path = "$XDG_CONFIG_HOME/lazygit/themes/noctalia.yml"
+
+[theme.templates.user.dots_yazi]
+input_path = "vendor/community/yazi/yazi.toml"
+output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/flavor.toml"
+
+[theme.templates.user.dots_yazi_syntax]
+input_path = "vendor/community/yazi/yazi.tmTheme"
+output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/tmtheme.xml"
+
+[theme.templates.user.dots_herdr_app]
+input_path = "vendor/community/herdr-app/noctalia.json"
+output_path = "$XDG_CONFIG_HOME/herdr-app/themes/noctalia.json"

@@ -288,8 +288,6 @@ constrained palette, so richer palettes map *down* into it.
      changes again)
    - point the app at a theme *named* `current` and add a symlink to the table
      in `theme-set`
-   - split the config into a `*.base.*` half plus a generated tail, and
-     concatenate in `theme-set` (last resort; only Starship and Herdr need it)
 
 **App config owns structure, theme fragment owns color.** Without that rule
 every theme ends up duplicating every stylesheet.

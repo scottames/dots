@@ -5,7 +5,7 @@ git:
   overrideGpg: true
   diffRenderers:
     - colorArg: always
-      command: delta --dark --paging=never
+      command: delta {{ if ne .chezmoi.os "linux" }}--dark {{ end }}--paging=never
   autoFetch: false
 customCommands:
   - key:

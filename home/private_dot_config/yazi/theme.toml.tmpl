@@ -1,0 +1,7 @@
+[flavor]
+{{ if eq .chezmoi.os "linux" -}}
+dark = "noctalia"
+light = "noctalia"
+{{ else -}}
+dark = "current"
+{{ end -}}

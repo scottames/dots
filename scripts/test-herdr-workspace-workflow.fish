@@ -229,7 +229,7 @@ or begin
     exit 1
 end
 
-set -l herdr_config "$repo_root/home/private_dot_config/herdr/config.base.toml"
+set -l herdr_config "$repo_root/home/private_dot_config/herdr/config.toml.tmpl"
 command grep -q 'key = "prefix+alt+w"' "$herdr_config"
 or begin
     printf 'ASSERTION FAILED: herdr Stax keybind uses prefix+alt+w\n' >&2
