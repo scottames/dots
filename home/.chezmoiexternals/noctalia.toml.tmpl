@@ -21,20 +21,6 @@
     "*/zellij/zellij.kdl",
   ]
 
-# Noctalia v5.8.0. Use the released assets without the terminal config rewrite hooks.
-{{ $officialRef := "102ad37c506cfa11607b041bb1f32e9c1cac1b36" -}}
-[".config/noctalia/vendor/official"]
-  type = "archive"
-  url = "https://codeload.github.com/noctalia-dev/noctalia/tar.gz/{{ $officialRef }}"
-  exact = true
-  stripComponents = 3
-  include = [
-    "*/assets/templates/alacritty/alacritty.toml",
-    "*/assets/templates/ghostty/ghostty",
-    "*/assets/templates/ghostty/reload.sh",
-    "*/assets/templates/helix/helix.toml",
-    "*/assets/templates/helix/apply.sh",
-  ]
 {{ end -}}
 
 # vi: ft=toml
