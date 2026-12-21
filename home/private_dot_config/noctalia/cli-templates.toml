@@ -2,9 +2,13 @@
 input_path = "vendor/community/bat/bat.tmTheme"
 output_path = "$XDG_CONFIG_HOME/bat/themes/noctalia.tmTheme"
 post_hook = '''
-PATH="$PATH:$HOME/.local/share/mise/shims"
-if command -v bat >/dev/null; then
-  bat cache --build
+if ! bat_bin=$(command -v bat) && ! bat_bin=$(mise -C "$HOME" which bat 2>/dev/null); then
+  printf 'Warning: Noctalia could not find bat on PATH or with mise in %s.\n' "$HOME" >&2
+  exit 1
+fi
+if ! output=$("$bat_bin" cache --build 2>&1); then
+  printf 'Warning: Noctalia could not rebuild the bat cache.\n%s\n' "$output" >&2
+  exit 1
 fi
 '''
 

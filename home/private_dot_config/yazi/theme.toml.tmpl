@@ -1,7 +1,10 @@
+{{- $noctalia := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "noctalia")) "true" -}}
+{{- $niri := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "niri")) "true" -}}
+{{- $umbriel := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "start-noctalia")) "true" -}}
 [flavor]
-{{ if eq .chezmoi.os "linux" -}}
+{{ if and $noctalia (or $umbriel $niri) -}}
 dark = "noctalia"
 light = "noctalia"
-{{ else -}}
+{{ else if eq .chezmoi.os "darwin" -}}
 dark = "current"
 {{ end -}}
