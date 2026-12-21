@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess  # nosec B404 - Local chezmoi rendering temporary fixtures.
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -32,6 +33,7 @@ class DesktopProfilesTests(unittest.TestCase):
             ".chezmoitemplates/host-has-command",
             "private_dot_config/niri/config.kdl",
             "private_dot_config/noctalia/config.toml",
+            "private_dot_config/noctalia/templates.toml.tmpl",
             "private_dot_config/umbriel/config.toml",
             "private_dot_config/umbriel/keybinds.toml.tmpl",
             "private_dot_config/systemd/user/noctalia-niri.service",
@@ -92,6 +94,14 @@ class DesktopProfilesTests(unittest.TestCase):
     def state(self, **options):
         return json.loads(self.chezmoi("dump", "--format=json", **options))
 
+    def check_compositor_templates(self, state, *ids):
+        contents = state[".config/noctalia/templates.toml"]["contents"]
+        templates = tomllib.loads(contents)["theme"]["templates"]
+        self.assertEqual(templates["builtin_ids"], ["gtk3", "gtk4", "luciole"])
+        self.assertCountEqual(templates["user"], ids)
+        for entry in templates["user"].values():
+            self.assertNotIn("post_hook", entry)
+
     def test_both_compositors_are_provisioned_from_any_session(self):
         self.install_commands(
             "niri", "noctalia", "start-noctalia", "gnome-shell", "monstar"
@@ -105,6 +115,7 @@ class DesktopProfilesTests(unittest.TestCase):
                     state[".config/umbriel/keybinds.toml"]["contents"],
                 )
                 self.assertIn(".config/noctalia/config.toml", state)
+                self.check_compositor_templates(state, "dots_niri", "dots_umbriel")
                 self.assertIn(".config/niri/config.kdl", state)
                 self.assertEqual(
                     state[NIRI_SHELL]["linkname"], "../noctalia-niri.service"
@@ -127,6 +138,7 @@ class DesktopProfilesTests(unittest.TestCase):
             "Mod+Return", state[".config/umbriel/keybinds.toml"]["contents"]
         )
         self.assertIn(".config/noctalia/config.toml", state)
+        self.check_compositor_templates(state, "dots_umbriel")
         self.assertNotIn(".config/niri/config.kdl", state)
         self.assertNotIn(NIRI_SHELL, state)
 

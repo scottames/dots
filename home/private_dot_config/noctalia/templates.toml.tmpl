@@ -4,14 +4,14 @@
 enable_builtin_templates = true
 enable_community_templates = false
 community_ids = []
-builtin_ids = [
-  {{- if $umbriel }}
-  "umbriel",
-  {{- end }}
-  {{- if $niri }}
-  "niri",
-  {{- end }}
-  "gtk3",
-  "gtk4",
-  "luciole",
-]
+builtin_ids = ["gtk3", "gtk4", "luciole"]
+{{ if $umbriel }}
+[theme.templates.user.dots_umbriel]
+input_path = "vendor/official/umbriel/umbriel.toml"
+output_path = "$XDG_CONFIG_HOME/umbriel/noctalia-colors.toml"
+{{ end -}}
+{{ if $niri }}
+[theme.templates.user.dots_niri]
+input_path = "vendor/official/niri/niri.kdl"
+output_path = "$XDG_CONFIG_HOME/niri/noctalia-colors.kdl"
+{{ end -}}

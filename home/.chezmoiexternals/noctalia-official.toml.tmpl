@@ -1,0 +1,18 @@
+{{- $noctalia := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "noctalia")) "true" -}}
+{{- $niri := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "niri")) "true" -}}
+{{- $umbriel := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "start-noctalia")) "true" -}}
+{{ if and $noctalia (or $niri $umbriel) -}}
+# Noctalia v5.8.0. Import compositor palettes without include-writing hooks.
+{{ $officialRef := "102ad37c506cfa11607b041bb1f32e9c1cac1b36" -}}
+[".config/noctalia/vendor/official"]
+  type = "archive"
+  url = "https://codeload.github.com/noctalia-dev/noctalia/tar.gz/{{ $officialRef }}"
+  exact = true
+  stripComponents = 3
+  include = [
+    "*/assets/templates/niri/niri.kdl",
+    "*/assets/templates/umbriel/umbriel.toml",
+  ]
+{{ end -}}
+
+# vi: ft=toml
