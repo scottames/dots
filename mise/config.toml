@@ -34,7 +34,7 @@ OPENCODE_DISABLE_AUTOUPDATE = "1"
 
 bun = "1.4.5"
 go = "1.27.5"
-node = "26.15.0"
+node = "26.15.1"
 # Locked yamllint dependencies need wheels; do not inherit the host Python.
 python = "3.14"
 rust = "1.100.1"
@@ -56,7 +56,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:atuinsh/atuin" = "18.28.0"
 # Declarative CLI Version manager
 #  https://github.com/aquaproj/aqua
-"github:aquaproj/aqua" = "v2.66.1"
+"github:aquaproj/aqua" = "v2.66.2"
 # Obsidian TUI
 #  https://github.com/erikjuhani/basalt
 "github:erikjuhani/basalt" = "basalt/v0.12.5"
@@ -68,16 +68,16 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:twpayne/chezmoi" = "2.75.0"
 #  https://code.claude.com/docs
 #  https://github.com/anthropics/claude-code/
-"github:anthropics/claude-code" = "v2.1.348"
+"github:anthropics/claude-code" = "v2.1.351"
 # GitHub's official command line tool
 #   https://github.com/cli/cli
-"aqua:cli/cli" = "2.107.0"
+"aqua:cli/cli" = "2.108.0"
 # OpenAI's Lightweight coding agent that runs in your terminal
 #  https://github.com/openai/codex
 "aqua:openai/codex" = "rust-v0.178.0"
 # Context7 Platform - Up-to-date code documentation for LLMs and AI code editors
 #  https://github.com/upstash/context7
-"npm:ctx7" = "0.13.5"
+"npm:ctx7" = "0.13.6"
 # crane - a tool for managing container images
 #  https://github.com/google/go-containerregistry/blob/main/cmd/crane/doc/crane.md
 "aqua:google/go-containerregistry" = "0.22.1"
@@ -86,7 +86,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:dagger/dagger" = "0.21.12"
 # syntax-highlighting pager for git, diff, grep, and blame output
 #   https://github.com/dandavison/delta
-"aqua:dandavison/delta" = "0.23.0"
+"aqua:dandavison/delta" = "0.24.0"
 # A git diff pager based on delta but with a file tree, à la GitHub
 #  https://github.com/dlvhdr/diffnav
 "aqua:dlvhdr/diffnav" = "0.14.0"
@@ -203,7 +203,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Annotate and review coding agent plans and code diffs visually, 
 # share with your team, send feedback to agents with one click.
 #  https://github.com/backnotprop/plannotator
-"github:backnotprop/plannotator" = "v0.29.36"
+"github:backnotprop/plannotator" = "v0.29.38"
 # Document review runtime for the hook-free Herdr Annotate plugin
 #   https://github.com/plannotator/plannotator-tui
 "github:plannotator/plannotator-tui" = { version = "v0.9.9", bin = "plannotator-tui", os = [
@@ -256,7 +256,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "github:agavra/tuicr" = "v0.31.0"
 # Python package and tool manager
 #  https://github.com/astral-sh/uv
-"aqua:astral-sh/uv" = "0.13.16"
+"aqua:astral-sh/uv" = "0.13.17"
 # Stax setup uses Worktrunk's clone-aware copy-ignored command.
 "github:max-sixty/worktrunk" = "v0.85.1"
 # Blazing fast terminal file manager
@@ -291,13 +291,13 @@ amazon-ecr-credential-helper = "0.13.0"
 # The open source coding agent
 #  https://github.com/anomalyco/opencode
 #  https://opencode.ai/v2/docs/cli
-"aqua:anomalyco/opencode" = "2.5.1"
+"aqua:anomalyco/opencode" = "2.6.1"
 
 # Factory AI's autonomous software development agent
 #  https://docs.factory.ai/droid-cli/cli-reference
 # renovate: datasource=npm depName=droid
 [tools."http:droid"]
-version = "1.36.0"
+version = "1.37.0"
 bin = "droid"
 
 [tools."http:droid".platforms]
