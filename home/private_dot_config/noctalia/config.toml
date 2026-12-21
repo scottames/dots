@@ -6,6 +6,8 @@ enabled = true
 lock_before_suspend = true
 
 [theme]
-source = "builtin"
+# Settings and wallpaper favorites can override these defaults.
+source = "wallpaper"
 builtin = "Ayu"
 mode = "dark"
+wallpaper_scheme = "m3-content"

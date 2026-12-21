@@ -105,7 +105,7 @@ render "${HOME}/.config/herdr/config.base.toml" herdr.toml \
 #  │ Reload                                                   │
 #  ╰──────────────────────────────────────────────────────────╯
 # Everything here is best-effort: a daemon that is not running must not fail the
-# switch. niri is absent on purpose — it watches its own included files.
+# switch.
 # Running Zellij sessions and Neovim re-theme on next launch.
 
 reload() {

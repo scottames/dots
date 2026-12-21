@@ -28,7 +28,6 @@ aqua.yaml
 {{- end -}}
 {{- $umbriel := and $noctalia (eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "start-noctalia")) "true") -}}
 {{- $gnome := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "gnome-shell")) "true" -}}
-{{- $nwgLook := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "nwg-look")) "true" -}}
 {{- $session := lower (env "XDG_CURRENT_DESKTOP") -}}
 
 {{- if not $umbriel }}
@@ -42,6 +41,7 @@ aqua.yaml
 .config/xremap/
 .local/share/applications/vivaldi-stable.desktop
 .config/niri/
+.config/xdg-desktop-portal/niri-portals.conf
 .config/systemd/user/noctalia-niri.service
 .config/systemd/user/niri.service.wants/noctalia-niri.service
 {{- end }}
@@ -60,13 +60,6 @@ src/github.com/paperwm*
 {{- end }}
 {{- if not (and $gnome (has "gnome" (splitList ":" $session))) }}
 .chezmoiscripts/45_gnome_extensions.sh
-{{- end }}
-{{- if not $nwgLook }}
-.config/nwg-look/
-.local/share/nwg-look/
-{{- end }}
-{{- if not (and $nwgLook (eq $session "niri")) }}
-.chezmoiscripts/47_nwg-look.sh
 {{- end }}
 
 # Gnome Wallpaper Config
