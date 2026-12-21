@@ -38,24 +38,26 @@ warn() { printf "${yellow}%s${clear}\n" "${@}"; }
 themes="${HOME}/.config/themes"
 
 {{ $files := dict
-  "alacritty.toml" "theme/alacritty.toml"
   "atuin.toml"     "theme/atuin.toml"
   "delta.gitconfig" "theme/delta.gitconfig"
   "env"            "theme/env"
   "fish.fish"      "theme/fish.fish"
-  "ghostty.conf"   "theme/ghostty.conf"
-  "helix.toml"     "theme/helix.toml"
   "herdr.toml"     "theme/herdr.toml"
   "herdr-app.json" "theme/herdr-app.json"
   "lazygit.yml"    "theme/lazygit.yml"
   "monstar.conf"   "theme/monstar.conf"
-  "nvim.lua"       "theme/nvim.lua"
   "starship.toml"  "theme/starship.toml"
   "television.toml" "theme/television.toml"
   "tuicr.toml"     "theme/tuicr.toml"
   "yazi.toml"      "theme/yazi.toml"
-  "zellij.kdl"     "theme/zellij.kdl"
 -}}
+{{ if eq .chezmoi.os "darwin" -}}
+  {{ $_ := set $files "alacritty.toml" "theme/alacritty.toml" -}}
+  {{ $_ := set $files "ghostty.conf" "theme/ghostty.conf" -}}
+  {{ $_ := set $files "helix.toml" "theme/helix.toml" -}}
+  {{ $_ := set $files "nvim.lua" "theme/nvim.lua" -}}
+  {{ $_ := set $files "zellij.kdl" "theme/zellij.kdl" -}}
+{{ end -}}
 
 {{ range $name, $t := .themes }}
 info "rendering theme: {{ $name }}"

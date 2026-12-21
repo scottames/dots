@@ -4,9 +4,11 @@ key = "Return"
 mods = "Control|Shift"
 
 [general]
-# The symlink must be the *imported* file: alacritty canonicalises its main
-# config path and misses symlink replacement there.
+{{ if eq .chezmoi.os "linux" -}}
+import = ["themes/dots-noctalia.toml"]
+{{ else -}}
 import = ["~/.config/themes/current/alacritty.toml"]
+{{ end -}}
 
 [terminal]
 
@@ -32,9 +34,12 @@ style = "Italic"
 family = "FiraCode Nerd Font Mono"
 style = "Regular"
 
+{{ $fish := ternary "/usr/bin/fish" (lookPath "fish") (eq .chezmoi.os "linux") -}}
+{{ if $fish -}}
 [terminal.shell]
-program = "/usr/bin/fish"
+program = {{ $fish | quote }}
 args = ["-l"]
+{{ end -}}
 
 [window]
 decorations = "none"

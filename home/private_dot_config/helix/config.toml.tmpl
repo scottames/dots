@@ -1,6 +1,10 @@
-# `current` follows theme-set via ~/.config/helix/themes/current.toml.
-# In a running editor, use :theme current to reload after a switch.
+{{ if eq .chezmoi.os "linux" -}}
+# Helix uses its default theme until Noctalia writes themes/dots-noctalia.toml.
+theme = "dots-noctalia"
+{{ else -}}
+# Reload the legacy theme in a running editor with :theme current.
 theme = "current"
+{{ end }}
 
 [editor]
 line-number = "relative"
