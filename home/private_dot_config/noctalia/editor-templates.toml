@@ -5,7 +5,7 @@ post_hook = "bash '{{ config_dir }}/vendor/official/ghostty/reload.sh'"
 
 [theme.templates.user.dots_alacritty]
 input_path = "vendor/official/alacritty/alacritty.toml"
-output_path = "$XDG_CONFIG_HOME/alacritty/themes/dots-noctalia.toml"
+output_path = "$XDG_CONFIG_HOME/alacritty/themes/noctalia-colors.toml"
 
 [theme.templates.user.dots_helix]
 input_path = "vendor/official/helix/helix.toml"
