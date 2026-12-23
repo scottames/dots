@@ -8,11 +8,6 @@ local function active_colorscheme()
     return "habamax"
   end
 
-  -- On macOS, theme-set still selects the upstream port at startup.
-  local ok, theme = pcall(dofile, vim.fn.expand("~/.config/themes/current/nvim.lua"))
-  if ok and type(theme) == "table" and type(theme.colorscheme) == "string" then
-    return theme.colorscheme
-  end
   return "aura-dark"
 end
 
@@ -143,12 +138,6 @@ return {
         callback = overrides,
       })
     end,
-  },
-
-  { -- kept installed so `catppuccin-mocha` resolves when the theme switches
-    "catppuccin/nvim",
-    name = "catppuccin",
-    lazy = true,
   },
 
   -- aura variants: aura-dark, aura-dark-soft-text, aura-soft-dark, aura-soft-dark-soft-text

@@ -81,11 +81,6 @@ $HAS_BAT \
 $HAS_BAT \
   && setenv MANPAGER               "nvim +Man!"
 
-# Active theme: BAT_THEME, BUBBLETINT_THEME and ENHANCE_THEME.
-# Written by chezmoi, re-pointed by theme-set. See ~/.config/themes/.
-[ -f "$HOME/.config/themes/current/env" ] \
-  && . "$HOME/.config/themes/current/env"
-
 [ "$IS_LINUX" = "true" ] \
   && [ -s "$XDG_CONFIG_HOME/bat/themes/noctalia.tmTheme" ] \
   && setenv BAT_THEME "noctalia"
@@ -93,11 +88,9 @@ $HAS_BAT \
 # LazyGit creates missing files listed in LG_CONFIG_FILE. Only load a theme
 # that is already present, with the theme overlay after the base config.
 setenv LG_CONFIG_FILE "$XDG_CONFIG_HOME/lazygit/config.yml"
-[ -f "$XDG_CONFIG_HOME/themes/current/lazygit.yml" ] \
-  && setenv LG_CONFIG_FILE "$LG_CONFIG_FILE,$XDG_CONFIG_HOME/themes/current/lazygit.yml"
 [ "$IS_LINUX" = "true" ] \
   && [ -s "$XDG_CONFIG_HOME/lazygit/themes/noctalia.yml" ] \
-  && setenv LG_CONFIG_FILE "$XDG_CONFIG_HOME/lazygit/config.yml,$XDG_CONFIG_HOME/lazygit/themes/noctalia.yml"
+  && setenv LG_CONFIG_FILE "$LG_CONFIG_FILE,$XDG_CONFIG_HOME/lazygit/themes/noctalia.yml"
 
 # handy unicode
 setenv TICK "✔"

@@ -3,11 +3,9 @@ action = "SpawnNewInstance"
 key = "Return"
 mods = "Control|Shift"
 
-[general]
 {{ if eq .chezmoi.os "linux" -}}
+[general]
 import = ["themes/noctalia-colors.toml"]
-{{ else -}}
-import = ["~/.config/themes/current/alacritty.toml"]
 {{ end -}}
 
 [terminal]

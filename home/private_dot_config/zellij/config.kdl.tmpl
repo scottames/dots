@@ -14,9 +14,6 @@ pane_frames true
 simplified_ui false
 {{- if eq .chezmoi.os "linux" }}
 theme "noctalia"
-{{- else }}
-// `current` is a symlink re-pointed by theme-set; the name never changes.
-theme "current"
 {{- end }}
 
 ui {
