@@ -1,0 +1,25 @@
+[theme.templates.user.dots_ghostty]
+input_path = "/usr/share/noctalia/assets/templates/ghostty/ghostty"
+output_path = "$XDG_CONFIG_HOME/ghostty/themes/dots-noctalia"
+post_hook = "bash /usr/share/noctalia/assets/templates/ghostty/reload.sh"
+
+[theme.templates.user.dots_alacritty]
+input_path = "/usr/share/noctalia/assets/templates/alacritty/alacritty.toml"
+output_path = "$XDG_CONFIG_HOME/alacritty/themes/noctalia-colors.toml"
+
+[theme.templates.user.dots_helix]
+input_path = "/usr/share/noctalia/assets/templates/helix/helix.toml"
+output_path = "$XDG_CONFIG_HOME/helix/themes/dots-noctalia.toml"
+post_hook = "bash /usr/share/noctalia/assets/templates/helix/apply.sh"
+
+[theme.templates.user.dots_lazyvim]
+input_path = "vendor/community/lazyvim/noctalia.lua"
+output_path = "$XDG_CONFIG_HOME/nvim/colors/noctalia.lua"
+
+[theme.templates.user.dots_opencode]
+input_path = "vendor/community/opencode/opencode.json"
+output_path = "$XDG_CONFIG_HOME/opencode/themes/matugen.json"
+
+[theme.templates.user.dots_zellij]
+input_path = "vendor/community/zellij/zellij.kdl"
+output_path = "$XDG_CONFIG_HOME/zellij/themes/noctalia.kdl"

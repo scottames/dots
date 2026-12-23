@@ -1,8 +1,14 @@
--- The active colorscheme is chosen outside neovim: ~/.config/themes/current is
--- a symlink re-pointed by `theme-set`, and the fragment it points at names a
--- genuine upstream port rather than carrying colors. Read at startup, so a
--- switch takes effect on the next launch.
+local is_linux = vim.fn.has("linux") == 1
+
 local function active_colorscheme()
+  if is_linux then
+    if vim.fn.filereadable(vim.fn.stdpath("config") .. "/colors/noctalia.lua") == 1 then
+      return "noctalia"
+    end
+    return "habamax"
+  end
+
+  -- On macOS, theme-set still selects the upstream port at startup.
   local ok, theme = pcall(dofile, vim.fn.expand("~/.config/themes/current/nvim.lua"))
   if ok and type(theme) == "table" and type(theme.colorscheme) == "string" then
     return theme.colorscheme
@@ -122,6 +128,7 @@ end
 return {
   { -- https://github.com/daltonmenezes/aura-theme
     "daltonmenezes/aura-theme",
+    enabled = not is_linux,
     lazy = false,
     priority = 1000,
     -- The neovim port lives in a subdirectory of the monorepo, so lazy.nvim
