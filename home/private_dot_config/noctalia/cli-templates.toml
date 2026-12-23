@@ -1,0 +1,29 @@
+[theme.templates.user.dots_bat]
+input_path = "vendor/community/bat/bat.tmTheme"
+output_path = "$XDG_CONFIG_HOME/bat/themes/noctalia.tmTheme"
+post_hook = '''
+if ! bat_bin=$(command -v bat) && ! bat_bin=$(mise -C "$HOME" which bat 2>/dev/null); then
+  printf 'Warning: Noctalia could not find bat on PATH or with mise in %s.\n' "$HOME" >&2
+  exit 1
+fi
+if ! output=$("$bat_bin" cache --build 2>&1); then
+  printf 'Warning: Noctalia could not rebuild the bat cache.\n%s\n' "$output" >&2
+  exit 1
+fi
+'''
+
+[theme.templates.user.dots_lazygit]
+input_path = "vendor/community/lazygit/lazygit.yml"
+output_path = "$XDG_CONFIG_HOME/lazygit/themes/noctalia.yml"
+
+[theme.templates.user.dots_yazi]
+input_path = "vendor/community/yazi/yazi.toml"
+output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/flavor.toml"
+
+[theme.templates.user.dots_yazi_syntax]
+input_path = "vendor/community/yazi/yazi.tmTheme"
+output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/tmtheme.xml"
+
+[theme.templates.user.dots_herdr_app]
+input_path = "vendor/community/herdr-app/noctalia.json"
+output_path = "$XDG_CONFIG_HOME/herdr-app/themes/noctalia.json"

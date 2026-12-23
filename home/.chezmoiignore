@@ -35,6 +35,7 @@ aqua.yaml
 {{- end }}
 {{- if not (or $umbriel $niri) }}
 .config/noctalia/
+.config/yazi/flavors/noctalia.yazi/
 {{- end }}
 
 {{- if not $niri }}

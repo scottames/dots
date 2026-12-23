@@ -1,10 +1,17 @@
 #  ╭──────────────────────────────────────────────────────────────────────────────╮
 #  │ Starship Prompt                                                              │
 #  │ https://starship.rs/config/                                                  │
-#  │   palette comes from ~/.config/themes/current/starship.toml                  │
 #  ╰──────────────────────────────────────────────────────────────────────────────╯
 
-palette = "current"
+{{- $foreground := "bold" }}
+{{- $muted := "dimmed" }}
+{{- $duration := "purple" }}
+{{- if eq .chezmoi.os "darwin" }}
+{{-   $foreground = "bold fg" }}
+{{-   $muted = "muted" }}
+{{-   $duration = "pink" }}
+palette = "aura"
+{{- end }}
 
 format = """
 $username\
@@ -27,12 +34,12 @@ command_timeout = 4000
 
 [username]
 format = "[$user]($style) "
-style_user = "bold fg"
+style_user = "{{ $foreground }}"
 
 [directory]
 truncation_length = 4
 truncate_to_repo = false
-style = "bold fg"
+style = "{{ $foreground }}"
 
 [hostname]
 ssh_symbol = " "
@@ -41,7 +48,7 @@ style = "bold green"
 [shlvl]
 disabled = false
 format = " [⇣${shlvl}]($style)"
-style = "muted"
+style = "{{ $muted }}"
 {{ if lookPath "distrobox-host-exec" -}}
 threshold = 6
 {{- else -}}
@@ -49,17 +56,17 @@ threshold = 3
 {{- end }}
 
 [character]
-success_symbol = "[❯](muted)"
+success_symbol = "[❯]({{ $muted }})"
 error_symbol = "[](red)"
 vimcmd_symbol = "[  ](green)"
 
 [git_branch]
-format = "[](muted)[ $branch]($style)"
-style = "muted"
+format = "[]({{ $muted }})[ $branch]($style)"
+style = "{{ $muted }}"
 
 [git_status]
 format = "[ $conflicted$stashed$staged$deleted$renamed$modified$untracked]($style)[ ]($style)[ $ahead_behind]($style) "
-style = "muted"
+style = "{{ $muted }}"
 conflicted = "="
 ahead = "⇡${count}"
 behind = "⇣${count} "
@@ -85,14 +92,14 @@ am_or_rebase = "AM/REBASE"
 
 [cmd_duration]
 format = "[ $duration]($style) "
-style = "pink"
+style = "{{ $duration }}"
 min_time = 3_000
 show_notifications = false
 min_time_to_notify = 45_000
 
 [python]
 format = "[  $virtualenv]($style) "
-style = "muted"
+style = "{{ $muted }}"
 
 [kubernetes]
 symbol = '☸ '
@@ -108,7 +115,7 @@ command = "grep -oP 'name=\"\\K[^\"]+' /var/run/.containerenv"
 when = "test -f /var/run/.containerenv"
 shell = ["bash", "--noprofile", "--norc", "-c"]
 use_stdin = false
-style = "italic muted"
+style = "italic {{ $muted }}"
 format = "[  $output]($style) "
 disabled = false
 
@@ -127,5 +134,14 @@ style = "bold yellow"
 symbol = "☁️ "
 expiration_symbol = "[](red)"
 
+{{ if eq .chezmoi.os "darwin" -}}
+[palettes.aura]
+fg = "{{ .themes.aura.fg }}"
+muted = "{{ .themes.aura.muted }}"
+green = "{{ .themes.aura.green }}"
+yellow = "{{ .themes.aura.yellow }}"
+pink = "{{ .themes.aura.pink }}"
+red = "{{ .themes.aura.red }}"
 
+{{ end -}}
 # vi: ft=toml

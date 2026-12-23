@@ -3,7 +3,7 @@
 set -eufo pipefail
 
 # Point ~/.config/themes/current at a theme, wire up the tools that need a
-# stable file name or an inline palette, then reload what can reload live.
+# stable file name, then reload what can reload live.
 #
 # Themes themselves are rendered by chezmoi
 # (.chezmoiscripts/run_onchange_after_60_themes.sh.tmpl); this only selects one.
@@ -78,30 +78,11 @@ link atuin.toml "${HOME}/.config/atuin/themes/current.toml"
 link monstar.conf "${HOME}/.config/monstar/themes/current"
 link television.toml "${HOME}/.config/television/themes/current.toml"
 link tuicr.toml "${HOME}/.config/tuicr/themes/current.toml"
-link herdr-app.json "${HOME}/.config/herdr-app/themes/current.json"
-# yazi flavors are directories, not files.
-link yazi.toml "${HOME}/.config/yazi/flavors/current.yazi/flavor.toml"
 if [[ $(uname -s) == Darwin ]]; then
 	link helix.toml "${HOME}/.config/helix/themes/current.toml"
+	link yazi.toml "${HOME}/.config/yazi/flavors/current.yazi/flavor.toml"
 	link zellij.kdl "${HOME}/.config/zellij/themes/current.kdl"
 fi
-
-#  ╭──────────────────────────────────────────────────────────╮
-#  │ Render-step configs                                      │
-#  ╰──────────────────────────────────────────────────────────╯
-# No include mechanism and no theme-name indirection: the palette has to end up
-# inline. Base halves are chezmoi-managed; these outputs are not.
-
-render() {
-	local base="$1" fragment="${current}/$2" out="$3"
-	[[ -f ${base} && -f ${fragment} ]] || return 0
-	cat "${base}" "${fragment}" >"${out}"
-}
-
-render "${HOME}/.config/starship.base.toml" starship.toml \
-	"${HOME}/.config/starship.toml"
-render "${HOME}/.config/herdr/config.base.toml" herdr.toml \
-	"${HOME}/.config/herdr/config.toml"
 
 #  ╭──────────────────────────────────────────────────────────╮
 #  │ Reload                                                   │
@@ -109,11 +90,6 @@ render "${HOME}/.config/herdr/config.base.toml" herdr.toml \
 # Everything here is best-effort: a daemon that is not running must not fail the
 # switch.
 # Running Zellij sessions and Neovim re-theme on next launch.
-
-reload() {
-	command -v "$1" >/dev/null 2>&1 || return 0
-	"$@" >/dev/null 2>&1 || true
-}
 
 if [[ $(uname -s) == Darwin ]]; then
 	# Ghostty uses SIGUSR2 to reload config.
@@ -125,10 +101,5 @@ if [[ $(uname -s) == Darwin ]]; then
 fi
 # Monstar re-reads its named custom theme after SIGUSR1.
 pkill -SIGUSR1 monstar >/dev/null 2>&1 || true
-# herdr re-reads config.toml in place; panes are untouched.
-reload herdr server reload-config
-# Explicitly reselect the named theme: a symlink change may not trip the watcher,
-# and a theme picked in the app overrides settings.json on that layout.
-reload herdr-app 'do' app.theme --name current
 
 info "desktop reloaded; TUIs pick this up on next launch"

@@ -1,0 +1,9 @@
+{{- /* Keep the theme name stored in settings.json and existing layout state. */ -}}
+{{- $noctalia := includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "noctalia") -}}
+{{- $niri := includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "niri") -}}
+{{- $umbriel := includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "start-noctalia") -}}
+{{- if and $noctalia (or $niri $umbriel) -}}
+noctalia.json
+{{- else -}}
+../../themes/current/herdr-app.json
+{{- end -}}
