@@ -232,10 +232,15 @@ class DesktopProfilesTests(unittest.TestCase):
         removed = (
             f"{UNIT_DIR}/awww-wallpaper.env",
             ".config/themes/aura/colors.css",
+            ".config/themes/catppuccin-mocha/atuin.toml",
+            ".themes/.catppuccin_gtk_version",
         )
         kept = (
             ".config/hokum/config.kdl",
             ".config/themes/my-theme/colors.css",
+            ".config/themes/my-theme/pi.json",
+            ".config/themes/my-theme/gh-dash.yml",
+            ".themes/custom/style.css",
             ".local/share/vicinae/extensions/my-extension/entry",
             ".local/state/noctalia/settings.toml",
         )

@@ -5,16 +5,8 @@
     type = "file"
     url = "https://gravatar.com/avatar/{{ .me.gravatar.id }}?s=2048"
 
-# Theme fragments for atuin, yazi, and alacritty
-# are generated from .chezmoidata/themes.toml instead of vendored, so the
-# upstream archives that used to land here are gone. They were `exact = true`,
-# which would delete the `current` symlinks theme-set writes into these dirs.
-#
-# bat needs no theme externals at all: 0.26 bundles the Catppuccin themes, and
-# Aura's is vendored at private_dot_config/bat/themes/aura/ because upstream's
-# is broken (see the comment at the top of that file). bat scans themes/
-# recursively and names each theme after its filename stem, so it lands as
-# `aura-theme`.
+# No theme externals: bat's native themes and the Noctalia outputs cover the
+# supported hosts. The vendored Aura tmTheme remains available as a fallback.
 
 #  ╭──────────────────────────────────────────────────────────╮
 #  │ git-repo                                                 │
