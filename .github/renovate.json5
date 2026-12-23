@@ -64,6 +64,7 @@
       customType: 'regex',
       managerFilePatterns: [
         '/^home/\\.chezmoiexternals/herdr\\.toml\\.tmpl$/',
+        '/^home/\\.chezmoiexternals/noctalia\\.toml\\.tmpl$/',
         '/^home/private_dot_config/kasetto/kasetto\\.yaml\\.tmpl$/',
       ],
       matchStrings: [
@@ -152,6 +153,10 @@
     {
       // Keep the manual review used for these formerly vendored skills.
       matchFileNames: ['home/private_dot_config/kasetto/kasetto.yaml.tmpl'],
+      automerge: false,
+    },
+    {
+      matchDepNames: ['noctalia-dev/community-templates'],
       automerge: false,
     },
     {

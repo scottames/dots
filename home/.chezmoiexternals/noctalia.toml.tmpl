@@ -1,0 +1,26 @@
+{{- $noctalia := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "noctalia")) "true" -}}
+{{- $niri := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "niri")) "true" -}}
+{{- $umbriel := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "start-noctalia")) "true" -}}
+{{ if and $noctalia (or $niri $umbriel) -}}
+# renovate: datasource=github-digest depName=noctalia-dev/community-templates currentValue=main
+{{ $communityRef := "a86865816f37812fd2838dea73a7b859d2b34832" -}}
+
+[".config/noctalia/vendor/community"]
+  type = "archive"
+  url = "https://codeload.github.com/noctalia-dev/community-templates/tar.gz/{{ $communityRef }}"
+  exact = true
+  stripComponents = 1
+  include = [
+    "*/bat/bat.tmTheme",
+    "*/herdr-app/noctalia.json",
+    "*/lazygit/lazygit.yml",
+    "*/lazyvim/noctalia.lua",
+    "*/opencode/opencode.json",
+    "*/yazi/yazi.toml",
+    "*/yazi/yazi.tmTheme",
+    "*/zellij/zellij.kdl",
+  ]
+
+{{ end -}}
+
+# vi: ft=toml
