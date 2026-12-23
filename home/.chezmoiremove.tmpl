@@ -21,10 +21,23 @@
 .local/bin/theme-set
 
 # The retired generator wrote only these files into the two managed palettes.
-# Do not remove the directories: they may contain unrelated local files.
+# Inspect each path without following links: a redirected palette can contain
+# personal files with the same names. Do not remove directories in place of files.
+{{ $themeRoot := joinPath .chezmoi.homeDir ".config/themes" -}}
+{{ $rootInfo := lstat $themeRoot -}}
+{{ $safeThemeRoot := and $rootInfo (eq $rootInfo.type "dir") -}}
+{{ if $safeThemeRoot -}}
 {{ range $name := list "aura" "catppuccin-mocha" -}}
+{{ $palette := joinPath $themeRoot $name -}}
+{{ $paletteInfo := lstat $palette -}}
+{{ if and $paletteInfo (eq $paletteInfo.type "dir") -}}
 {{ range $file := list "atuin.toml" "env" "fish.fish" "herdr-app.json" "lazygit.yml" "monstar.conf" "television.toml" "tuicr.toml" "alacritty.toml" "delta.gitconfig" "ghostty.conf" "helix.toml" "nvim.lua" "yazi.toml" "zellij.kdl" "niri.kdl" "herdr.toml" "starship.toml" -}}
+{{ $entry := lstat (joinPath $palette $file) -}}
+{{ if and $entry (eq $entry.type "file") -}}
 .config/themes/{{ $name }}/{{ $file }}
+{{ end -}}
+{{ end -}}
+{{ end -}}
 {{ end -}}
 {{ end -}}
 # Marker created only by the retired GTK archive installer. Do not delete
@@ -97,8 +110,17 @@
 .cache/pi-extensions
 .config/nono/profiles/pi-local.json
 .config/nono/packages/nolabs-ai/pi
+{{ if $safeThemeRoot -}}
 {{ range $theme := list "aura" "catppuccin-mocha" -}}
+{{ $palette := joinPath $themeRoot $theme -}}
+{{ $paletteInfo := lstat $palette -}}
+{{ if and $paletteInfo (eq $paletteInfo.type "dir") -}}
+{{ $entry := lstat (joinPath $palette "pi.json") -}}
+{{ if and $entry (eq $entry.type "file") -}}
 .config/themes/{{ $theme }}/pi.json
+{{ end -}}
+{{ end -}}
+{{ end -}}
 {{ end -}}
 .pi/agent/npm
 .pi/agent/npm-cache
@@ -205,14 +227,24 @@
 .local/share/vicinae/extensions/store.vicinae.podman
 .local/share/vicinae/extensions/store.vicinae.timer
 .local/share/vicinae/themes/current.toml
+{{ if $safeThemeRoot -}}
 {{ range $theme := list "aura" "catppuccin-mocha" -}}
-.config/themes/{{ $theme }}/colors.css
-.config/themes/{{ $theme }}/fuzzel.ini
-.config/themes/{{ $theme }}/hokum.kdl
-.config/themes/{{ $theme }}/mako.ini
-.config/themes/{{ $theme }}/vicinae.toml
+{{ $palette := joinPath $themeRoot $theme -}}
+{{ $paletteInfo := lstat $palette -}}
+{{ if and $paletteInfo (eq $paletteInfo.type "dir") -}}
+{{ range $file := list "colors.css" "fuzzel.ini" "hokum.kdl" "mako.ini" "vicinae.toml" -}}
+{{ $entry := lstat (joinPath $palette $file) -}}
+{{ if and $entry (eq $entry.type "file") -}}
+.config/themes/{{ $theme }}/{{ $file }}
+{{ end -}}
+{{ end -}}
 {{ if $retireLock -}}
+{{ $entry := lstat (joinPath $palette "hyprlock.conf") -}}
+{{ if and $entry (eq $entry.type "file") -}}
 .config/themes/{{ $theme }}/hyprlock.conf
+{{ end -}}
+{{ end -}}
+{{ end -}}
 {{ end -}}
 {{ end -}}
 {{ end -}}
@@ -333,8 +365,17 @@ bin/distrobox-init.sh
 .config/tmux/plugins/tmux-yank
 .config/tmux/plugins/tpm
 bin/tmux-cht.sh
+{{ if $safeThemeRoot -}}
 {{ range $theme := list "aura" "catppuccin-mocha" -}}
-.config/themes/{{ $theme }}/gh-dash.yml
-.config/themes/{{ $theme }}/k9s.yaml
-.config/themes/{{ $theme }}/tmux.conf
+{{ $palette := joinPath $themeRoot $theme -}}
+{{ $paletteInfo := lstat $palette -}}
+{{ if and $paletteInfo (eq $paletteInfo.type "dir") -}}
+{{ range $file := list "gh-dash.yml" "k9s.yaml" "tmux.conf" -}}
+{{ $entry := lstat (joinPath $palette $file) -}}
+{{ if and $entry (eq $entry.type "file") -}}
+.config/themes/{{ $theme }}/{{ $file }}
+{{ end -}}
+{{ end -}}
+{{ end -}}
+{{ end -}}
 {{ end -}}

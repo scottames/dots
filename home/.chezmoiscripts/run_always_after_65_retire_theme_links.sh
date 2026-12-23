@@ -21,7 +21,24 @@ unlink_if_legacy "${HOME}/.config/tuicr/themes/current.toml" "${current}/tuicr.t
 unlink_if_legacy "${HOME}/.config/helix/themes/current.toml" "${current}/helix.toml"
 unlink_if_legacy "${HOME}/.config/yazi/flavors/current.yazi/flavor.toml" "${current}/yazi.toml"
 unlink_if_legacy "${HOME}/.config/zellij/themes/current.kdl" "${current}/zellij.kdl"
-unlink_if_legacy "${current}" "${themes}/aura"
-unlink_if_legacy "${current}" "${themes}/catppuccin-mocha"
+
+# Hyprlock still includes themes/current/hyprlock.conf on upgrades where the
+# old idle daemon is running. Retry this idempotent cleanup on every deployment.
+retire_lock=true
+if [[ $(uname -s) == Linux ]]; then
+	if [[ -n ${DISTROBOX_ENTER_PATH:-} ]]; then
+		idle_status="$(distrobox-host-exec sh -c 'systemctl --user is-active hypridle.service 2>/dev/null || true')"
+	else
+		idle_status="$(systemctl --user is-active hypridle.service 2>/dev/null || true)"
+	fi
+	case "${idle_status}" in
+	inactive | failed | unknown) ;;
+	*) retire_lock=false ;;
+	esac
+fi
+if [[ ${retire_lock} == true ]]; then
+	unlink_if_legacy "${current}" "${themes}/aura"
+	unlink_if_legacy "${current}" "${themes}/catppuccin-mocha"
+fi
 
 # vi: ft=bash

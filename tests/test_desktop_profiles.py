@@ -76,6 +76,7 @@ class DesktopProfilesTests(unittest.TestCase):
             ],
             env={
                 **os.environ,
+                "HOME": str(self.home),
                 "PATH": str(self.bin),
                 "DISTROBOX_ENTER_PATH": "distrobox" if host_bin else "",
                 "TEST_HOST_PATH": str(host_bin or ""),
@@ -254,6 +255,39 @@ class DesktopProfilesTests(unittest.TestCase):
         for relative in kept:
             self.assertNotIn(relative, diff)
 
+    def test_redirected_palette_paths_and_directories_are_not_removed(self):
+        self.install_commands("noctalia", "start-noctalia")
+        root = self.home / ".config/themes"
+        personal = self.directory / "personal"
+        personal.mkdir()
+        personal_palette = personal / "aura"
+        personal_palette.mkdir()
+        for file in ("env", "pi.json", "colors.css", "hyprlock.conf", "k9s.yaml"):
+            (personal_palette / file).write_text("keep\n")
+
+        root.parent.mkdir(parents=True)
+        root.symlink_to(personal, target_is_directory=True)
+        diff = self.chezmoi("diff")
+        for file in ("env", "pi.json", "colors.css", "hyprlock.conf", "k9s.yaml"):
+            self.assertNotIn(f".config/themes/aura/{file}", diff)
+
+        root.unlink()
+        root.mkdir()
+        (root / "aura").symlink_to(personal_palette, target_is_directory=True)
+        real_palette = root / "catppuccin-mocha"
+        real_palette.mkdir()
+        (real_palette / "env").mkdir()
+        (real_palette / "pi.json").write_text("old generated theme\n")
+        diff = self.chezmoi("diff")
+        for file in ("env", "pi.json", "colors.css", "hyprlock.conf", "k9s.yaml"):
+            self.assertNotIn(f".config/themes/aura/{file}", diff)
+        self.assertNotIn(".config/themes/catppuccin-mocha/env", diff)
+        self.assertIn(
+            "--- a/.config/themes/catppuccin-mocha/pi.json\n+++ /dev/null", diff
+        )
+        self.assertEqual((personal_palette / "env").read_text(), "keep\n")
+        self.assertTrue((real_palette / "env").is_dir())
+
     def test_lock_files_survive_until_hypridle_has_exited(self):
         self.install_commands("niri", "noctalia", "hypridle")
         systemctl = self.bin / "systemctl"
@@ -270,11 +304,43 @@ class DesktopProfilesTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text("existing lock config\n")
 
+        current = self.home / ".config/themes/current"
+        (self.home / ".config/hypr/hyprlock.conf").write_text(
+            "source = ~/.config/themes/current/hyprlock.conf\n"
+        )
+        current.symlink_to(self.home / ".config/themes/aura")
+        script = ROOT / "home/.chezmoiscripts/run_always_after_65_retire_theme_links.sh"
+
+        def retire_links(hypridle):
+            subprocess.run(  # nosec B603 - Local cleanup in temporary HOME.
+                ["/bin/bash", str(script)],
+                env={
+                    **os.environ,
+                    "HOME": str(self.home),
+                    "PATH": f"{self.bin}:/usr/bin:/bin",
+                    "DISTROBOX_ENTER_PATH": "",
+                    "TEST_HYPRIDLE_STATE": hypridle,
+                },
+                check=True,
+                timeout=30,
+            )
+
         active = self.chezmoi("diff", session="niri", hypridle="active")
-        inactive = self.chezmoi("diff", session="umbriel")
         for relative in lock_files:
             self.assertNotIn(relative, active)
+        retire_links("active")
+        self.assertTrue(current.is_symlink())
+        self.assertTrue((current / "hyprlock.conf").is_file())
+        self.assertIn(
+            "themes/current/hyprlock.conf",
+            (self.home / ".config/hypr/hyprlock.conf").read_text(),
+        )
+
+        inactive = self.chezmoi("diff", session="umbriel")
+        for relative in lock_files:
             self.assertIn(f"--- a/{relative}\n+++ /dev/null", inactive)
+        retire_links("inactive")
+        self.assertFalse(current.is_symlink())
 
 
 if __name__ == "__main__":
