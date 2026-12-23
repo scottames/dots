@@ -1,6 +1,9 @@
 [include]
 files = ["/usr/share/noctalia-desktop/xdg/umbriel/config.toml", "keybinds.toml"]
 
+[include.optional]
+files = ["noctalia-colors.toml"]
+
 [output.eDP-1]
 scale = 1.66
 

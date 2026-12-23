@@ -16,5 +16,5 @@ debug {
     honor-xdg-activation-with-invalid-serial
 }
 
-// Theme colors override the structural layout settings above.
-include optional=true "~/.config/themes/current/niri.kdl"
+// Noctalia writes colors here after its first theme render.
+include optional=true "noctalia-colors.kdl"

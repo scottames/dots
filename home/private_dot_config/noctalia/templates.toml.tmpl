@@ -1,0 +1,17 @@
+{{- $niri := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "niri")) "true" -}}
+{{- $umbriel := eq (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "start-noctalia")) "true" -}}
+[theme.templates]
+enable_builtin_templates = true
+enable_community_templates = false
+community_ids = []
+builtin_ids = ["gtk3", "gtk4", "luciole"]
+{{ if $umbriel }}
+[theme.templates.user.dots_umbriel]
+input_path = "/usr/share/noctalia/assets/templates/umbriel/umbriel.toml"
+output_path = "$XDG_CONFIG_HOME/umbriel/noctalia-colors.toml"
+{{ end -}}
+{{ if $niri }}
+[theme.templates.user.dots_niri]
+input_path = "/usr/share/noctalia/assets/templates/niri/niri.kdl"
+output_path = "$XDG_CONFIG_HOME/niri/noctalia-colors.kdl"
+{{ end -}}
