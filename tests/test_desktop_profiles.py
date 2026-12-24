@@ -1,5 +1,6 @@
 """Render desktop profiles and upgrade removals without applying them."""
 
+import hashlib
 import json
 import os
 import shutil
@@ -15,6 +16,15 @@ UNIT_DIR = ".config/systemd/user"
 NIRI_SHELL = f"{UNIT_DIR}/niri.service.wants/noctalia-niri.service"
 NOTIFICATIONS = ".local/share/dbus-1/services/org.freedesktop.Notifications.service"
 AURA_PALETTE = ".config/noctalia/palettes/Aura.json"
+MANIFEST = ".chezmoitemplates/retired-themes.sha256"
+AURA_LOCK = """$base = rgb(15141b)
+$surface0 = rgb(21202e)
+$text = rgb(edecee)
+$accent = rgb(a277ff)
+$red = rgb(ff6767)
+$yellow = rgb(ffca85)
+
+"""
 
 
 @unittest.skipUnless(CHEZMOI, "requires chezmoi")
@@ -31,6 +41,7 @@ class DesktopProfilesTests(unittest.TestCase):
         for relative in (
             ".chezmoiignore",
             ".chezmoiremove.tmpl",
+            MANIFEST,
             ".chezmoitemplates/host-has-command",
             "private_dot_config/niri/config.kdl",
             "private_dot_config/noctalia/config.toml",
@@ -51,13 +62,14 @@ class DesktopProfilesTests(unittest.TestCase):
             json.dumps({"data": {"desktop": {}, "host": {"os_variant": "silverblue"}}})
         )
         self.ignore = (self.source / ".chezmoiignore").read_text()
+        self.removals = (self.source / ".chezmoiremove.tmpl").read_text()
 
     def chezmoi(
         self, *args, session="", platform="linux", host_bin=None, hypridle="inactive"
     ):
-        (self.source / ".chezmoiignore").write_text(
-            '{{- $_ := set .chezmoi "os" "' + platform + '" -}}\n' + self.ignore
-        )
+        override = '{{- $_ := set .chezmoi "os" "' + platform + '" -}}\n'
+        (self.source / ".chezmoiignore").write_text(override + self.ignore)
+        (self.source / ".chezmoiremove.tmpl").write_text(override + self.removals)
         result = subprocess.run(  # nosec B603 - Explicit tool and temporary paths.
             [
                 CHEZMOI,
@@ -232,11 +244,11 @@ class DesktopProfilesTests(unittest.TestCase):
         extension = ".local/share/vicinae/extensions/store.vicinae.niri"
         removed = (
             f"{UNIT_DIR}/awww-wallpaper.env",
-            ".config/themes/aura/colors.css",
-            ".config/themes/catppuccin-mocha/atuin.toml",
             ".themes/.catppuccin_gtk_version",
         )
         kept = (
+            ".config/themes/aura/colors.css",
+            ".config/themes/catppuccin-mocha/atuin.toml",
             ".config/hokum/config.kdl",
             ".config/themes/my-theme/colors.css",
             ".config/themes/my-theme/pi.json",
@@ -249,11 +261,85 @@ class DesktopProfilesTests(unittest.TestCase):
             target = self.home / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text("existing user state\n")
+        (self.home / ".themes/.catppuccin_gtk_version").write_text("v1.0.3")
         diff = self.chezmoi("diff")
         for relative in (*removed, extension):
             self.assertIn(f"--- a/{relative}\n+++ /dev/null", diff)
         for relative in kept:
             self.assertNotIn(relative, diff)
+
+    def test_legacy_files_require_matching_paths_and_bytes(self):
+        self.install_commands("noctalia", "start-noctalia")
+        manifest = self.source / MANIFEST
+        entries = [
+            line.split("  ")[1]
+            for line in manifest.read_text().splitlines()
+            if not line.startswith("#")
+        ]
+        self.assertEqual(sum(p.startswith(".pi/") for p in entries), 56)
+        self.assertEqual(sum(p.startswith(".config/atuin/") for p in entries), 56)
+        self.assertEqual(sum(p.startswith(".config/yazi/") for p in entries), 6)
+        # Exercise the production paths without vendoring the old archives.
+        files = set(entries)
+        self.assertTrue(
+            {
+                ".config/nwg-look/config",
+                ".local/share/nwg-look/gsettings",
+                ".config/vicinae/settings.json",
+                ".local/bin/awww-random-wallpaper",
+                ".config/yazi/flavors/catppuccin-mocha.yazi/preview.png",
+            }
+            <= files
+        )
+        for palette in ("aura", "catppuccin-mocha"):
+            for name in (
+                "colors.css",
+                "fuzzel.ini",
+                "hokum.kdl",
+                "hyprlock.conf",
+                "mako.ini",
+                "vicinae.toml",
+            ):
+                self.assertIn(f".config/themes/{palette}/{name}", files)
+        digest = hashlib.sha256(b"original\n").hexdigest()
+        manifest.write_text("".join(f"{digest}  {p}\n" for p in sorted(files)))
+        for relative in files:
+            path = self.home / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("original\n")
+        fuzzel = self.home / ".config/fuzzel/fuzzel.ini"
+        fuzzel.parent.mkdir()
+        fuzzel.write_text(f"include={self.home}/.config/themes/current/fuzzel.ini\n")
+        personal = self.home / ".pi/agent/themes/catppuccin-custom.json"
+        personal.write_text("original\n")
+        for platform in ("darwin", "linux"):
+            diff = self.chezmoi("diff", platform=platform)
+            for relative in files:
+                if platform == "linux" and relative.endswith("/hyprlock.conf"):
+                    continue
+                self.assertIn(f"--- a/{relative}\n+++ /dev/null", diff)
+            self.assertIn("--- a/.config/fuzzel/fuzzel.ini\n+++ /dev/null", diff)
+            self.assertNotIn(personal.name, diff)
+
+        for relative in files:
+            (self.home / relative).write_text("edited\n")
+        fuzzel.write_text("edited\n")
+        diff = self.chezmoi("diff", platform="darwin")
+        for relative in files | {".config/fuzzel/fuzzel.ini"}:
+            self.assertNotIn(f"--- a/{relative}\n+++ /dev/null", diff)
+
+    def test_cleanup_script_order(self):
+        self.install_commands("noctalia", "start-noctalia")
+        scripts = self.source / ".chezmoiscripts"
+        scripts.mkdir()
+        for script in (ROOT / "home/.chezmoiscripts").glob("run_*retire*links.sh"):
+            shutil.copy(script, scripts)
+        diff = self.chezmoi("diff")
+        before = diff.index("a/.chezmoiscripts/55_retire_gtk4_links.sh")
+        config = diff.index("b/.config/noctalia/templates.toml")
+        after = diff.index("a/.chezmoiscripts/65_retire_theme_links.sh")
+        self.assertLess(before, config)
+        self.assertLess(config, after)
 
     def test_redirected_palette_paths_and_directories_are_not_removed(self):
         self.install_commands("noctalia", "start-noctalia")
@@ -264,6 +350,14 @@ class DesktopProfilesTests(unittest.TestCase):
         personal_palette.mkdir()
         for file in ("env", "pi.json", "colors.css", "hyprlock.conf", "k9s.yaml"):
             (personal_palette / file).write_text("keep\n")
+        digest = hashlib.sha256(b"keep\n").hexdigest()
+        (self.source / MANIFEST).write_text(
+            "".join(
+                f"{digest}  .config/themes/{palette}/{file.name}\n"
+                for palette in ("aura", "catppuccin-mocha")
+                for file in personal_palette.iterdir()
+            )
+        )
 
         root.parent.mkdir(parents=True)
         root.symlink_to(personal, target_is_directory=True)
@@ -277,11 +371,13 @@ class DesktopProfilesTests(unittest.TestCase):
         real_palette = root / "catppuccin-mocha"
         real_palette.mkdir()
         (real_palette / "env").mkdir()
-        (real_palette / "pi.json").write_text("old generated theme\n")
+        (real_palette / "pi.json").write_text("keep\n")
+        (real_palette / "colors.css").symlink_to(personal_palette / "colors.css")
         diff = self.chezmoi("diff")
         for file in ("env", "pi.json", "colors.css", "hyprlock.conf", "k9s.yaml"):
             self.assertNotIn(f".config/themes/aura/{file}", diff)
         self.assertNotIn(".config/themes/catppuccin-mocha/env", diff)
+        self.assertNotIn(".config/themes/catppuccin-mocha/colors.css", diff)
         self.assertIn(
             "--- a/.config/themes/catppuccin-mocha/pi.json\n+++ /dev/null", diff
         )
@@ -303,13 +399,14 @@ class DesktopProfilesTests(unittest.TestCase):
             target = self.home / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text("existing lock config\n")
+        (self.home / lock_files[-1]).write_text(AURA_LOCK)
 
         current = self.home / ".config/themes/current"
         (self.home / ".config/hypr/hyprlock.conf").write_text(
             "source = ~/.config/themes/current/hyprlock.conf\n"
         )
         current.symlink_to(self.home / ".config/themes/aura")
-        script = ROOT / "home/.chezmoiscripts/run_always_after_65_retire_theme_links.sh"
+        script = ROOT / "home/.chezmoiscripts/run_after_65_retire_theme_links.sh"
 
         def retire_links(hypridle):
             subprocess.run(  # nosec B603 - Local cleanup in temporary HOME.

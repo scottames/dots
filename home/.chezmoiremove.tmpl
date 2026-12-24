@@ -20,30 +20,6 @@
 .config/fish/custom_functions.d/theme.fish
 .local/bin/theme-set
 
-# The retired generator wrote only these files into the two managed palettes.
-# Inspect each path without following links: a redirected palette can contain
-# personal files with the same names. Do not remove directories in place of files.
-{{ $themeRoot := joinPath .chezmoi.homeDir ".config/themes" -}}
-{{ $rootInfo := lstat $themeRoot -}}
-{{ $safeThemeRoot := and $rootInfo (eq $rootInfo.type "dir") -}}
-{{ if $safeThemeRoot -}}
-{{ range $name := list "aura" "catppuccin-mocha" -}}
-{{ $palette := joinPath $themeRoot $name -}}
-{{ $paletteInfo := lstat $palette -}}
-{{ if and $paletteInfo (eq $paletteInfo.type "dir") -}}
-{{ range $file := list "atuin.toml" "env" "fish.fish" "herdr-app.json" "lazygit.yml" "monstar.conf" "television.toml" "tuicr.toml" "alacritty.toml" "delta.gitconfig" "ghostty.conf" "helix.toml" "nvim.lua" "yazi.toml" "zellij.kdl" "niri.kdl" "herdr.toml" "starship.toml" -}}
-{{ $entry := lstat (joinPath $palette $file) -}}
-{{ if and $entry (eq $entry.type "file") -}}
-.config/themes/{{ $name }}/{{ $file }}
-{{ end -}}
-{{ end -}}
-{{ end -}}
-{{ end -}}
-{{ end -}}
-# Marker created only by the retired GTK archive installer. Do not delete
-# installed theme directories: they may have been edited or installed by hand.
-.themes/.catppuccin_gtk_version
-
 # Custom Go tooling overrides were removed in favor of LazyVim/project defaults.
 .config/nvim/lua/plugins/go.lua
 
@@ -104,24 +80,11 @@
 .pi/agent/agents/general-purpose.md
 .pi/agent/agents/Plan.md
 .pi/agent/agents/Explore.md
-.pi/agent/themes/current.json
 .local/bin/nono-pi
 .local/share/pi-extensions
 .cache/pi-extensions
 .config/nono/profiles/pi-local.json
 .config/nono/packages/nolabs-ai/pi
-{{ if $safeThemeRoot -}}
-{{ range $theme := list "aura" "catppuccin-mocha" -}}
-{{ $palette := joinPath $themeRoot $theme -}}
-{{ $paletteInfo := lstat $palette -}}
-{{ if and $paletteInfo (eq $paletteInfo.type "dir") -}}
-{{ $entry := lstat (joinPath $palette "pi.json") -}}
-{{ if and $entry (eq $entry.type "file") -}}
-.config/themes/{{ $theme }}/pi.json
-{{ end -}}
-{{ end -}}
-{{ end -}}
-{{ end -}}
 .pi/agent/npm
 .pi/agent/npm-cache
 .pi/agent/tmp
@@ -157,6 +120,7 @@
 .config/systemd/user/niri.service.wants/swaybg.service
 .config/systemd/user/swaybg.service
 
+{{ $retireLock := true -}}
 {{ if eq .chezmoi.os "linux" -}}
 # Noctalia owns these roles in both Wayland sessions. Remove the old links
 # at the handoff, before removing the installed tools or their config.
@@ -181,7 +145,7 @@
 {{ else -}}
 {{   $idleStatus = output "/bin/sh" "-c" $idleStatusCommand | trim -}}
 {{ end -}}
-{{ $retireLock := has $idleStatus (list "inactive" "failed" "unknown") -}}
+{{ $retireLock = has $idleStatus (list "inactive" "failed" "unknown") -}}
 # Keep the lock files while the old daemon still handles lock and sleep.
 {{ if $retireLock -}}
 .config/hypr/hypridle.conf
@@ -191,8 +155,6 @@
 
 # Retired desktop files. Leave the create-only Hokum config and Vicinae's
 # local data and other extensions alone.
-.config/fuzzel/fuzzel.ini
-.config/hokum/themes/current.kdl
 .config/hypr/hyprpaper.conf
 .config/mako/config
 .config/systemd/user/awww-daemon.service
@@ -200,7 +162,6 @@
 .config/systemd/user/awww-wallpaper.service
 .config/systemd/user/hokum.service.d/niri.conf
 .config/systemd/user/mako.service.d/niri.conf
-.config/vicinae/settings.json
 .config/waybar/config.jsonc
 .config/waybar/scripts/tailscale.sh
 .config/waybar/scripts/voxtype.sh
@@ -217,7 +178,6 @@
 .config/wlogout/sleep-hover.png
 .config/wlogout/sleep.png
 .config/wlogout/style.css
-.local/bin/awww-random-wallpaper
 .local/share/vicinae/extensions/store.raycast.gif-search
 .local/share/vicinae/extensions/store.raycast.notion
 .local/share/vicinae/extensions/store.raycast.slackmojis
@@ -226,26 +186,31 @@
 .local/share/vicinae/extensions/store.vicinae.niri
 .local/share/vicinae/extensions/store.vicinae.podman
 .local/share/vicinae/extensions/store.vicinae.timer
-.local/share/vicinae/themes/current.toml
-{{ if $safeThemeRoot -}}
-{{ range $theme := list "aura" "catppuccin-mocha" -}}
-{{ $palette := joinPath $themeRoot $theme -}}
-{{ $paletteInfo := lstat $palette -}}
-{{ if and $paletteInfo (eq $paletteInfo.type "dir") -}}
-{{ range $file := list "colors.css" "fuzzel.ini" "hokum.kdl" "mako.ini" "vicinae.toml" -}}
-{{ $entry := lstat (joinPath $palette $file) -}}
-{{ if and $entry (eq $entry.type "file") -}}
-.config/themes/{{ $theme }}/{{ $file }}
+{{ end -}}
+
+# Both platforms received legacy theme files. Match the exact path and bytes,
+# including the home directory rendered into the old Fuzzel config.
+{{ $fuzzel := printf "include=%s/.config/themes/current/fuzzel.ini\n" .chezmoi.homeDir -}}
+{{ $manifest := include ".chezmoitemplates/retired-themes.sha256" -}}
+{{ range $line := splitList "\n" (printf "%s\n%s  .config/fuzzel/fuzzel.ini" $manifest (sha256sum $fuzzel)) -}}
+{{ if or (empty $line) (hasPrefix "#" $line) }}{{ continue }}{{ end -}}
+{{ $fields := splitList "  " $line -}}
+{{ $relative := index $fields 1 -}}
+{{ if and (not $retireLock) (hasSuffix "/hyprlock.conf" $relative) }}{{ continue }}{{ end -}}
+{{ $path := $.chezmoi.homeDir -}}
+{{ range $component := splitList "/" (dir $relative) -}}
+{{ $path = joinPath $path $component -}}
+{{ $parent := lstat $path -}}
+{{ if not (and $parent (eq $parent.type "dir")) -}}
+{{ $path = "" -}}
+{{ break -}}
 {{ end -}}
 {{ end -}}
-{{ if $retireLock -}}
-{{ $entry := lstat (joinPath $palette "hyprlock.conf") -}}
-{{ if and $entry (eq $entry.type "file") -}}
-.config/themes/{{ $theme }}/hyprlock.conf
-{{ end -}}
-{{ end -}}
-{{ end -}}
-{{ end -}}
+{{ if not $path }}{{ continue }}{{ end -}}
+{{ $file := joinPath $path (base $relative) -}}
+{{ $entry := lstat $file -}}
+{{ if and $entry (eq $entry.type "file") (eq (sha256sum (include $file)) (index $fields 0)) -}}
+{{ $relative }}
 {{ end -}}
 {{ end -}}
 
@@ -334,7 +299,6 @@ bin/distrobox-init.sh
 .local/share/aquaproj-aqua/bin/bin/gh-dash
 .local/share/aquaproj-aqua/bin/bin/gh-enhance
 .config/k9s/config.yaml
-.config/k9s/skins/current.yaml
 .config/k9s/skins/catppuccin-frappe-transparent.yaml
 .config/k9s/skins/catppuccin-frappe.yaml
 .config/k9s/skins/catppuccin-latte-transparent.yaml
@@ -365,17 +329,3 @@ bin/distrobox-init.sh
 .config/tmux/plugins/tmux-yank
 .config/tmux/plugins/tpm
 bin/tmux-cht.sh
-{{ if $safeThemeRoot -}}
-{{ range $theme := list "aura" "catppuccin-mocha" -}}
-{{ $palette := joinPath $themeRoot $theme -}}
-{{ $paletteInfo := lstat $palette -}}
-{{ if and $paletteInfo (eq $paletteInfo.type "dir") -}}
-{{ range $file := list "gh-dash.yml" "k9s.yaml" "tmux.conf" -}}
-{{ $entry := lstat (joinPath $palette $file) -}}
-{{ if and $entry (eq $entry.type "file") -}}
-.config/themes/{{ $theme }}/{{ $file }}
-{{ end -}}
-{{ end -}}
-{{ end -}}
-{{ end -}}
-{{ end -}}

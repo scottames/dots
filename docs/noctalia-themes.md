@@ -22,3 +22,9 @@
   - The old renderer and `theme-set` are retired. Cleanup removes only their
     named outputs and known symlinks; custom files in `~/.config/themes/`,
     installed GTK theme directories, and Noctalia state remain untouched.
+  - Chezmoi checks file contents before removing generated palettes, old
+    Atuin, Pi and Yazi archive files, nwg-look settings, and the legacy Fuzzel,
+    Vicinae and wallpaper defaults. Edited copies stay in place.
+  - Before updating Noctalia, cleanup detaches GTK4 links to the old
+    Catppuccin installation. Check any custom links in `~/.config/gtk-4.0/`
+    before enabling GTK4 output. Writes can follow them into another theme.

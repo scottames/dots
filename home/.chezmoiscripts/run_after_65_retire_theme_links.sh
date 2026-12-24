@@ -9,6 +9,11 @@ current="${themes}/current"
 
 unlink_if_legacy() {
 	local path="$1" target="$2"
+	local parent="${path%/*}"
+	while [[ ${parent} != "${HOME}" ]]; do
+		[[ -d ${parent} && ! -L ${parent} ]] || return 0
+		parent="${parent%/*}"
+	done
 	if [[ -L ${path} && $(readlink "${path}") == "${target}" ]]; then
 		rm "${path}"
 	fi
@@ -21,6 +26,10 @@ unlink_if_legacy "${HOME}/.config/tuicr/themes/current.toml" "${current}/tuicr.t
 unlink_if_legacy "${HOME}/.config/helix/themes/current.toml" "${current}/helix.toml"
 unlink_if_legacy "${HOME}/.config/yazi/flavors/current.yazi/flavor.toml" "${current}/yazi.toml"
 unlink_if_legacy "${HOME}/.config/zellij/themes/current.kdl" "${current}/zellij.kdl"
+unlink_if_legacy "${HOME}/.config/hokum/themes/current.kdl" "${current}/hokum.kdl"
+unlink_if_legacy "${HOME}/.local/share/vicinae/themes/current.toml" "${current}/vicinae.toml"
+unlink_if_legacy "${HOME}/.pi/agent/themes/current.json" "${current}/pi.json"
+unlink_if_legacy "${HOME}/.config/k9s/skins/current.yaml" "${current}/k9s.yaml"
 
 # Hyprlock still includes themes/current/hyprlock.conf on upgrades where the
 # old idle daemon is running. Retry this idempotent cleanup on every deployment.
