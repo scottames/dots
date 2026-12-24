@@ -14,18 +14,30 @@ update:
   @echo "=> No update available for {{ .chezmoi.os }}"
 {{- end }}
 
-{{ if eq .host.os_variant "silverblue" -}}
-# enable & enroll in fingerprint auth
+{{ if includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "fprintd-enroll") -}}
+# enroll a fingerprint for the current user
+fingerprint-enroll $finger='right-index-finger':
+  ${DISTROBOX_ENTER_PATH:+distrobox-host-exec} fprintd-enroll -f "$finger"
+
+# list enrolled fingerprints for the current user
+fingerprint-list:
+  ${DISTROBOX_ENTER_PATH:+distrobox-host-exec} fprintd-list "$(id -un)"
+
+# verify an enrolled fingerprint
+fingerprint-verify:
+  ${DISTROBOX_ENTER_PATH:+distrobox-host-exec} fprintd-verify
+{{- if includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "authselect") }}
+
+# enable system-wide fingerprint authentication via PAM
 fingerprint-auth-enable:
-    #!/usr/bin/env bash
-    set -euo pipefail
+  ${DISTROBOX_ENTER_PATH:+distrobox-host-exec} sudo authselect enable-feature with-fingerprint
 
-    fprintd-enroll
-    sudo authselect enable-feature with-fingerprint
-
-# disable fingerprint auth
+# disable system-wide fingerprint authentication via PAM
 fingerprint-auth-disable:
-    sudo authselect enable-feature with-fingerprint
+  ${DISTROBOX_ENTER_PATH:+distrobox-host-exec} sudo authselect disable-feature with-fingerprint
+{{- end }}
+{{- end }}
+{{- if eq .host.os_variant "silverblue" }}
 
 # enable u2f auth
 u2f-auth-enable:

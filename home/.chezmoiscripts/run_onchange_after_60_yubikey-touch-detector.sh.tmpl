@@ -1,5 +1,28 @@
 #!/usr/bin/env bash
 
+echo '
+██╗   ██╗██╗   ██╗██████╗ ██╗██╗  ██╗███████╗██╗   ██╗
+╚██╗ ██╔╝██║   ██║██╔══██╗██║██║ ██╔╝██╔════╝╚██╗ ██╔╝
+ ╚████╔╝ ██║   ██║██████╔╝██║█████╔╝ █████╗   ╚████╔╝
+  ╚██╔╝  ██║   ██║██╔══██╗██║██╔═██╗ ██╔══╝    ╚██╔╝
+   ██║   ╚██████╔╝██████╔╝██║██║  ██╗███████╗   ██║
+   ╚═╝    ╚═════╝ ╚═════╝ ╚═╝╚═╝  ╚═╝╚══════╝   ╚═╝
+
+        ████████╗ ██████╗ ██╗   ██╗ ██████╗██╗  ██╗
+        ╚══██╔══╝██╔═══██╗██║   ██║██╔════╝██║  ██║
+           ██║   ██║   ██║██║   ██║██║     ███████║
+           ██║   ██║   ██║██║   ██║██║     ██╔══██║
+           ██║   ╚██████╔╝╚██████╔╝╚██████╗██║  ██║
+           ╚═╝    ╚═════╝  ╚═════╝  ╚═════╝╚═╝  ╚═╝
+
+        ██████╗ ███████╗████████╗███████╗ ██████╗████████╗ ██████╗ ██████╗ 
+        ██╔══██╗██╔════╝╚══██╔══╝██╔════╝██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗
+        ██║  ██║█████╗     ██║   █████╗  ██║        ██║   ██║   ██║██████╔╝
+        ██║  ██║██╔══╝     ██║   ██╔══╝  ██║        ██║   ██║   ██║██╔══██╗
+        ██████╔╝███████╗   ██║   ███████╗╚██████╗   ██║   ╚██████╔╝██║  ██║
+        ╚═════╝ ╚══════╝   ╚═╝   ╚══════╝ ╚═════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝
+'
+
 set -euo pipefail
 
 info() { printf '\033[0;35m%s\033[0m\n' "${1}"; }
@@ -7,6 +30,15 @@ warn() { printf '\033[0;33m%s\033[0m\n' "${1}" >&2; }
 err() { printf '\033[0;31m%s\033[0m\n' "${1}" >&2; exit 1; }
 
 {{ if eq .chezmoi.os "linux" -}}
+
+function dbhostexec() {
+  if { [[ -f /run/.containerenv ]] || [[ -f /.dockerenv ]]; } &&
+    [[ $(command -v distrobox-host-exec) ]]; then
+    distrobox-host-exec "${@}"
+  else
+    "${@}"
+  fi
+}
 
 info "yubikey-touch-detector setup..."
 
@@ -27,7 +59,7 @@ mise exec -- go build -C "${src_dir}" -mod=vendor -o "${bin_path}" .
 
 if [[ -n "${XDG_RUNTIME_DIR:-}" ]] && command -v systemctl >/dev/null 2>&1; then
   systemctl --user daemon-reload || warn "failed to reload user systemd units"
-  systemctl --user enable --now yubikey-touch-detector.service || warn "failed to enable/start yubikey-touch-detector.service"
+  dbhostexec systemctl --user enable --now yubikey-touch-detector.service || warn "failed to enable/start yubikey-touch-detector.service"
 fi
 
 {{ else -}}
