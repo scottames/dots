@@ -14,6 +14,7 @@ CHEZMOI = shutil.which("chezmoi")
 UNIT_DIR = ".config/systemd/user"
 NIRI_SHELL = f"{UNIT_DIR}/niri.service.wants/noctalia-niri.service"
 NOTIFICATIONS = ".local/share/dbus-1/services/org.freedesktop.Notifications.service"
+AURA_PALETTE = ".config/noctalia/palettes/Aura.json"
 
 
 @unittest.skipUnless(CHEZMOI, "requires chezmoi")
@@ -33,6 +34,7 @@ class DesktopProfilesTests(unittest.TestCase):
             ".chezmoitemplates/host-has-command",
             "private_dot_config/niri/config.kdl",
             "private_dot_config/noctalia/config.toml",
+            "private_dot_config/noctalia/palettes/Aura.json",
             "private_dot_config/noctalia/templates.toml.tmpl",
             "private_dot_config/umbriel/config.toml",
             "private_dot_config/umbriel/keybinds.toml.tmpl",
@@ -151,6 +153,36 @@ class DesktopProfilesTests(unittest.TestCase):
         self.install_commands("niri", "noctalia", "start-noctalia")
         state = self.state(platform="darwin")
         self.assertTrue(all(entry["type"] == "dir" for entry in state.values()))
+
+    def test_aura_palette_requires_a_supported_noctalia_profile(self):
+        self.install_commands("noctalia")
+        self.assertNotIn(AURA_PALETTE, self.state())
+        for command in ("niri", "start-noctalia"):
+            with self.subTest(command=command):
+                self.install_commands(command)
+                state = self.state()
+                self.assertEqual(
+                    json.loads(state[AURA_PALETTE]["contents"])["version"], 2
+                )
+                self.bin.joinpath(command).unlink()
+
+    def test_aura_palette_does_not_select_a_theme(self):
+        self.install_commands("noctalia", "start-noctalia")
+        saved_settings = ".local/state/noctalia/settings.toml"
+        settings = self.home / saved_settings
+        settings.parent.mkdir(parents=True)
+        settings.write_text(
+            '[theme]\nsource = "custom"\ncustom_palette = "MyPalette"\n'
+            '\n[wallpaper.default]\npath = "color:#1a1a2e"\n'
+        )
+
+        state = self.state()
+        config = tomllib.loads(state[".config/noctalia/config.toml"]["contents"])
+        self.assertEqual(config["theme"]["source"], "wallpaper")
+        self.assertNotIn("custom_palette", config["theme"])
+        diff = self.chezmoi("diff")
+        self.assertIn(f"+++ b/{AURA_PALETTE}", diff)
+        self.assertNotIn(saved_settings, diff)
 
     def test_niri_requires_noctalia_before_retiring_legacy_activation(self):
         self.install_commands("niri")
