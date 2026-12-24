@@ -25,9 +25,9 @@
   - Ctrl+B opens the migrated prefix shortcuts; `?` shows the full list.
     - The first opening seeds agent sorting to Grouped by space if no sort has
       been selected. Later choices in the app are preserved.
-  - Chezmoi manages `themes/current.json`. The link points to Noctalia’s palette
-    on Noctalia hosts and the legacy palette elsewhere. Layouts that have a
-    saved theme keep it.
+   - Chezmoi manages `themes/current.json`. The link points to Noctalia’s
+     generated palette on supported Linux hosts and a static Aura fallback
+     elsewhere. Layouts that have a saved theme keep it.
   - Shipped layouts, mods, generated guides/types, and runtime state are not
     imported into chezmoi.
 - **Agent status**
