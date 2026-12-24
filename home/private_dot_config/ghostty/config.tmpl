@@ -9,7 +9,7 @@ gtk-titlebar = false
 {{ if eq .chezmoi.os "linux" -}}
 config-file = ?themes/dots-noctalia
 {{ else -}}
-config-file = ?{{ .chezmoi.homeDir }}/.config/themes/current/ghostty.conf
+theme = Aura
 {{ end -}}
 window-decoration = {{ not (eq .chezmoi.os "linux") }}
 

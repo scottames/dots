@@ -47,12 +47,6 @@
     diffFilter = delta --color-only
 [delta]
     navigate = true    # use n and N to move between diff sections
-{{ if ne .chezmoi.os "linux" -}}
-# Colors for delta. Must follow the [delta] block above: git config is
-# last-one-wins, and this sets dark/light per theme.
-[include]
-    path = ~/.config/themes/current/delta.gitconfig
-{{ end -}}
 [rerere]
 	enabled = true
 [rebase]

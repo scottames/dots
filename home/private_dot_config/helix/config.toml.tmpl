@@ -1,11 +1,8 @@
 {{ if eq .chezmoi.os "linux" -}}
 # Helix uses its default theme until Noctalia writes themes/dots-noctalia.toml.
 theme = "dots-noctalia"
-{{ else -}}
-# Reload the legacy theme in a running editor with :theme current.
-theme = "current"
-{{ end }}
 
+{{ end -}}
 [editor]
 line-number = "relative"
 # yank to clipboard by default

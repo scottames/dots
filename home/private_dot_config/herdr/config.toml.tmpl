@@ -176,7 +176,31 @@ enabled = true
 pane_history = false
 
 {{ if eq .chezmoi.os "darwin" -}}
-{{ includeTemplate "theme/herdr.toml" .themes.aura -}}
+# Aura colors on macOS.
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[theme.custom]
+panel_bg = "reset"
+sidebar_bg = "#121016"
+active_row_bg = "#21202e"
+selection_bg = "#29263c"
+surface0 = "#21202e"
+surface1 = "#29263c"
+surface_dim = "#110f18"
+overlay0 = "#959498"
+overlay1 = "#edecee"
+text = "#edecee"
+subtext0 = "#edecee"
+accent = "#a277ff"
+mauve = "#a277ff"
+green = "#61ffca"
+teal = "#61ffca"
+yellow = "#ffca85"
+peach = "#ffca85"
+red = "#ff6767"
+blue = "#82e2ff"
 {{ else -}}
 # Use the host terminal's ANSI palette.
 [theme]
