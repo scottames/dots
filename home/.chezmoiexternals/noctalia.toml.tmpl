@@ -11,6 +11,8 @@
   exact = true
   stripComponents = 1
   include = [
+    # Chezmoi needs explicit parent directories on a fresh install.
+    "*/{bat,herdr-app,lazygit,lazyvim,opencode,yazi,zellij}",
     "*/bat/bat.tmTheme",
     "*/herdr-app/noctalia.json",
     "*/lazygit/lazygit.yml",

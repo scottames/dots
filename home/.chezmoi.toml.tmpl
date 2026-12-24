@@ -15,14 +15,12 @@
 {{- $hostname         := ""    -}}
 {{- $isContainer      := false -}}
 {{- $isDistroBox      := false -}}
-{{- $isUblue          := false -}}
 {{- $loginSession     := 0     -}}
 {{- $loginSessionType := ""    -}}
 {{- $ntbkPath         := ""    -}}
 {{- $osName           := ""    -}}
 {{- $osVariant        := ""    -}}
 {{- $osVersion        := ""    -}}
-{{- $ublueImageInfo   := ""    -}}
 {{- $wallpaper        := ""    -}}
 {{- $zenReleaseId     := ""    -}}
 {{- $zenNightlyId     := ""    -}}
@@ -89,11 +87,6 @@ output "sh" "-c" "printf 'scott@ames.sh' | md5sum - | cut -d' ' -f1"
   $osName = lower ( trim (
   output "sh" "-c" "distrobox-host-exec sh -c '. /etc/os-release && echo $NAME'" 
    )) -}}
-{{-
-  $ublueImageInfo = (
-  output "sh" "-c" "distrobox-host-exec cat /usr/share/ublue-os/image-info.json" 
-   ) -}}
-{{-     $isUblue = not (empty $ublueImageInfo) -}}
 {{-   else if $isContainer -}}
 {{-     $chassis = "container" -}}
 {{-   else -}}
@@ -108,8 +101,6 @@ output "sh" "-c" "printf 'scott@ames.sh' | md5sum - | cut -d' ' -f1"
           | trim 
           | lower
    -}}
-{{-     $ublueImageInfo = cat "/usr/share/ublue-os/image-info.json" -}}
-{{-     $isUblue = not (empty $ublueImageInfo) -}}
 {{-   end -}}
 {{- end -}}
 
@@ -187,7 +178,6 @@ progress = true
     name = "{{ $hostname }}"
     chassis = "{{ $chassis }}"
     is_field_office = {{ $isFieldOffice }}
-    is_ublue = {{ $isUblue }}
     os_variant = "{{ $osVariant }}"
     os_version = "{{ $osVersion }}"
     os_name = "{{ $osName }}"
