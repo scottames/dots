@@ -2443,39 +2443,39 @@ specifiers = ["rust-v0.179.0"]
 
 [tools."aqua:openai/codex"."platforms.linux-arm64"]
 checksum = "sha256:2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179"
-checksum_source = "mise-versions"
 url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/openai/codex/releases/assets/898225404"
+provenance = "cosign"
 
 [tools."aqua:openai/codex"."platforms.linux-arm64-musl"]
 checksum = "sha256:2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179"
-checksum_source = "mise-versions"
 url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/openai/codex/releases/assets/898225404"
+provenance = "cosign"
 
 [tools."aqua:openai/codex"."platforms.linux-x64"]
 checksum = "sha256:415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
-checksum_source = "mise-versions"
 url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/openai/codex/releases/assets/898230484"
+provenance = "cosign"
 
 [tools."aqua:openai/codex"."platforms.linux-x64-baseline"]
 checksum = "sha256:415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
-checksum_source = "mise-versions"
 url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/openai/codex/releases/assets/898230484"
+provenance = "cosign"
 
 [tools."aqua:openai/codex"."platforms.linux-x64-musl"]
 checksum = "sha256:415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
-checksum_source = "mise-versions"
 url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/openai/codex/releases/assets/898230484"
+provenance = "cosign"
 
 [tools."aqua:openai/codex"."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
-checksum_source = "mise-versions"
 url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/openai/codex/releases/assets/898230484"
+provenance = "cosign"
 
 [tools."aqua:openai/codex"."platforms.macos-arm64"]
 checksum = "sha256:f5ddaf7d46079c0129c96a7f338aaa45720dc01ff0c27354c211e7beeecc9333"
