@@ -23,7 +23,7 @@ jobs:
       # yamllint disable-line rule:line-length
       - name: Generate GitHub token
         # https://github.com/actions/create-github-app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: generate-token
         with:
           app-id: ${{ secrets.APP_ID }}
@@ -46,10 +46,10 @@ jobs:
             python3 scripts/check-herdr-plugins.py --sync
           fi
       - name: install mise
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           # renovate: datasource=github-releases depName=jdx/mise
-          version: 2026.12.14
+          version: 2026.12.15
           install: false
           # Lock generation needs no exported tool paths from the stale lock.
           env: false
