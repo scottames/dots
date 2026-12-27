@@ -35,7 +35,148 @@ fingerprint-auth-enable:
 # disable system-wide fingerprint authentication via PAM
 fingerprint-auth-disable:
   ${DISTROBOX_ENTER_PATH:+distrobox-host-exec} sudo authselect disable-feature with-fingerprint
+{{- if includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "greetd") }}
+
+# use password authentication at the greeter without changing system-wide PAM
+fingerprint-auth-disable-greeter:
+  #!/usr/bin/env bash
+  ${DISTROBOX_ENTER_PATH:+distrobox-host-exec} sudo bash -eu -c '
+    vendor=/usr/lib/pam.d/greetd
+    override=/etc/pam.d/greetd
+    password_stack=/etc/pam.d/password-auth
+    system_auth="^([[:blank:]]*auth[[:blank:]]+substack[[:blank:]]+)system-auth([[:blank:]]*(#.*)?)$"
+
+    if [[ $(grep -Ec "$system_auth" "$vendor") != 1 ]] ||
+      ! grep -Eq "^[[:blank:]]*auth[[:blank:]].*[[:blank:]]pam_unix\.so([[:blank:]]|$)" "$password_stack" ||
+      grep -Eq "^[[:blank:]]*auth[[:blank:]].*[[:blank:]]pam_fprintd\.so([[:blank:]]|$)" "$password_stack"; then
+      echo "Unexpected greetd or password-auth PAM configuration; no changes made." >&2
+      exit 1
+    fi
+
+    temp=$(mktemp /etc/pam.d/.greetd.XXXXXXXX)
+    trap "rm -f -- \"\$temp\"" EXIT
+    sed -E "s/$system_auth/\1password-auth\2/" "$vendor" > "$temp"
+    chmod 0644 "$temp"
+    if [[ -L "$override" || -e "$override" ]]; then
+      if [[ ! -L "$override" && -f "$override" ]] && cmp -s "$override" "$temp"; then
+        echo "Greeter password authentication is already configured."
+        exit 0
+      fi
+      echo "Existing $override differs; review it before changing greeter authentication." >&2
+      exit 1
+    fi
+    ln -T -- "$temp" "$override"
+    echo "Greeter password authentication will take effect on the next login."
+  '
 {{- end }}
+{{- end }}
+{{- end }}
+{{- if and
+  (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "systemd-cryptenroll"))
+  (includeTemplate "host-has-command" (dict "chezmoi" .chezmoi "command" "rpm-ostree")) }}
+
+# show the first-key, backup-key and recovery steps
+yubikey-docs-luks:
+  #!/usr/bin/env bash
+  cat <<'EOF'
+    Fedora Atomic: unlock the system disk with either YubiKey or your LUKS passphrase.
+    Connect only the key you are setting up. Keep your passphrase and its slot.
+
+    1. run: just yubikey-check-luks
+       - Confirm the disk, the fido2 boot module and a compatible key with
+         CLIENTPIN and UP (touch).
+       - Check the existing slots. On the host, run ykman fido info and set a PIN
+         with ykman fido access change-pin only if none is set.
+    2. Before enrollment, test the passphrase and back up the header on the host:
+         - Replace DEVICE with the disk shown above 
+           and use a secure off-device path.
+
+         sudo cryptsetup open --test-passphrase --disable-external-tokens DEVICE
+         sudo cryptsetup luksHeaderBackup DEVICE --header-backup-file /secure/path/header.bak
+
+    3. run: just yubikey-enroll-luks
+
+       Follow the disk passphrase, FIDO2 PIN and touch prompts. This adds a slot.
+
+    4. run: just yubikey-enable-luks
+
+      - Only needs to be run once per host system
+      - This verifies the key and stages the boot option once.
+      - Reboot with the key connected, then boot without it and test passphrase
+        recovery.
+      - The 10s timeout covers device detection only.
+      - If needed, boot the previous deployment.
+
+    5. (optional) Second key: 
+      - repeat steps 1-3 with the second key alone and a new backup path.
+        - Run: just yubikey-verify-luks
+        - Test boot with that key. No need to enable again.
+  EOF
+
+# inspect the system disk, FIDO2 keys, boot support and enrolled slots
+yubikey-check-luks: (_yubikey-luks 'check')
+
+# add the connected key to the system disk with PIN and touch
+yubikey-enroll-luks: (_yubikey-luks 'enroll')
+
+# test the connected key without opening another disk mapping
+yubikey-verify-luks: (_yubikey-luks 'verify')
+
+# verify the key and stage FIDO2 disk unlock for the next boot
+yubikey-enable-luks: yubikey-verify-luks (_yubikey-luks 'enable')
+
+_yubikey-luks $action:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  host() { ${DISTROBOX_ENTER_PATH:+distrobox-host-exec} "$@"; }
+  fail() { echo "$1" >&2; exit 1; }
+
+  root=$(host findmnt -nro SOURCE --nofsroot /sysroot)
+  device=$(host lsblk -snrpo PATH,FSTYPE,FSVER "$root" | awk '$2 == "crypto_LUKS" && $3 == 2 {print $1}')
+  [[ -n "$device" && "$device" != *$'\n'* ]] || fail "Expected one LUKS2 device behind /sysroot."
+  echo "System disk: $device"
+
+  case "$action" in
+    check)
+      host systemd-cryptenroll --fido2-device=list
+      host sudo systemd-cryptenroll "$device"
+      host rpm-ostree kargs | tr ' ' '\n' | grep -E '^rd\.luks\.(uuid|options)='
+      host lsinitrd -m | grep -Fx fido2 || fail "Missing fido2 in the initramfs."
+      ;;
+    enroll)
+      read -rp "Add the connected key to $device after backing up the header? [y/N] " answer
+      [[ "$answer" == [yY] ]] || exit 1
+      host sudo systemd-cryptenroll --fido2-device=auto --fido2-with-client-pin=yes \
+        --fido2-with-user-presence=yes "$device"
+      ;;
+    verify)
+      host sudo cryptsetup open --test-passphrase --token-only --token-type systemd-fido2 "$device"
+      echo "FIDO2 unlock verified."
+      ;;
+    enable)
+      host lsinitrd -m | grep -Fx fido2 || fail "Missing fido2 in the initramfs."
+      uuid=$(host sudo cryptsetup luksUUID "$device")
+      args=" $(host rpm-ostree kargs) "
+      [[ "$args" == *" rd.luks.uuid=luks-$uuid "* || "$args" == *" rd.luks.uuid=$uuid "* ]] ||
+        fail "The default deployment does not select this LUKS device."
+      # rd.luks.options replaces the crypttab options. Only copy known boot flags.
+      options=$(host sudo awk -v id="$uuid" '$1 == "luks-" id || $2 == "UUID=" id {print $4}' /etc/crypttab)
+      case "$options" in
+        ''|none|-) options='' ;;
+        discard|x-initrd.attach|discard,x-initrd.attach|x-initrd.attach,discard) options+=',' ;;
+        *) fail "Review custom /etc/crypttab options before changing boot arguments." ;;
+      esac
+      arg="rd.luks.options=$uuid=${options}fido2-device=auto,token-timeout=10s"
+      if [[ "$args" == *" $arg "* ]]; then
+        echo "FIDO2 boot option already configured."
+        exit 0
+      fi
+      [[ "$args" != *" rd.luks.options="* && "$args" != *" luks.options="* ]] ||
+        fail "Review existing LUKS kernel options before adding FIDO2."
+      host sudo rpm-ostree kargs --append-if-missing="$arg"
+      echo "Reboot with the key connected to test disk unlock."
+      ;;
+  esac
 {{- end }}
 {{- if eq .host.os_variant "silverblue" }}
 
