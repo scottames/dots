@@ -30,6 +30,7 @@
         "place": "right"
       }
     },
+    {{- if eq .chezmoi.os "darwin" }}
     "cmd-q": "app.quit",
     "cmd-h": "app.hide",
     "cmd-alt-h": "app.hide_others",
@@ -78,6 +79,18 @@
     "cmd-7": "tab.select:7",
     "cmd-8": "tab.select:8",
     "cmd-9": "tab.select:9",
+    {{- else }}
+    "ctrl-?": "app.help",
+    "ctrl-shift-/": "app.help",
+    "ctrl-shift-?": "app.help",
+    "ctrl-shift-p": "app.palette",
+    "ctrl-=": "app.zoom_in",
+    "ctrl-+": "app.zoom_in",
+    "ctrl--": "app.zoom_out",
+    "ctrl-0": "app.zoom_reset",
+    "ctrl-shift-l": "layout.switch",
+    "f2": "tab.rename",
+    {{- end }}
     "ctrl-1": "space.select:1",
     "ctrl-2": "space.select:2",
     "ctrl-3": "space.select:3",
@@ -90,6 +103,7 @@
   },
   "terminal": {
     "ctrl-b": "mod.open:tmux-prefix",
+    {{- if eq .chezmoi.os "darwin" }}
     "cmd-f": "terminal.search",
     "cmd-c": "terminal.copy",
     "cmd-v": "terminal.paste",
@@ -100,6 +114,15 @@
     "cmd-left": "send:\u0001",
     "cmd-right": "send:\u0005",
     "cmd-backspace": "send:\u0015"
+    {{- else }}
+    "ctrl-shift-f": "terminal.search",
+    "ctrl-shift-c": "terminal.copy",
+    "ctrl-shift-v": "terminal.paste",
+    "ctrl-v": "terminal.paste_image",
+    "ctrl-backspace": "send:\u0017",
+    "ctrl-left": "send:\u001bb",
+    "ctrl-right": "send:\u001bf"
+    {{- end }}
   },
   "mod:tmux-prefix": {
     "ctrl-b": "tmux-prefix.send-prefix"

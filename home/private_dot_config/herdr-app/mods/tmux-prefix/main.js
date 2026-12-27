@@ -53,15 +53,11 @@ const BINDINGS = [
     ["j", "down"],
     ["k", "up"],
     ["l", "right"],
-  ].flatMap(([key, direction]) =>
-    [key, direction].map((key) => [
-      key,
-      `Focus ${direction}`,
-      "pane.go",
-      { direction },
-      true,
-    ]),
-  ),
+  ].flatMap(([key, direction]) => [
+    [key, `Focus ${direction}`, "pane.go", { direction }, true],
+    [direction, `Focus ${direction}`, "pane.go", { direction }, true],
+    [`shift+${key}`, `Swap pane ${direction}`, "pane.swap", { direction }],
+  ]),
   ...Array.from({ length: 9 }, (_, i) => [
     String(i + 1),
     `Tab ${i + 1}`,
@@ -86,8 +82,17 @@ const BINDINGS = [
 // key_char characters on macOS; modified shortcuts use the base key instead.
 function bindingKey(e) {
   const m = e.modifiers;
-  if (!m.control && !m.alt && !m.platform && e.key_char === "?") return "?";
   let key = e.key.toLowerCase();
+  if (
+    !m.control &&
+    !m.alt &&
+    !m.platform &&
+    (e.key_char === "?" ||
+      key === "?" ||
+      key === "question" ||
+      (m.shift && (key === "/" || key === "slash")))
+  )
+    return "?";
   key = { backslash: "\\", minus: "-", comma: "," }[key] ?? key;
   const digit = "!@#$%^&*(".indexOf(key);
   if (m.shift && digit >= 0 && key.length === 1) key = String(digit + 1);
