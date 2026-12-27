@@ -3834,6 +3834,38 @@ checksum = "sha256:b6f2774ac46a886adfc51882b1246fb2bc7ea54eda23de045877c09c65990
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-x64-baseline.zip"
 url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/900962348"
 
+[[tools."github:FrameworkComputer/framework-system"]]
+version = "0.6.7"
+backend = "github:FrameworkComputer/framework-system"
+specifiers = ["v0.6.7"]
+
+[tools."github:FrameworkComputer/framework-system".options]
+asset_pattern = "framework_tool"
+
+[tools."github:FrameworkComputer/framework-system"."platforms.linux-x64"]
+checksum = "sha256:a58872c6a2c54e79cd3e95bc4a05c8a752437620a79cd19829d138f44c1f482d"
+checksum_source = "mise-versions"
+url = "https://github.com/FrameworkComputer/framework-system/releases/download/v0.6.7/framework_tool"
+url_api = "https://api.github.com/repos/FrameworkComputer/framework-system/releases/assets/762447952"
+
+[tools."github:FrameworkComputer/framework-system"."platforms.linux-x64-baseline"]
+checksum = "sha256:a58872c6a2c54e79cd3e95bc4a05c8a752437620a79cd19829d138f44c1f482d"
+checksum_source = "mise-versions"
+url = "https://github.com/FrameworkComputer/framework-system/releases/download/v0.6.7/framework_tool"
+url_api = "https://api.github.com/repos/FrameworkComputer/framework-system/releases/assets/762447952"
+
+[tools."github:FrameworkComputer/framework-system"."platforms.linux-x64-musl"]
+checksum = "sha256:a58872c6a2c54e79cd3e95bc4a05c8a752437620a79cd19829d138f44c1f482d"
+checksum_source = "mise-versions"
+url = "https://github.com/FrameworkComputer/framework-system/releases/download/v0.6.7/framework_tool"
+url_api = "https://api.github.com/repos/FrameworkComputer/framework-system/releases/assets/762447952"
+
+[tools."github:FrameworkComputer/framework-system"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:a58872c6a2c54e79cd3e95bc4a05c8a752437620a79cd19829d138f44c1f482d"
+checksum_source = "mise-versions"
+url = "https://github.com/FrameworkComputer/framework-system/releases/download/v0.6.7/framework_tool"
+url_api = "https://api.github.com/repos/FrameworkComputer/framework-system/releases/assets/762447952"
+
 [[tools."github:ZenNotes/tui"]]
 version = "0.22.0"
 backend = "github:ZenNotes/tui"

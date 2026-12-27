@@ -112,6 +112,11 @@ amazon-ecr-credential-helper = "0.13.0"
 # better find
 #   https://github.com/sharkdp/fd
 "aqua:sharkdp/fd" = "10.5.2"
+# Framework laptop diagnostics
+#  https://github.com/FrameworkComputer/framework-system
+"github:FrameworkComputer/framework-system" = { version = "v0.6.7", asset_pattern = "framework_tool", bin = "framework_tool", os = [
+  "linux/x64",
+] }
 # terminal json viewer & processor
 #   https://github.com/antonmedv/fx
 "aqua:antonmedv/fx" = "40.0.2"
