@@ -1,11 +1,13 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
 # https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md
+gui:
+  commitGraphStyle: classic
 git:
   overrideGpg: true
   diffRenderers:
     - colorArg: always
-      command: delta {{ if ne .chezmoi.os "linux" }}--dark {{ end }}--paging=never
+      command: delta {{ if eq .chezmoi.os "linux" }}--{{ "{{colorScheme}}" }}{{ else }}--dark{{ end }} --paging=never
   autoFetch: false
 customCommands:
   - key:
