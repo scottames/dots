@@ -37,8 +37,8 @@ go = "1.27.5"
 node = "26.15.1"
 # Locked yamllint dependencies need wheels; do not inherit the host Python.
 python = "3.14"
-rust = "1.100.1"
-usage = "7.6.1"
+rust = "1.101.0"
+usage = "7.7.0"
 
 ## tools
 
@@ -56,7 +56,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:atuinsh/atuin" = "18.29.0"
 # Declarative CLI Version manager
 #  https://github.com/aquaproj/aqua
-"github:aquaproj/aqua" = "v2.66.6"
+"github:aquaproj/aqua" = "v2.66.7"
 # Obsidian TUI
 #  https://github.com/erikjuhani/basalt
 "github:erikjuhani/basalt" = "basalt/v0.12.5"
@@ -68,16 +68,16 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:twpayne/chezmoi" = "2.75.0"
 #  https://code.claude.com/docs
 #  https://github.com/anthropics/claude-code/
-"github:anthropics/claude-code" = "v2.1.353"
+"github:anthropics/claude-code" = "v2.1.358"
 # GitHub's official command line tool
 #   https://github.com/cli/cli
 "aqua:cli/cli" = "2.108.0"
 # OpenAI's Lightweight coding agent that runs in your terminal
 #  https://github.com/openai/codex
-"aqua:openai/codex" = "rust-v0.179.0"
+"aqua:openai/codex" = "rust-v0.180.0"
 # Context7 Platform - Up-to-date code documentation for LLMs and AI code editors
 #  https://github.com/upstash/context7
-"npm:ctx7" = "0.13.6"
+"npm:ctx7" = "0.13.9"
 # crane - a tool for managing container images
 #  https://github.com/google/go-containerregistry/blob/main/cmd/crane/doc/crane.md
 "aqua:google/go-containerregistry" = "0.22.1"
@@ -108,7 +108,7 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:fastfetch-cli/fastfetch" = "2.73.1"
 # Find that one coding agent session you want to get back to!
 #  https://github.com/angristan/fast-resume
-"github:angristan/fast-resume" = "v2.17.0"
+"github:angristan/fast-resume" = "v2.17.1"
 # better find
 #   https://github.com/sharkdp/fd
 "aqua:sharkdp/fd" = "10.5.2"
@@ -183,11 +183,11 @@ amazon-ecr-credential-helper = "0.13.0"
 # lightning-fast, keyboard-focused, yazi-inspired terminal user interface for
 # navigating and managing Kubernetes clusters
 #  https://github.com/janosmiko/lfk
-"github:janosmiko/lfk" = "v0.19.26"
+"github:janosmiko/lfk" = "v0.19.30"
 # linear without leaving the command line: list, start, and create PRs for
 # linear issues. agent friendly.
 #  https://github.com/schpet/linear-cli
-"github:schpet/linear-cli" = "v4.2.2"
+"github:schpet/linear-cli" = "v4.3.1"
 # Moor is a pager. It's designed to just do the right thing
 # without any configuration.
 #  https://github.com/walles/moor
@@ -208,7 +208,7 @@ amazon-ecr-credential-helper = "0.13.0"
 # Annotate and review coding agent plans and code diffs visually, 
 # share with your team, send feedback to agents with one click.
 #  https://github.com/backnotprop/plannotator
-"github:backnotprop/plannotator" = "v0.29.47"
+"github:backnotprop/plannotator" = "v0.29.53"
 # Document review runtime for the hook-free Herdr Annotate plugin
 #   https://github.com/plannotator/plannotator-tui
 "github:plannotator/plannotator-tui" = { version = "v0.9.9", bin = "plannotator-tui", os = [
@@ -233,13 +233,13 @@ amazon-ecr-credential-helper = "0.13.0"
 # The fastest stacked-branch workflow for Git.
 # Interactive TUI, smart PRs, safe undo.
 #   https://github.com/cesarferreira/stax
-"github:cesarferreira/stax" = "v0.125.0"
+"github:cesarferreira/stax" = "v0.126.0"
 # multi pod and container log tailing for kubernetes
 #   https://github.com/stern/stern
 "aqua:stern/stern" = "1.35.0"
 # a modern Linux distribution built for Kubernetes
 #  https://github.com/siderolabs/talos
-"aqua:siderolabs/talos" = "1.14.8"
+"aqua:siderolabs/talos" = "1.15.0"
 # trunk.io
 #   https://github.com/trunk-io/launcher
 "npm:@trunkio/launcher" = "1.3.4"
@@ -275,10 +275,10 @@ amazon-ecr-credential-helper = "0.13.0"
 "aqua:ajeetdsouza/zoxide" = "0.11.0"
 # terminal workspace with batteries included
 #   https://github.com/zellij-org/zellij
-"aqua:zellij-org/zellij" = "0.46.1"
+"aqua:zellij-org/zellij" = "0.46.2"
 # ZenNotes TUI
 #   https://github.com/ZenNotes/tui
-"github:ZenNotes/tui" = "v0.22.0"
+"github:ZenNotes/tui" = "v0.24.0"
 
 # linters & language servers
 # dotfiles baseline; language-specific tools belong in projects
@@ -296,13 +296,13 @@ amazon-ecr-credential-helper = "0.13.0"
 # The open source coding agent
 #  https://github.com/anomalyco/opencode
 #  https://opencode.ai/v2/docs/cli
-"aqua:anomalyco/opencode" = "2.6.6"
+"aqua:anomalyco/opencode" = "2.6.7"
 
 # Factory AI's autonomous software development agent
 #  https://docs.factory.ai/droid-cli/cli-reference
 # renovate: datasource=npm depName=droid
 [tools."http:droid"]
-version = "1.38.0"
+version = "1.42.0"
 bin = "droid"
 
 [tools."http:droid".platforms]
