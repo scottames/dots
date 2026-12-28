@@ -31,8 +31,15 @@ unlink_if_legacy "${HOME}/.local/share/vicinae/themes/current.toml" "${current}/
 unlink_if_legacy "${HOME}/.pi/agent/themes/current.json" "${current}/pi.json"
 unlink_if_legacy "${HOME}/.config/k9s/skins/current.yaml" "${current}/k9s.yaml"
 
+[[ ! -L ${HOME}/.config && ! -L ${themes} && -L ${current} ]] || exit 0
+target="$(readlink "${current}")"
+case "${target}" in
+"${themes}/aura" | "${themes}/catppuccin-mocha") ;;
+*) exit 0 ;;
+esac
+
 # Hyprlock still includes themes/current/hyprlock.conf on upgrades where the
-# old idle daemon is running. Retry this idempotent cleanup on every deployment.
+# old idle daemon is running. Retry while the legacy pointer remains.
 retire_lock=true
 if [[ $(uname -s) == Linux ]]; then
 	if [[ -n ${DISTROBOX_ENTER_PATH:-} ]]; then
@@ -46,8 +53,7 @@ if [[ $(uname -s) == Linux ]]; then
 	esac
 fi
 if [[ ${retire_lock} == true ]]; then
-	unlink_if_legacy "${current}" "${themes}/aura"
-	unlink_if_legacy "${current}" "${themes}/catppuccin-mocha"
+	unlink_if_legacy "${current}" "${target}"
 fi
 
 # vi: ft=bash

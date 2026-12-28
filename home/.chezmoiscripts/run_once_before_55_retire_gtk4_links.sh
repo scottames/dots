@@ -2,7 +2,7 @@
 
 set -eufo pipefail
 
-# Detach set-gtk-4.0-theme.sh links before Noctalia can write through them.
+# Detach legacy set-gtk-4.0-theme.sh links before Noctalia can write through them.
 gtk="${HOME}/.config/gtk-4.0"
 [[ -d ${gtk} && ! -L ${HOME}/.config && ! -L ${gtk} ]] || exit 0
 

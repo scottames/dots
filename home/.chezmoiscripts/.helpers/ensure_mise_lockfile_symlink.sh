@@ -12,8 +12,8 @@
 set -eufo pipefail
 
 if [[ $# -ne 1 ]]; then
-  echo "Usage: $0 <dots_dir>" >&2
-  exit 1
+	echo "Usage: $0 <dots_dir>" >&2
+	exit 1
 fi
 
 DOTS_DIR="$1"
@@ -38,59 +38,57 @@ print_err() { printf "${red}🔗💥 %s${clear}\n\n" "${@}"; }
 
 # Create/restore the symlink
 _ensure_symlink() {
-  mkdir -p "$(dirname "${MISE_LOCK_FILE}")"
-  ln -sf "${MISE_LOCK_TARGET}" "${MISE_LOCK_FILE}"
-  print_success "  linked:"
-  print_success "   ${MISE_LOCK_FILE} -> ${MISE_LOCK_TARGET}"
+	mkdir -p "$(dirname "${MISE_LOCK_FILE}")"
+	ln -sf "${MISE_LOCK_TARGET}" "${MISE_LOCK_FILE}"
+	print_success "  linked:"
+	print_success "   ${MISE_LOCK_FILE} -> ${MISE_LOCK_TARGET}"
 }
-
-printf "\n"
 
 # Ensure target directory exists
 if [[ ! -d ${MISE_LOCK_TARGET_DIR} ]]; then
-  print_err "mise lock target directory does not exist: ${MISE_LOCK_TARGET_DIR}" >&2
-  exit 1
+	print_err "mise lock target directory does not exist: ${MISE_LOCK_TARGET_DIR}" >&2
+	exit 1
 fi
 
 # Check if the mise.lock exists and is NOT a symlink (i.e., mise replaced it)
 if [[ -f ${MISE_LOCK_FILE} && ! -L ${MISE_LOCK_FILE} ]]; then
-  print_info "mise lockfile symlink was replaced with a regular file"
-  print_info "  syncing content back to repo and restoring symlink..."
+	print_info "mise lockfile symlink was replaced with a regular file"
+	print_info "  syncing content back to repo and restoring symlink..."
 
-  # Sync content back to the repo (preserving mise's changes)
-  if [[ -f ${MISE_LOCK_TARGET} ]]; then
-    # Check if content differs
-    if ! cmp -s "${MISE_LOCK_FILE}" "${MISE_LOCK_TARGET}"; then
-      print_info "    content differs, updating repo copy..."
-      cp "${MISE_LOCK_FILE}" "${MISE_LOCK_TARGET}"
-    else
-      print_info "    content unchanged, skipping copy"
-    fi
-  else
-    print_info "    creating new lockfile in repo..."
-    cp "${MISE_LOCK_FILE}" "${MISE_LOCK_TARGET}"
-  fi
+	# Sync content back to the repo (preserving mise's changes)
+	if [[ -f ${MISE_LOCK_TARGET} ]]; then
+		# Check if content differs
+		if ! cmp -s "${MISE_LOCK_FILE}" "${MISE_LOCK_TARGET}"; then
+			print_info "    content differs, updating repo copy..."
+			cp "${MISE_LOCK_FILE}" "${MISE_LOCK_TARGET}"
+		else
+			print_info "    content unchanged, skipping copy"
+		fi
+	else
+		print_info "    creating new lockfile in repo..."
+		cp "${MISE_LOCK_FILE}" "${MISE_LOCK_TARGET}"
+	fi
 
-  # Remove the regular file and restore symlink
-  _ensure_symlink
+	# Remove the regular file and restore symlink
+	_ensure_symlink
 
 elif [[ -L ${MISE_LOCK_FILE} ]]; then
-  # Symlink exists, verify it points to the right place
-  current_target="$(readlink "${MISE_LOCK_FILE}")"
-  if [[ ${current_target} != "${MISE_LOCK_TARGET}" ]]; then
-    print_info "mise lockfile symlink points to wrong target: ${current_target}" >&2
-    print_info "  expected: ${MISE_LOCK_TARGET}" >&2
-    print_info "  fixing..."
-    _ensure_symlink
-  fi
-  # Symlink is correct, nothing to do
+	# Symlink exists, verify it points to the right place
+	current_target="$(readlink "${MISE_LOCK_FILE}")"
+	if [[ ${current_target} != "${MISE_LOCK_TARGET}" ]]; then
+		print_info "mise lockfile symlink points to wrong target: ${current_target}" >&2
+		print_info "  expected: ${MISE_LOCK_TARGET}" >&2
+		print_info "  fixing..."
+		_ensure_symlink
+	fi
+	# Symlink is correct, nothing to do
 
 elif [[ ! -e ${MISE_LOCK_FILE} ]]; then
-  # No file exists, create the symlink if target exists
-  if [[ -f ${MISE_LOCK_TARGET} ]]; then
-    print_info "creating mise lockfile symlink..."
-    _ensure_symlink
-  fi
+	# No file exists, create the symlink if target exists
+	if [[ -f ${MISE_LOCK_TARGET} ]]; then
+		print_info "creating mise lockfile symlink..."
+		_ensure_symlink
+	fi
 fi
 
 # vi: ft=bash
