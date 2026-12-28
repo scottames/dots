@@ -1,4 +1,5 @@
 [keybinds]
+"Mod+slash" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 "Mod+Shift+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+E" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
@@ -7,6 +8,22 @@
 "Mod+Shift+Q" = { action = "session-quit", repeat = false }
 "Mod+Shift+E" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg session lock-and-suspend", repeat = false }
+
+# Super+B opens the cheatsheet; W replaces the prefix layer with wallpaper controls.
+"Mod+B" = { action = "cheatsheet-open", submap = "prefix", repeat = false }
+"submap[prefix],W" = { action = "submap reset", submap = "(w) wallpaper", repeat = false }
+"submap[prefix],T" = { action = "submap reset", submap = "theme", repeat = false }
+"submap[prefix],Escape" = "submap reset"
+"submap[(w) wallpaper],N" = { action = "spawn noctalia msg wallpaper-next", submap = "reset", repeat = false }
+"submap[(w) wallpaper],R" = { action = "spawn noctalia msg wallpaper-random", submap = "reset", repeat = false }
+"submap[(w) wallpaper],P" = { action = "spawn noctalia msg wallpaper-previous", submap = "reset", repeat = false }
+"submap[(w) wallpaper],C" = { action = "spawn noctalia msg panel-open wallpaper", submap = "reset", repeat = false }
+"submap[(w) wallpaper],Escape" = "submap reset"
+
+"submap[theme],D" = { action = "spawn noctalia msg theme-mode-set dark", submap = "reset", repeat = false }
+"submap[theme],L" = { action = "spawn noctalia msg theme-mode-set light", submap = "reset", repeat = false }
+"submap[theme],A" = { action = "spawn noctalia msg theme-mode-set auto", submap = "reset", repeat = false }
+"submap[theme],Escape" = "submap reset"
 
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 "Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
