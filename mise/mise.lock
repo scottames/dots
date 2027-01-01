@@ -4733,6 +4733,51 @@ url = "https://dl.google.com/go/go1.27.5.windows-amd64.zip"
 checksum = "sha256:d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847"
 url = "https://dl.google.com/go/go1.27.5.windows-amd64.zip"
 
+[[tools."http:droid"]]
+version = "1.42.0"
+backend = "http:droid"
+specifiers = ["1.42.0"]
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
+
+[tools."http:droid"."platforms.linux-arm64"]
+checksum = "sha256:4be4ac5b6e216cdaf2db2aa487074ec2f632cb08aac214df6eb60b89034d2f10"
+url = "https://downloads.factory.ai/factory-cli/releases/1.42.0/linux/arm64/droid"
+
+[tools."http:droid"."platforms.linux-arm64-musl"]
+checksum = "sha256:4be4ac5b6e216cdaf2db2aa487074ec2f632cb08aac214df6eb60b89034d2f10"
+url = "https://downloads.factory.ai/factory-cli/releases/1.42.0/linux/arm64/droid"
+
+[tools."http:droid"."platforms.linux-x64"]
+checksum = "sha256:6e8bb71e50d5ebc6e0ee1899652b6d2e640ca8ce40bb775a1027fdbecfc67109"
+url = "https://downloads.factory.ai/factory-cli/releases/1.42.0/linux/x64/droid"
+
+[tools."http:droid"."platforms.linux-x64-baseline"]
+checksum = "sha256:6e8bb71e50d5ebc6e0ee1899652b6d2e640ca8ce40bb775a1027fdbecfc67109"
+url = "https://downloads.factory.ai/factory-cli/releases/1.42.0/linux/x64/droid"
+
+[tools."http:droid"."platforms.linux-x64-musl"]
+checksum = "sha256:6e8bb71e50d5ebc6e0ee1899652b6d2e640ca8ce40bb775a1027fdbecfc67109"
+url = "https://downloads.factory.ai/factory-cli/releases/1.42.0/linux/x64/droid"
+
+[tools."http:droid"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:6e8bb71e50d5ebc6e0ee1899652b6d2e640ca8ce40bb775a1027fdbecfc67109"
+url = "https://downloads.factory.ai/factory-cli/releases/1.42.0/linux/x64/droid"
+
+[tools."http:droid"."platforms.macos-arm64"]
+checksum = "sha256:416abe2074d17205508d9cddca006737baec49d71d50219dd75e82a2a114c755"
+url = "https://downloads.factory.ai/factory-cli/releases/1.42.0/darwin/arm64/droid"
+
+[tools."http:droid"."platforms.macos-x64"]
+checksum = "sha256:342944450ef1a92684c1ee48cfe2c78b17a05c21c16514c0218f3a8b01c31728"
+url = "https://downloads.factory.ai/factory-cli/releases/1.42.0/darwin/x64/droid"
+
+[tools."http:droid"."platforms.macos-x64-baseline"]
+checksum = "sha256:342944450ef1a92684c1ee48cfe2c78b17a05c21c16514c0218f3a8b01c31728"
+url = "https://downloads.factory.ai/factory-cli/releases/1.42.0/darwin/x64/droid"
+
 [[tools.node]]
 version = "26.15.1"
 backend = "core:node"
