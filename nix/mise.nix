@@ -5,11 +5,11 @@
 # pr_mise_lock.yaml; CI runs it, and passing a version bumps both locally.
 stdenvNoCC.mkDerivation rec {
   pname = "mise";
-  version = "2026.12.15";
+  version = "2026.12.20";
 
   src = fetchurl {
     url = "https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-arm64.tar.gz";
-    sha256 = "faabf95980a7394b976e059c09f95d33cc25ea2f7f896950e3d80103bc8520e4";
+    sha256 = "5acb1f105fadf7ac29fd6f7fa221db5fd36c0e4e891d09f90b73442ecf37006b";
   };
 
   nativeBuildInputs = [ installShellFiles ];
