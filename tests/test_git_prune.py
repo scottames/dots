@@ -200,11 +200,21 @@ class GitPruneTests(GitFixture):
 
     def test_invalid_metadata_blocks_apply(self):
         self.stax_init()
-        self.worktree("child")
+        child = self.worktree("child")
         self.metadata("child", "missing", revision=self.git("rev-parse", "main"))
         before = self.git("show-ref", "--heads")
+        preview = self.prune()
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertIn("Keeping\n  - main: primary checkout", preview.stdout)
+        self.assertIn("stax fix", preview.stderr)
+        self.assertIn("stax fix", preview.stdout)
+        self.assertTrue(child.exists())
+        self.assertEqual(self.git("show-ref", "--heads"), before)
         result = self.prune("--apply")
         self.assertNotEqual(result.returncode, 0)
+        self.assertIn("stack validation failed", result.stderr)
+        self.assertIn("stax fix", result.stderr)
+        self.assertTrue(child.exists())
         self.assertEqual(self.git("show-ref", "--heads"), before)
 
     def test_stale_bookkeeping_age_and_staged_recovery(self):

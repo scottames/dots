@@ -39,12 +39,16 @@ run of the old Python copier.
 ## Cleanup
 
 `git_prune` previews; `git_prune --apply` requires a clean primary checkout on
-trunk, validates metadata, and pulls with `--ff-only`.
+trunk, validates metadata, and pulls with `--ff-only`. When `stax validate`
+fails, preview still runs with a warning while `--apply` stops and points to
+`stax fix`.
 
-Only clean, unlocked, inactive checkouts older than two days whose HEAD is an
-ancestor of trunk are removed through Stax. Primary/current, detached, interrupted,
-recently used, uncertain and parent checkouts are kept. Squash merges without
-ancestry confirmation need manual review. Branches and metadata are retained.
+Only clean, unlocked, inactive checkouts older than two days that are integrated
+into trunk (by commit ancestry or an exact local squash patch-id match via
+`git cherry` in a temporary object directory) are removed through Stax.
+Primary/current, detached, interrupted, recently used, uncertain and parent
+checkouts are kept. Conflict-resolved squash merges or branches with extra local
+commits still need manual review. Branches and metadata are retained.
 
 Activity checks use current-user process directories and, inside Herdr, its
 spaces/terminals. Probe failures keep the checkout. Checks cannot see other users

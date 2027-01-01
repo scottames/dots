@@ -6,8 +6,8 @@ function git_prune --description "Preview eligible checkout cleanup; --apply to 
     if set -q _flag_help
         printf '%s\n' \
             'Usage: git_prune [--apply]' \
-            'Remove clean, inactive, ancestry-merged checkouts older than two days.' \
-            'Branches/metadata are retained; parents, uncertain activity and squash merges are skipped.' \
+            'Remove clean, inactive, merged checkouts older than two days (ancestry or squash).' \
+            'Branches/metadata are retained; parents and uncertain activity are skipped.' \
             '--apply requires the clean primary checkout on trunk and pulls --ff-only.' \
             'Stale bookkeeping is also pruned, with a minimum age of two days.' \
             'Review individual removals with stax worktree rm; keep branches with children.'
@@ -29,10 +29,19 @@ function git_prune --description "Preview eligible checkout cleanup; --apply to 
             return 1
         end
     end
+    set -l stax_invalid 0
     # Validate before any mutation; never repair metadata implicitly.
     if command git show-ref --verify --quiet refs/stax/trunk
         command stax validate
-        or return $status
+        set -l validation_status $status
+        if test $validation_status -ne 0
+            if set -q _flag_apply
+                printf 'git_prune: stack validation failed; run `stax fix` before `git_prune --apply`.\n' >&2
+                return $validation_status
+            end
+            set stax_invalid 1
+            printf 'git_prune: warning: stack validation failed; previewing anyway. Run `stax fix` before `git_prune --apply`.\n' >&2
+        end
     end
     if set -q _flag_apply
         command git pull --ff-only
@@ -87,6 +96,9 @@ function git_prune --description "Preview eligible checkout cleanup; --apply to 
         if test (count $bookkeeping) -gt 0
             printf '\nWould prune stale bookkeeping\n'
             printf '  - %s\n' $bookkeeping
+        end
+        if test $stax_invalid -ne 0
+            printf '\nStack validation failed above. Run `stax fix` before `git_prune --apply`.\n'
         end
         printf '\nNo changes were made. Run git_prune --apply from %s on %s to apply cleanup.\n' "$primary" "$trunk"
         printf 'Branches and stack metadata will be retained.\n'

@@ -138,17 +138,64 @@ class LiveCleanupTests(GitFixture):
             self.assertIn(expected, self.reason(branch))
         self.assertTrue(fresh.exists())
 
-    def test_squash_merge_and_recent_git_use_retained(self):
+    def test_squash_merge_removed_and_extra_commits_or_recent_git_use_retained(self):
         squash = self.old("squashed")
         self.commit(squash, "feature")
         self.git("merge", "--squash", "squashed")
         self.git("commit", "-m", "squash")
         self.age(squash)
-        self.assertIn("squash", self.reason("squashed"))
+        objects_dir = (
+            Path(self.git("rev-parse", "--path-format=absolute", "--git-common-dir"))
+            / "objects"
+        )
+        before_objects = {
+            p.relative_to(objects_dir) for p in objects_dir.rglob("*") if p.is_file()
+        }
+        before_refs = self.git("show-ref")
+        with patch.object(prune, "herdr_paths", return_value=[]), patch.object(
+            prune, "process_paths", return_value=[]
+        ):
+            preview = self.execute(apply=False)
+            self.assertIn("Would remove\n  - squashed:", preview)
+            after_objects = {
+                p.relative_to(objects_dir)
+                for p in objects_dir.rglob("*")
+                if p.is_file()
+            }
+            self.assertEqual(after_objects, before_objects)
+            report = self.execute(apply=True)
+        self.assertFalse(squash.exists(), report)
+        self.assertEqual(self.git("show-ref"), before_refs)
+
+        extra = self.old("squashed-extra")
+        self.commit(extra, "extra-one")
+        self.git("merge", "--squash", "squashed-extra")
+        self.git("commit", "-m", "squash extra-one")
+        self.commit(extra, "extra-two")
+        self.age(extra)
+        self.assertIn("not integrated into trunk", self.reason("squashed-extra"))
+
         recent = self.old("recent")
         admin = Path(self.git("rev-parse", "--absolute-git-dir", cwd=recent))
         os.utime(admin / "logs/HEAD", None)
         self.assertIn("recently used", self.reason("recent"))
+
+    def test_preview_caches_parents_and_activity_probes(self):
+        self.old("first")
+        self.old("second")
+        with patch.object(
+            prune, "parents", wraps=prune.parents
+        ) as parents_mock, patch.object(
+            prune, "herdr_paths", return_value=[]
+        ) as herdr_mock, patch.object(
+            prune, "process_paths", return_value=[]
+        ) as process_mock:
+            report = self.execute(apply=False)
+        self.assertIn("  - first:", report)
+        self.assertIn("  - second:", report)
+        self.assertEqual(parents_mock.call_count, 1)
+        self.assertEqual(herdr_mock.call_count, 1)
+        self.assertEqual(process_mock.call_count, 1)
 
     def test_active_and_unknown_activity_retained(self):
         path = self.old("active")
