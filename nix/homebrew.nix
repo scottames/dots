@@ -65,6 +65,7 @@
       "herdr-app"
       "iterm2"
       "karabiner-elements"
+      "navigator"
       "notion"
       "obsidian"
       "omniwm"
