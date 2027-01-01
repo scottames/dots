@@ -262,3 +262,16 @@ amazon-ecr-credential-helper = "0.13.0"
 "npm:markdownlint-cli" = "0.50.1"
 "npm:prettier" = "3.10.3"
 "pipx:yamllint" = "1.38.0"
+
+# Factory AI's autonomous software development agent
+#  https://docs.factory.ai/droid-cli/cli-reference
+# renovate: datasource=npm depName=droid
+[tools."http:droid"]
+version = "1.42.0"
+bin = "droid"
+
+[tools."http:droid".platforms]
+linux-arm64 = { url = "https://downloads.factory.ai/factory-cli/releases/{{ version }}/linux/arm64/droid", checksum_url = "https://downloads.factory.ai/factory-cli/releases/{{ version }}/linux/arm64/droid.sha256" }
+linux-x64 = { url = "https://downloads.factory.ai/factory-cli/releases/{{ version }}/linux/x64/droid", checksum_url = "https://downloads.factory.ai/factory-cli/releases/{{ version }}/linux/x64/droid.sha256" }
+macos-arm64 = { url = "https://downloads.factory.ai/factory-cli/releases/{{ version }}/darwin/arm64/droid", checksum_url = "https://downloads.factory.ai/factory-cli/releases/{{ version }}/darwin/arm64/droid.sha256" }
+macos-x64 = { url = "https://downloads.factory.ai/factory-cli/releases/{{ version }}/darwin/x64/droid", checksum_url = "https://downloads.factory.ai/factory-cli/releases/{{ version }}/darwin/x64/droid.sha256" }
