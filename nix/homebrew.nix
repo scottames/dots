@@ -56,7 +56,6 @@
 
     casks = [
       "1password-cli"
-      "akiflow"
       "firefox"
       "ghostty"
       "gcloud-cli"
@@ -69,9 +68,7 @@
       "notion"
       "obsidian"
       "omniwm"
-      "raycast"
       "tailscale-app"
-      "vlc"
       "zen" # zen browser
       "zennotes/tap/zennotes" # zennotes
       "zoom"
