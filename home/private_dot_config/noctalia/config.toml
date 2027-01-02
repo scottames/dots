@@ -5,6 +5,69 @@ polkit_agent = true
 enabled = true
 lock_before_suspend = true
 
+[plugins]
+enabled = ["rylos/tailnet"]
+auto_update = "official"
+
+[[plugins.source]]
+name = "official"
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+enabled = true
+
+# Chezmoi pins community plugins locally. Disable startup installs from Git.
+[[plugins.source]]
+name = "community"
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+enabled = false
+
+[bar.default]
+start = ["launcher", "wallpaper", "workspaces"]
+center = ["clock", "notifications"]
+end = [
+  "media",
+  "tray",
+  "clipboard",
+  "network",
+  "tailnet",
+  "bluetooth",
+  "volume",
+  "brightness",
+  "battery",
+  "control-center",
+  "session",
+]
+
+[widget.battery]
+display_mode = "graphic"
+
+[widget.clipboard]
+enabled = false
+
+[widget.control-center]
+enabled = false
+
+[widget.launcher]
+enabled = false
+
+[widget.notifications]
+hide_when_no_unread = true
+
+[widget.tailnet]
+type = "rylos/tailnet:bar"
+show_count = false
+show_ip = false
+hide_not_installed = true
+
+[widget.wallpaper]
+enabled = false
+
+[widget.workspaces]
+active_pill_size = 2.1
+pill_scale = 0.7
+show_labels = false
+
 [theme]
 # Settings and wallpaper favorites can override these defaults.
 source = "wallpaper"
