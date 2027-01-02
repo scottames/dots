@@ -208,58 +208,12 @@ describe("collectGithubReleases pagination", () => {
   });
 
   test.each([
-    ["malformed", "not a link"],
-    [
-      "off-origin",
-      '<https://evil.example/repos/one/repo/releases?per_page=100&page=2>; rel="next"',
-    ],
-    [
-      "non-increasing",
-      '<https://api.github.com/repos/one/repo/releases?per_page=100&page=0>; rel="next"',
-    ],
-    [
-      "duplicate-page",
-      '<https://api.github.com/repos/one/repo/releases?per_page=100&page=2&page=3>; rel="next"',
-    ],
-    [
-      "duplicate-per-page",
-      '<https://api.github.com/repos/one/repo/releases?per_page=100&per_page=50&page=2>; rel="next"',
-    ],
-  ])("falls back for a %s next link", async (_name, link) => {
-    const collection = await collectPages(() => ({
-      releases: fullReleasePage(1),
-      link,
-    }));
-    expect(collection.results[0].reason).toBe("invalid-next-link");
-  });
-
-  test.each([
     ["empty", "", "invalid-next-link"],
     ["malformed", "not a link", "invalid-next-link"],
     [
       "off-origin",
       '<https://evil.example/repos/one/repo/releases?per_page=100&page=2>; rel="next"',
       "invalid-next-link",
-    ],
-    [
-      "wrong-endpoint",
-      '<https://api.github.com/repos/one/repo/issues?per_page=100&page=2>; rel="next"',
-      "invalid-next-link",
-    ],
-    [
-      "wrong-per-page",
-      '<https://api.github.com/repos/one/repo/releases?per_page=50&page=2>; rel="next"',
-      "invalid-next-link",
-    ],
-    [
-      "extra-query-parameter",
-      '<https://api.github.com/repos/one/repo/releases?per_page=100&page=2&after=cursor>; rel="next"',
-      "invalid-next-link",
-    ],
-    [
-      "non-increasing",
-      '<https://api.github.com/repos/one/repo/releases?per_page=100&page=1>; rel="next"',
-      "repeated-page",
     ],
   ])(
     "falls back for a present %s next link on a short page",

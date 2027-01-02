@@ -81,13 +81,11 @@ nix run .#install
 
 ## 🧪 Testing
 
-Runs linter checks, go tests, and chezmoi init inside a docker container
+Run `chezmoi init --apply` in a disposable container with Dagger:
 
 ```shell
 dagger call -m . init
 ```
-
-- Requires: dagger
 
 ## 📜 Terms
 

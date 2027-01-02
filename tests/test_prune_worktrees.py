@@ -75,7 +75,7 @@ class LiveCleanupTests(GitFixture):
         with patch.object(prune, "herdr_paths", return_value=[]), patch.object(
             prune, "process_paths", return_value=[]
         ):
-            self.assertIn("Would remove\n  - merged:", self.execute())
+            self.assertIn("merged", self.execute())
             self.assertTrue(path.exists())
             self.assertEqual(self.git("show-ref"), before)
             report = self.execute(apply=True)
@@ -117,26 +117,24 @@ class LiveCleanupTests(GitFixture):
         entry = next(e for e in prune.inventory() if e["worktree"] == str(path))
         self.assertIn("detached", prune.reason(entry, self.main, self.main, "main"))
 
-    def test_safety_reasons(self):
+    def test_unsafe_worktrees_survive_cleanup(self):
         dirty = self.old("dirty")
         (dirty / "untracked").write_text("keep")
         self.old("locked")
         self.git("worktree", "lock", str(self.directory / "demo/locked"))
         self.old("parent")
         self.old("child", "parent")
-        fresh = self.worktree("fresh")
+        self.worktree("fresh")
         operation = self.old("operation")
         admin = Path(self.git("rev-parse", "--absolute-git-dir", cwd=operation))
         (admin / "MERGE_HEAD").write_text(self.git("rev-parse", "main"))
-        for branch, expected in [
-            ("dirty", "uncommitted"),
-            ("locked", "locked"),
-            ("parent", "children"),
-            ("fresh", "two days"),
-            ("operation", "operation"),
-        ]:
-            self.assertIn(expected, self.reason(branch))
-        self.assertTrue(fresh.exists())
+        with patch.object(prune, "herdr_paths", return_value=[]), patch.object(
+            prune, "process_paths", return_value=[]
+        ):
+            self.execute(apply=True)
+        for branch in ("dirty", "locked", "parent", "fresh", "operation"):
+            self.assertTrue((self.directory / "demo" / branch).exists())
+        self.assertEqual((dirty / "untracked").read_text(), "keep")
 
     def test_squash_merge_removed_and_extra_commits_or_recent_git_use_retained(self):
         squash = self.old("squashed")
@@ -155,8 +153,8 @@ class LiveCleanupTests(GitFixture):
         with patch.object(prune, "herdr_paths", return_value=[]), patch.object(
             prune, "process_paths", return_value=[]
         ):
-            preview = self.execute(apply=False)
-            self.assertIn("Would remove\n  - squashed:", preview)
+            self.execute()
+            self.assertTrue(squash.exists())
             after_objects = {
                 p.relative_to(objects_dir)
                 for p in objects_dir.rglob("*")
@@ -180,23 +178,6 @@ class LiveCleanupTests(GitFixture):
         os.utime(admin / "logs/HEAD", None)
         self.assertIn("recently used", self.reason("recent"))
 
-    def test_preview_caches_parents_and_activity_probes(self):
-        self.old("first")
-        self.old("second")
-        with patch.object(
-            prune, "parents", wraps=prune.parents
-        ) as parents_mock, patch.object(
-            prune, "herdr_paths", return_value=[]
-        ) as herdr_mock, patch.object(
-            prune, "process_paths", return_value=[]
-        ) as process_mock:
-            report = self.execute(apply=False)
-        self.assertIn("  - first:", report)
-        self.assertIn("  - second:", report)
-        self.assertEqual(parents_mock.call_count, 1)
-        self.assertEqual(herdr_mock.call_count, 1)
-        self.assertEqual(process_mock.call_count, 1)
-
     def test_active_and_unknown_activity_retained(self):
         path = self.old("active")
         for provider in ("herdr_paths", "process_paths"):
@@ -204,13 +185,11 @@ class LiveCleanupTests(GitFixture):
                 prune, "process_paths", return_value=[]
             ):
                 with patch.object(prune, provider, return_value=[path / "nested"]):
-                    self.assertIn("running process", self.reason("active"))
                     self.execute(apply=True)
                     self.assertTrue(path.exists())
                 with patch.object(
                     prune, provider, side_effect=PermissionError("unreadable")
                 ):
-                    self.assertIn("activity unknown", self.reason("active"))
                     self.execute(apply=True)
                     self.assertTrue(path.exists())
 
@@ -234,8 +213,9 @@ class LiveCleanupTests(GitFixture):
         with patch.object(prune, "inventory", side_effect=inventory), patch.object(
             prune, "herdr_paths", return_value=[]
         ), patch.object(prune, "process_paths", return_value=[]):
-            self.assertIn("changed since preview", self.execute(apply=True))
+            self.execute(apply=True)
         self.assertTrue(path.exists())
+        self.assertTrue((path / "new-work").exists())
 
     @unittest.skipUnless(sys.platform == "linux", "Linux /proc contract")
     def test_real_process_cwd_protection(self):

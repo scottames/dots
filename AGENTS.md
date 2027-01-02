@@ -91,6 +91,15 @@ passwordless-root container.
 - Login shells use Fish. OpenCode task commands use non-interactive Bash; other
   agents may use Zsh. Bash and Zsh both source `~/.shell_env`.
 
+## Tests and Documentation
+
+- Do not add tests or documentation by default. Prefer one-time verification.
+- Reserve tests for data-loss risks, security, and complex automation.
+  Never test personal preferences or configuration values.
+- Document only non-obvious setup, maintenance, and recovery.
+  Prefer brief inline comments.
+- Keep migration notes and change summaries in the PR description only.
+
 ## Build/Lint/Test Commands
 
 ### Linting (Primary)

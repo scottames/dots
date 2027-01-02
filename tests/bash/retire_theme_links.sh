@@ -33,6 +33,10 @@ ln -s "${tmpdir}/personal" "${HOME}/.config/helix"
 mkdir "${tmpdir}/personal/themes"
 ln -s "${current}/helix.toml" "${tmpdir}/personal/themes/current.toml"
 
+if [[ $(uname -s) == Linux ]]; then
+	TEST_HYPRIDLE_STATE=active bash "${repo_root}/home/.chezmoiscripts/run_after_65_retire_theme_links.sh"
+	[[ -L ${current} ]]
+fi
 bash "${repo_root}/home/.chezmoiscripts/run_after_65_retire_theme_links.sh"
 [[ ! -L ${hokum} && ! -L ${vicinae} ]]
 [[ -L ${tmpdir}/personal/themes/current.toml ]]
@@ -52,7 +56,7 @@ bash "${repo_root}/home/.chezmoiscripts/run_after_65_retire_theme_links.sh"
 
 gtk="${HOME}/.config/gtk-4.0"
 legacy="${HOME}/.themes/Catppuccin-Mocha-Standard-Mauve-Dark/gtk-4.0"
-cleanup="${repo_root}/home/.chezmoiscripts/run_before_55_retire_gtk4_links.sh"
+cleanup="${repo_root}/home/.chezmoiscripts/run_once_before_55_retire_gtk4_links.sh"
 mkdir -p "${gtk}" "${legacy}/assets"
 printf 'keep\n' >"${legacy}/gtk.css"
 for file in assets gtk.css gtk-dark.css; do

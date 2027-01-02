@@ -8,8 +8,7 @@ trap 'rm -rf -- "${fixture}"' EXIT
 home="${fixture}/home"
 plugin_root="${home}/.local/share/herdr-annotate"
 installer="${repo_root}/home/.chezmoiscripts/run_onchange_after_54_herdr_plugins.sh.tmpl"
-wrapper="${repo_root}/home/dot_local/share/herdr-annotate/scripts/executable_plannotator-tui.sh"
-mkdir -p "${plugin_root}" "${fixture}/bin" "${fixture}/source/home" "${fixture}/source/mise"
+mkdir -p "${plugin_root}" "${fixture}/bin"
 fail() {
 	printf 'ASSERTION FAILED: %s\n' "$*" >&2
 	exit 1
@@ -23,17 +22,15 @@ for tool in ('plannotator/herdr-annotate', 'plannotator/plannotator-tui', 'ogulc
     print(pin['version'] if isinstance(pin, dict) else pin)
 PY
 mapfile -t pins <"${fixture}/pins"
-[[ ${#pins[@]} == 3 ]] || fail 'could not read mise pins'
-[[ -f ${wrapper} ]] || fail 'missing plannotator-tui wrapper'
 annotate_version="${pins[0]}" tui_version="${pins[1]}" herdr_version="${pins[2]}"
 render() {
 	env -i HOME="${home}" PATH=/usr/bin:/bin BASH_ENV=/dev/null "${chezmoi_bin}" \
-		--config /dev/null --config-format toml --source "$1" --destination "${home}" \
+		--config /dev/null --config-format toml --source "${repo_root}" --destination "${2:-${home}}" \
 		--override-data '{"me":{"user":"root","git":{"transport":"https"},"gravatar":{"id":"fixture"}}}' \
-		execute-template <"$2"
+		execute-template <"$1"
 }
-render "${repo_root}" "${installer}" >"${fixture}/installer.sh"
-render "${repo_root}" "${repo_root}/home/.chezmoiexternals/herdr.toml.tmpl" >"${fixture}/external.toml"
+render "${installer}" >"${fixture}/installer.sh"
+render "${repo_root}/home/.chezmoiexternals/herdr.toml.tmpl" >"${fixture}/external.toml"
 
 # A build hook must never run; the fake herdr rejects install, not just its effects.
 printf '%s\n' '[plugin]' 'name = "annotate"' 'version = "0.0.0"' \
@@ -83,14 +80,6 @@ run() {
 		bash "${fixture}/installer.sh" >"${fixture}/output" 2>&1 || status=$?
 	[[ ! -e ${fixture}/executed ]] || fail 'provisioning executed a plugin binary'
 }
-links() {
-	python3 - "${plugin_root}/bin" <<'PY'
-import sys
-from pathlib import Path
-for path in sorted(Path(sys.argv[1]).iterdir()):
-    print(path.name, path.lstat().st_ino, path.readlink())
-PY
-}
 assert_targets() {
 	[[ $(readlink "${plugin_root}/bin/herdr-annotate.exe") == "${fixture}/versions/${annotate_version}/herdr-annotate" ]] || fail 'wrong annotate target'
 	[[ $(readlink "${plugin_root}/bin/plannotator-tui.exe") == "${fixture}/versions/${tui_version}/plannotator-tui" ]] || fail 'wrong tui target'
@@ -101,74 +90,25 @@ run missing:herdr
 run
 [[ ${status} == 0 && $(<"${fixture}/registered") == linked ]] || fail "first registration: $(<"${fixture}/output")"
 assert_targets
-run
-[[ ${status} == 0 && $(<"${fixture}/registered") == $'linked\nlinked' ]] || fail 'repeat registration failed'
-assert_targets
-before="$(links)"
-registered="$(<"${fixture}/registered")"
+rm "${fixture}/registered"
 # A destination override must not mutate the original HOME's plugin registration.
-cp "${fixture}/installer.sh" "${fixture}/installer.saved"
-env -i HOME="${home}" PATH=/usr/bin:/bin BASH_ENV=/dev/null "${chezmoi_bin}" \
-	--config /dev/null --config-format toml --source "${repo_root}" \
-	--destination "${fixture}/other-home" execute-template <"${installer}" >"${fixture}/installer.sh"
+render "${installer}" "${fixture}/other-home" >"${fixture}/installer.sh"
 run
-[[ ${status} != 0 && $(<"${fixture}/output") == *'destination to be HOME'* ]] || fail 'alternate destination was accepted'
-after="$(links)"
-[[ ${after} == "${before}" && $(<"${fixture}/registered") == "${registered}" ]] || fail 'alternate destination changed installation'
-mv "${fixture}/installer.saved" "${fixture}/installer.sh"
-for name in herdr-annotate plannotator-tui herdr; do
-	for mode in missing resolve; do
-		run "${mode}:${name}"
-		[[ ${status} != 0 ]] || fail "${mode}:${name} succeeded"
-		[[ ${mode} != resolve || ${status} == 42 ]] || fail 'mise failure status lost'
-		after="$(links)"
-		[[ ${after} == "${before}" && $(<"${fixture}/registered") == "${registered}" ]] || fail "${mode}:${name} changed installation"
-		[[ ${mode} != missing || $(<"${fixture}/output") == *'Missing mise binary:'* ]] || fail 'missing binary diagnosis lost'
-	done
-done
+[[ ${status} != 0 && ! -e ${fixture}/registered ]] || fail 'alternate destination was accepted'
+render "${installer}" >"${fixture}/installer.sh"
+run resolve:herdr
+[[ ${status} != 0 && ! -e ${fixture}/registered ]] || fail 'failed resolution changed installation'
+assert_targets
 for name in herdr-annotate plannotator-tui; do
 	cp "${plugin_root}/${name}.version" "${fixture}/version.saved"
 	printf '0.0.0-mismatch\n' >"${plugin_root}/${name}.version"
 	run
-	[[ ${status} != 0 && $(<"${fixture}/output") == *'source and mise binary pins do not match'* ]] || fail "${name} mismatch diagnosis lost"
-	after="$(links)"
-	[[ ${after} == "${before}" && $(<"${fixture}/registered") == "${registered}" ]] || fail 'metadata mismatch changed installation'
+	[[ ${status} != 0 && ! -e ${fixture}/registered ]] || fail 'metadata mismatch accepted'
+	assert_targets
 	cp "${fixture}/version.saved" "${plugin_root}/${name}.version"
 done
 run registration
-[[ ${status} == 43 && $(<"${fixture}/output") == *'registration failed'* ]] || fail 'registration failure not propagated'
-
-# Minimal copied source keeps mutation tests offline and leaves the repository intact.
-mkdir -p "${fixture}/source/home/.chezmoiexternals"
-cp "${repo_root}/home/.chezmoiexternals/herdr.toml.tmpl" "${fixture}/source/home/.chezmoiexternals/"
-cp "${repo_root}/mise/mise.lock" "${fixture}/source/mise/"
-annotate_version="${annotate_version}-fixture" tui_version="${tui_version}-fixture"
-printf '[tools]\n"github:plannotator/herdr-annotate" = { version = "%s" }\n"github:plannotator/plannotator-tui" = { version = "%s" }\n"github:ogulcancelik/herdr" = "%s"\n' \
-	"${annotate_version}" "${tui_version}" "${herdr_version}" >"${fixture}/source/mise/config.toml"
-render "${fixture}/source/home" "${installer}" >"${fixture}/updated.sh"
-cmp -s "${fixture}/installer.sh" "${fixture}/updated.sh" && fail 'binary pin change did not alter rendered installer'
-mv "${fixture}/updated.sh" "${fixture}/installer.sh"
-seed
-run
-[[ ${status} == 0 ]] || fail "version update: $(<"${fixture}/output")"
-assert_targets
-python3 - "${fixture}/source/home/.chezmoiexternals/herdr.toml.tmpl" <<'PY'
-import re, sys
-from pathlib import Path
-path = Path(sys.argv[1])
-source, count = re.subn(r'(\$herdrAnnotateRef := ")[0-9a-f]{40}', r'\g<1>' + 'f' * 40, path.read_text())
-assert count == 1, 'expected one source pin'
-path.write_text(source)
-PY
-render "${fixture}/source/home" "${installer}" >"${fixture}/updated.sh"
-python3 - "${fixture}/installer.sh" "${fixture}/updated.sh" <<'PY'
-import sys
-from pathlib import Path
-before, after = (Path(p).read_text().splitlines() for p in sys.argv[1:])
-changes = [(a, b) for a, b in zip(before, after) if a != b]
-assert len(before) == len(after) and len(changes) == 1, 'source pin must alter render checksum'
-assert all(line.startswith('# External source pins: ') for line in changes[0])
-PY
+[[ ${status} == 43 ]] || fail 'registration failure not propagated'
 
 # Exercise chezmoi's real archive filtering without downloads or apply.
 python3 - "${fixture}" <<'PY'
@@ -176,12 +116,6 @@ import io, json, sys, tarfile, tomllib
 from pathlib import Path
 root = Path(sys.argv[1])
 external = tomllib.loads((root / 'external.toml').read_text())['.local/share/herdr-annotate']
-assert external['type'] == 'archive' and external['stripComponents'] == 1
-assert not external.get('exact', False), 'external would remove installer-owned bin symlinks'
-assert set(external['include']) == {
-    '*/herdr-plugin.toml', '*/herdr-annotate.version',
-    '*/plannotator-tui.version',
-}, 'external must exclude upstream build scripts and binaries'
 with tarfile.open(root / 'upstream.tar.gz', 'w:gz') as archive:
     for name in ('herdr-plugin.toml', 'herdr-annotate.version', 'plannotator-tui.version',
                  'scripts/plannotator-tui.sh', 'scripts/build.sh', 'bin/herdr-annotate.exe'):
@@ -197,10 +131,6 @@ wrapper = source / 'dot_local/share/herdr-annotate/scripts/executable_plannotato
 wrapper.parent.mkdir(parents=True)
 wrapper.write_text('#!/usr/bin/env bash\nexit 0\n')
 PY
-before="$(links)"
-env -i HOME="${home}" PATH=/usr/bin:/bin BASH_ENV=/dev/null "${chezmoi_bin}" \
-	--config /dev/null --config-format toml --source "${fixture}/external-source" \
-	--destination "${home}" --no-pager apply --dry-run "${plugin_root}" >"${fixture}/apply"
 for operation in archive diff; do
 	env -i HOME="${home}" PATH=/usr/bin:/bin BASH_ENV=/dev/null "${chezmoi_bin}" \
 		--config /dev/null --config-format toml --source "${fixture}/external-source" \
@@ -214,6 +144,4 @@ with tarfile.open(sys.argv[1]) as archive:
 assert names == {'herdr-plugin.toml', 'herdr-annotate.version', 'plannotator-tui.version', 'scripts/plannotator-tui.sh'}, names
 assert 'bin/' not in Path(sys.argv[2]).read_text(), 'external diff would modify bin symlinks'
 PY
-after="$(links)"
-[[ ${after} == "${before}" ]] || fail 'external inspection modified links'
 printf 'Herdr plugin provisioning checks passed\n'

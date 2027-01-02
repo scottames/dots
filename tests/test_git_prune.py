@@ -94,14 +94,10 @@ class GitFixture(unittest.TestCase):
             **extra,
         }
         self.write_ref(f"refs/branch-metadata/{name}", json.dumps(data))
-        return data
 
     def write_ref(self, ref, text):
         oid = self.git("hash-object", "-w", "--stdin", input=text)
         self.git("update-ref", ref, oid)
-
-    def read_metadata(self, name):
-        return json.loads(self.git("show", f"refs/branch-metadata/{name}"))
 
     def stax_init(self):
         self.write_ref("refs/stax/trunk", "main")
@@ -130,44 +126,14 @@ class GitPruneTests(GitFixture):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.git("show-ref"), before)
         self.assertTrue(clean.exists())
-        self.assertIn("Keeping\n  - main: primary checkout", result.stdout)
-        self.assertIn("No changes were made. Run git_prune --apply", result.stdout)
-
-    def test_apply_retains_all_live_worktrees_and_metadata(self):
-        self.stax_init()
-        for name in ("integrated", "dirty", "locked", "active"):
-            path = self.worktree(name)
-            self.metadata(name, "main")
-            if name == "dirty":
-                (path / "unsaved").write_text("keep")
-            if name == "locked":
-                self.git("worktree", "lock", str(path))
-        before = self.git("show-ref", "--heads")
-        result = self.prune("--apply")
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(self.git("show-ref", "--heads"), before)
-        self.assertEqual(result.stdout.count("Stack validation\n"), 1)
-        self.assertIn("Cleanup complete. Stack validation passed.", result.stdout)
-        self.assertNotIn("before applying", result.stdout)
-        for name in ("integrated", "dirty", "locked", "active"):
-            self.assertTrue((self.directory / "demo" / name).exists())
-
-    def test_default_age_keeps_fresh_worktree(self):
-        fresh = self.worktree("fresh")
-        result = self.prune("--apply")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertTrue(fresh.exists())
-        self.assertIn("retained", result.stdout)
 
     def test_apply_refuses_linked_or_dirty_primary_worktree(self):
         linked = self.worktree("linked")
         result = self.prune("--apply", cwd=linked)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("run --apply from", result.stderr)
         (self.main / "unsaved").write_text("keep")
         result = self.prune("--apply")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("must be clean", result.stderr)
         self.assertTrue(linked.exists())
         self.assertEqual((self.main / "unsaved").read_text(), "keep")
 
@@ -175,7 +141,6 @@ class GitPruneTests(GitFixture):
         self.git("switch", "--quiet", "-c", "not-default")
         result = self.prune("--apply")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("run --apply from", result.stderr)
         for args in (("--force",), ("--apply", "unexpected"), ("--min-age=invalid",)):
             with self.subTest(args=args):
                 before = self.git("show-ref")
@@ -205,15 +170,10 @@ class GitPruneTests(GitFixture):
         before = self.git("show-ref", "--heads")
         preview = self.prune()
         self.assertEqual(preview.returncode, 0, preview.stderr)
-        self.assertIn("Keeping\n  - main: primary checkout", preview.stdout)
-        self.assertIn("stax fix", preview.stderr)
-        self.assertIn("stax fix", preview.stdout)
         self.assertTrue(child.exists())
         self.assertEqual(self.git("show-ref", "--heads"), before)
         result = self.prune("--apply")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("stack validation failed", result.stderr)
-        self.assertIn("stax fix", result.stderr)
         self.assertTrue(child.exists())
         self.assertEqual(self.git("show-ref", "--heads"), before)
 

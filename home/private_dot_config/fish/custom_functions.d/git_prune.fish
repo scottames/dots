@@ -44,7 +44,8 @@ function git_prune --description "Preview eligible checkout cleanup; --apply to 
         end
     end
     if set -q _flag_apply
-        command git pull --ff-only
+        # Pull can trigger Git maintenance before we check for recoverable indexes.
+        command git -c gc.worktreePruneExpire=never pull --ff-only
         or return $status
     end
     set -l options
