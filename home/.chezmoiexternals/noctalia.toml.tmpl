@@ -23,6 +23,17 @@
     "*/zellij/zellij.kdl",
   ]
 
+# renovate: datasource=github-digest depName=noctalia-dev/community-plugins currentValue=main
+{{ $pluginsRef := "2e07b412a45537a3ba87f0a87d469562536081eb" -}}
+
+# Noctalia loads local plugins ahead of the community catalog.
+[".local/share/noctalia/plugins/tailnet"]
+  type = "archive"
+  url = "https://codeload.github.com/noctalia-dev/community-plugins/tar.gz/{{ $pluginsRef }}"
+  exact = true
+  stripComponents = 2
+  include = ["*/tailnet/**"]
+
 {{ end -}}
 
 # vi: ft=toml
